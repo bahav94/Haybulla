@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haybulla: yanvar planı (TED + Reading)</title>
+<script>
+/* ===================== NƏTİCƏLƏRİN GÖNDƏRİLMƏSİ / RESULTS SETTINGS =====================
+   Change only these lines to choose where results go.
+   sendVia:  "choose"   -> Haybulla picks WhatsApp, Telegram, Email or Copy each time
+             "whatsapp" -> opens WhatsApp (to whatsappNumber if set, else he picks a contact)
+             "email"    -> opens his mail app (to email if set)
+   whatsappNumber: digits only with country code, no + and no spaces, e.g. "994501234567"
+   email: e.g. "name@example.com"
+   ======================================================================================= */
+const CONFIG = {
+  studentName: "Haybulla",
+  sendVia: "choose",
+  whatsappNumber: "",
+  email: ""
+};
+</script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1d2433;--muted:#667085;--line:#e4e7ec;--blue:#2f6fed;--green:#17a34a;--red:#dc2626;--amber:#d97706;--video:#7c3aed;--read:#0e9384}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:linear-gradient(135deg,#2f6fed,#7c3aed);color:#fff;padding:22px 16px 18px}
+header h1{margin:0 0 4px;font-size:1.4rem}
+header p{margin:0;opacity:.9;font-size:.95rem}
+.wrap{max-width:860px;margin:0 auto;padding:0 14px}
+.bar{height:10px;background:rgba(255,255,255,.3);border-radius:6px;overflow:hidden;margin-top:12px}
+.bar>div{height:100%;background:#fff;width:0;transition:width .4s}
+.stats{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+h2{font-size:1.15rem;margin:22px 0 6px}
+.week{margin-bottom:8px}
+.ms{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;margin:8px 0;cursor:pointer;text-decoration:none;color:inherit}
+.ms:hover{border-color:var(--blue);box-shadow:0 2px 8px rgba(47,111,237,.12)}
+.dot{flex:0 0 38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.dot.video{background:var(--video)}.dot.reading{background:var(--read)}.dot.done{background:var(--green)}
+.ms .t{flex:1}.ms .t b{display:block}.ms .t small{color:var(--muted)}
+.score{font-weight:700;font-size:.9rem;white-space:nowrap}
+.tag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:999px;color:#fff;margin-right:6px}
+.tag.video{background:var(--video)}.tag.reading{background:var(--read)}
+.btn{display:inline-block;border:0;border-radius:10px;padding:10px 16px;font-size:1rem;cursor:pointer;background:var(--blue);color:#fff;text-decoration:none;margin:4px 6px 4px 0}
+.btn.alt{background:#eef2ff;color:#1e3a8a}.btn.green{background:var(--green)}.btn.wa{background:#25d366}.btn.tg{background:#229ed9}
+.btn:disabled{opacity:.5;cursor:default}
+.back{background:none;border:0;color:var(--blue);font-size:1rem;cursor:pointer;padding:12px 0}
+.text{font-size:1.15rem;line-height:1.8;background:#fffdf5;border:1px solid #f3e8c8;border-radius:12px;padding:16px}
+.words{display:flex;flex-wrap:wrap;gap:6px}.words span{background:#eef2ff;border-radius:8px;padding:4px 10px;font-size:.92rem}
+.zone{border:2px dashed var(--line);border-radius:14px;padding:14px;margin-top:16px}
+.zone h3{margin:0 0 8px}
+.q{margin:14px 0}.q p{margin:0 0 6px;font-weight:600}
+.opt{display:block;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer;background:#fff}
+.opt input{margin-right:8px}
+.opt.right{border-color:var(--green);background:#ecfdf3}.opt.wrong{border-color:var(--red);background:#fef2f2}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+textarea{min-height:80px}
+.result{font-size:1.1rem;font-weight:700;margin:10px 0}
+.video-box{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000;margin:10px 0}
+.video-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.steps{margin:6px 0 0 18px;padding:0}
+.hidden{display:none}
+.note{color:var(--muted);font-size:.9rem}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:30px 10px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Haybulla: 1 aylıq plan</h1>
+  <p>4–29 yanvar 2027 · 8 TED video · 8 oxu mətni · hər birindən sonra test</p>
+  <div class="bar"><div id="pbar"></div></div>
+  <div class="stats"><span id="pdone"></span><span id="pavg"></span></div>
+</div></header>
+<main class="wrap">
+  <div id="home"></div>
+  <div id="detail" class="hidden"></div>
+</main>
+<footer>Nəticələr bu cihazda yadda saxlanır. Testi bitirəndən sonra “Nəticəni göndər” düyməsini bas.</footer>
+<script>
+const ITEMS = [
+// ---------- WEEK 1 ----------
+{id:"w1v1", week:1, type:"video", day:"Bazar ertəsi, 4 yanvar, 16:00",
+ title:"How every child can thrive by five", speaker:"Molly Wright", yt:"aISXCw0Pi94", len:"7:43",
+ about:"8 yaşlı Molly balaca uşaqların beyninin ilk 5 ildə necə inkişaf etdiyini və valideynlərin oyunla, söhbətlə buna necə kömək etdiyini danışır.",
+ words:[["brain","beyin"],["connect","birləşdirmək"],["child","uşaq"],["play","oynamaq"]],
+ mc:[
+  {q:"How old is Molly?", a:["8","6","10","12"]},
+  {q:"What helps a small child’s brain grow?", a:["Playing and talking with adults","Watching TV all day","Sleeping all day","Eating sweets"]},
+  {q:"Molly talks about the first ___ years of a child’s life.", a:["5","2","10","15"]},
+  {q:"“brain” sözünün mənası:", a:["beyin","ürək","əl","oyun"]},
+  {q:"“connect” sözünün mənası:", a:["birləşdirmək","qaçmaq","yatmaq","yemək"]}
+ ],
+ open:["Which game did you see in the video?","Videodan öyrəndiyin bir fikri ingiliscə 3 cümlə ilə yaz."]},
+{id:"w1r1", week:1, type:"reading", day:"Çərşənbə axşamı, 5 yanvar, 15:30",
+ title:"Play Is Learning",
+ text:`Leyla is eight years old. Every evening she plays with her little brother, Ali. Ali is only two. They build towers with blocks, and Ali laughs when the towers fall down. Leyla reads picture books to him and points at the animals. “Cat! Dog! Bird!” says Ali. Their mother says that small children learn very fast. When we talk, sing and play with them, their brains grow strong. Leyla thinks this is wonderful. She is not only playing, she is also a teacher! On Sunday, Leyla and Ali play a new game. Leyla hides a toy car, and Ali looks for it. He finds it under the sofa and shouts, “Car!” Leyla smiles. Ali learned a new word today.`,
+ words:[["build","tikmək, qurmaq"],["tower","qüllə"],["block","kubik"],["picture book","şəkilli kitab"],["point","göstərmək"],["brain","beyin"],["hide","gizlətmək"],["look for","axtarmaq"]],
+ mc:[
+  {q:"How old is Ali?", a:["Two","Eight","Five","Ten"]},
+  {q:"What do Leyla and Ali build?", a:["Towers with blocks","A sand castle","A robot","A toy car"]},
+  {q:"What happens when we talk, sing and play with small children?", a:["Their brains grow strong","They get tired","They go to sleep","They cry"]},
+  {q:"Where does Ali find the toy car?", a:["Under the sofa","In the kitchen","In a box","Under the bed"]},
+  {q:"“hide” sözünün mənası:", a:["gizlətmək","tikmək","oxumaq","gülmək"]},
+  {q:"“look for” sözünün mənası:", a:["axtarmaq","gülmək","oturmaq","yazmaq"]}
+ ],
+ task:"Balaca uşaqla oynamaq üçün 3 oyunu ingiliscə yaz."},
+{id:"w1v2", week:1, type:"video", day:"Cümə axşamı, 7 yanvar, 16:00",
+ title:"What adults can learn from kids", speaker:"Adora Svitak", yt:"V-bjOJzB7LY", len:"10:45",
+ about:"12 yaşlı yazıçı Adora böyüklərin uşaqlardan nə öyrənə biləcəyini danışır: cəsarətli fikirlər, xəyal qurmaq və yeni şeyləri sınamaq.",
+ words:[["adult","böyük, yaşlı insan"],["idea","fikir, ideya"],["dream","xəyal"],["trust","etibar etmək"]],
+ mc:[
+  {q:"How old is Adora in the talk?", a:["12","8","16","20"]},
+  {q:"Adora is a young ___.", a:["writer","singer","footballer","doctor"]},
+  {q:"What does Adora say adults can learn from kids?", a:["Bold ideas and big dreams","How to drive a car","How to cook","Nothing"]},
+  {q:"What does she want adults to do?", a:["Listen to kids and learn from them","Give kids more homework","Stop kids from dreaming","Take kids’ books away"]},
+  {q:"“adult” sözünün mənası:", a:["böyük, yaşlı insan","uşaq","müəllim","dost"]},
+  {q:"“trust” sözünün mənası:", a:["etibar etmək","qaçmaq","unutmaq","satmaq"]}
+ ],
+ open:["Do you agree with her? Why?","Videodan öyrəndiyin bir fikri ingiliscə 3 cümlə ilə yaz."]},
+{id:"w1r2", week:1, type:"reading", day:"Cümə, 8 yanvar, 16:00",
+ title:"The Young Writer",
+ text:`Murad is eleven, and he loves stories. He has a notebook, and every day he writes in it. Some stories are about space, some are about animals, and some are about his family. At first, his stories were short. Now they are long and exciting. One day his teacher reads one of his stories to the class. Everybody listens quietly. When she finishes, the children clap. Murad’s face goes red, but he is very proud. “Kids have big ideas,” his teacher says. “Adults can learn from you.” After school, Murad shows the story to his grandfather. His grandfather reads it with his glasses on and says, “Write more, Murad. The world needs your stories.” That evening Murad starts a new story.`,
+ words:[["notebook","dəftər"],["exciting","maraqlı, həyəcanlı"],["quietly","sakitcə"],["clap","əl çalmaq"],["proud","qürurlu"],["idea","fikir"],["adult","böyük, yaşlı insan"],["grandfather","baba"]],
+ mc:[
+  {q:"How old is Murad?", a:["Eleven","Eight","Twelve","Fifteen"]},
+  {q:"What does Murad write in his notebook?", a:["Stories","Maths problems","Shopping lists","Letters"]},
+  {q:"What do the children do when the teacher finishes?", a:["They clap","They go home","They sleep","They laugh at Murad"]},
+  {q:"What does the teacher say about kids?", a:["Kids have big ideas","Kids are too noisy","Kids can’t write","Kids must play more"]},
+  {q:"What does Murad do in the evening?", a:["He starts a new story","He plays football","He watches TV","He goes to his grandfather"]},
+  {q:"“proud” sözünün mənası:", a:["qürurlu","kədərli","ac","yorğun"]}
+ ],
+ task:"Öz 5 cümləlik qısa hekayəni yaz, mövzu sərbəstdir."},
+// ---------- WEEK 2 ----------
+{id:"w2v1", week:2, type:"video", day:"Bazar ertəsi, 11 yanvar, 16:00",
+ title:"The power of believing that you can improve", speaker:"Carol Dweck", yt:"_X0mgOOSpLU", len:"10:25",
+ about:"Alim Carol Dweck “not yet” (“hələ yox”) sözlərinin gücünü izah edir: çətin tapşırıqda səhv etmək beyni gücləndirir.",
+ words:[["improve","yaxşılaşmaq, inkişaf etmək"],["believe","inanmaq"],["fail","uğursuz olmaq"],["effort","səy, zəhmət"]],
+ mc:[
+  {q:"Carol Dweck is a ___.", a:["scientist","singer","footballer","child"]},
+  {q:"What does “not yet” mean?", a:["You can learn it later","You will never learn it","You passed the test","Stop trying"]},
+  {q:"What happens in the brain when we try something hard?", a:["The brain grows stronger","The brain goes to sleep","The brain gets smaller","Nothing happens"]},
+  {q:"“improve” sözünün mənası:", a:["yaxşılaşmaq","pisləşmək","unutmaq","dayanmaq"]},
+  {q:"“effort” sözünün mənası:", a:["səy, zəhmət","tənbəllik","oyun","səs"]},
+  {q:"“fail” sözünün mənası:", a:["uğursuz olmaq","qalib gəlmək","yatmaq","qaçmaq"]}
+ ],
+ open:["What can you say to yourself when a task is difficult?","Videodan öyrəndiyin bir fikri ingiliscə 3 cümlə ilə yaz."]},
+{id:"w2r1", week:2, type:"reading", day:"Çərşənbə axşamı, 12 yanvar, 15:30",
+ title:"Not Yet",
+ text:`Kamal has a maths test. He studies, but the test is very hard. He gets a low mark and feels sad. “I am bad at maths,” he says. His teacher shakes her head. “You are not bad at maths. You have not learned it yet.” Kamal thinks about the word “yet”. It means that he can learn it later. Every day he does five maths problems. When he makes a mistake, he looks at it carefully and tries again. Sometimes it is difficult, but he does not stop. After one month, he has another test. This time he finishes all the questions. His mark is much better. Kamal understands something important: the brain is like a muscle. When you practise, it gets stronger.`,
+ words:[["test","imtahan, yoxlama"],["mark","qiymət"],["yet","hələ"],["problem","məsələ"],["mistake","səhv"],["carefully","diqqətlə"],["muscle","əzələ"],["practise","məşq etmək"]],
+ mc:[
+  {q:"Why is Kamal sad?", a:["He gets a low mark","He loses his bag","He is ill","His friend is angry"]},
+  {q:"What does “not yet” mean in the text?", a:["He can learn it later","He can never learn it","He is the best","He must stop"]},
+  {q:"What does Kamal do every day?", a:["Five maths problems","Five English words","Five push-ups","Five pages of a book"]},
+  {q:"What is the brain like?", a:["A muscle","A stone","A book","A phone"]},
+  {q:"How is his second test?", a:["His mark is much better","His mark is worse","He doesn’t go","He doesn’t finish"]},
+  {q:"“mistake” sözünün mənası:", a:["səhv","qiymət","dərs","əzələ"]}
+ ],
+ task:"“I can’t ... yet” ilə 3 cümlə yaz, məsələn: I can’t swim fast yet."},
+{id:"w2v2", week:2, type:"video", day:"Cümə axşamı, 14 yanvar, 16:00",
+ title:"Meet a young entrepreneur, cartoonist, designer, activist", speaker:"Maya Penn", yt:"jVcaTtJmRNs", len:"təxminən 7 dəq",
+ about:"Maya uşaq yaşlarından öz biznesini qurub: köhnə parçalardan təbiətə zərər verməyən paltar tikir və gəlirin bir hissəsini xeyriyyəyə verir.",
+ words:[["business","biznes, iş"],["design","dizayn etmək"],["fabric","parça"],["environment","ətraf mühit"]],
+ mc:[
+  {q:"What does Maya make?", a:["Clothes that don’t hurt nature","Toy cars","Computer games","Cakes"]},
+  {q:"How does she help the planet?", a:["She uses old fabric","She drives a big car","She throws clothes away","She sells plastic bags"]},
+  {q:"What does she do with part of her money?", a:["She gives it to charity","She buys sweets","She keeps it all","She loses it"]},
+  {q:"“fabric” sözünün mənası:", a:["parça","fabrik","kağız","rəng"]},
+  {q:"“environment” sözünün mənası:", a:["ətraf mühit","otaq","məktəb","bazar"]}
+ ],
+ open:["Which of her ideas do you like most?","Videodan öyrəndiyin bir fikri ingiliscə 3 cümlə ilə yaz."]},
+{id:"w2r2", week:2, type:"reading", day:"Cümə, 15 yanvar, 16:00",
+ title:"Nigar’s Little Business",
+ text:`Nigar is twelve. She likes drawing and making things with her hands. One day she makes a bag from old jeans. Her friends love it. “Can you make one for me?” they ask. Nigar starts a small business at home. She uses old clothes, so she does not make rubbish. Her father helps her take photos of the bags, and her mother helps her with prices. Every Saturday she makes two bags. She saves some money and gives some money to an animal shelter. Running a business is not always easy. Sometimes she is tired, and sometimes a bag goes wrong. But Nigar is happy because she is doing something she loves, and she is helping the planet too.`,
+ words:[["business","biznes, iş"],["jeans","cins şalvar"],["rubbish","zibil"],["price","qiymət"],["save","yığmaq, qənaət etmək"],["shelter","sığınacaq"],["tired","yorğun"],["planet","planet"]],
+ mc:[
+  {q:"What does Nigar make from old jeans?", a:["A bag","A hat","A dress","A toy"]},
+  {q:"Why does she use old clothes?", a:["So she does not make rubbish","Because they are new","Because her friends say so","Because they are expensive"]},
+  {q:"How many bags does she make every Saturday?", a:["Two","One","Five","Ten"]},
+  {q:"What does she do with her money?", a:["She saves some and gives some to an animal shelter","She spends it all on games","She gives it all to her father","She doesn’t take money"]},
+  {q:"Why is Nigar happy?", a:["She does something she loves and helps the planet","She is very rich","She doesn’t go to school","She has a lot of bags"]},
+  {q:"“rubbish” sözünün mənası:", a:["zibil","qiymət","çanta","pul"]}
+ ],
+ task:"Sən hansı biznesi açardın? 5 cümlə ilə yaz."},
+// ---------- WEEK 3 ----------
+{id:"w3v1", week:3, type:"video", day:"Bazar ertəsi, 18 yanvar, 16:00",
+ title:"A promising test for pancreatic cancer ... from a teenager", speaker:"Jack Andraka", yt:"g-ycQufrgK4", len:"təxminən 10:35",
+ about:"15 yaşlı Jack internetdə oxuyaraq xəstəliyi tez tapmağın yeni yolunu düşünüb. Çox adam ona “yox” deyib, amma o, dayanmayıb.",
+ words:[["scientist","alim"],["test","yoxlama, analiz"],["invent","ixtira etmək"],["laboratory","laboratoriya"]],
+ mc:[
+  {q:"How old was Jack?", a:["15","10","20","30"]},
+  {q:"Where did Jack find information?", a:["On the internet","On TV cartoons","From his dog","In a comic book"]},
+  {q:"What did Jack make?", a:["A new test to find an illness early","A new computer game","A fast car","A robot dog"]},
+  {q:"How many people said “no” to Jack before one person said “yes”?", a:["199","2","10","50"]},
+  {q:"“invent” sözünün mənası:", a:["ixtira etmək","satmaq","unutmaq","oynamaq"]},
+  {q:"“scientist” sözünün mənası:", a:["alim","həkim","şagird","sürücü"]}
+ ],
+ open:["Jack heard “no” many times. What would you do?","Videodan öyrəndiyin bir fikri ingiliscə 3 cümlə ilə yaz."]},
+{id:"w3r1", week:3, type:"reading", day:"Çərşənbə axşamı, 19 yanvar, 15:30",
+ title:"Ask a Question",
+ text:`Elvin is a curious boy. He always asks questions. “Why is the sky blue? How do planes fly? What is inside a battery?” Sometimes people say, “Stop asking so many questions!” But Elvin’s science teacher says that questions are the start of every invention. Elvin joins the school science club. In the club, the children do simple experiments. They make a small car that runs on air from a balloon. The first car does not move. The second car moves only a little. The third car goes across the whole room! Everybody cheers. Elvin writes in his notebook: “Try, fail, learn, try again.” Now he has a new question: “Can I make a car that runs on sunlight?”`,
+ words:[["curious","maraqlanan"],["invention","ixtira"],["join","qoşulmaq"],["experiment","təcrübə"],["balloon","şar"],["fail","alınmamaq, uğursuz olmaq"],["cheer","alqışlamaq, sevinclə qışqırmaq"],["sunlight","günəş işığı"]],
+ mc:[
+  {q:"Which question does Elvin ask?", a:["Why is the sky blue?","What time is it?","Where is my bag?","Can I have a sweet?"]},
+  {q:"What does his teacher say about questions?", a:["They are the start of every invention","They are boring","They are bad","Only teachers can ask them"]},
+  {q:"What does the car run on?", a:["Air from a balloon","Petrol","Water","Batteries"]},
+  {q:"Which car goes across the whole room?", a:["The third car","The first car","The second car","No car"]},
+  {q:"What is Elvin’s new question?", a:["Can I make a car that runs on sunlight?","How do planes fly?","Why is the sea blue?","What is inside a phone?"]},
+  {q:"“experiment” sözünün mənası:", a:["təcrübə","imtahan","oyuncaq","dərslik"]}
+ ],
+ task:"Elmə aid 3 sual yaz və cavabını internetdə tap."},
+{id:"w3v2", week:3, type:"video", day:"Cümə axşamı, 21 yanvar, 16:00",
+ title:"Hackschooling makes me happy", speaker:"Logan LaPlante", yt:"h11u3vtcpaY", len:"təxminən 11 dəq",
+ about:"13 yaşlı Logan öz maraqlarına görə qurduğu təhsilindən danışır və deyir ki, böyüyəndə ən çox xoşbəxt və sağlam olmaq istəyir.",
+ words:[["happy","xoşbəxt"],["healthy","sağlam"],["creative","yaradıcı"],["hack","yeni, ağıllı yol tapmaq"]],
+ mc:[
+  {q:"How old is Logan?", a:["13","8","17","21"]},
+  {q:"What does Logan want to be when he grows up?", a:["Happy and healthy","A pilot","Very rich","A teacher"]},
+  {q:"What is “hackschooling”?", a:["Learning built around your own interests","Not learning at all","Breaking computers","A football game"]},
+  {q:"“healthy” sözünün mənası:", a:["sağlam","xəstə","yorğun","ac"]},
+  {q:"“creative” sözünün mənası:", a:["yaradıcı","tənbəl","qorxaq","səssiz"]}
+ ],
+ open:["What makes you happy and healthy?","Videodan öyrəndiyin bir fikri ingiliscə 3 cümlə ilə yaz."]},
+{id:"w3r2", week:3, type:"reading", day:"Cümə, 22 yanvar, 16:00",
+ title:"A Happy and Healthy Day",
+ text:`What makes a day happy and healthy? Sara asks her family this question. Her father says, “Sleep well and eat good food.” Her mother says, “Move your body. Walk, run or ride a bike.” Her grandmother says, “Spend time with people you love.” Her brother says, “Do something new every day!” Sara writes all the answers on a big piece of paper and puts it on the fridge. The next week she tries to follow the list. She goes to bed early. She eats fruit for breakfast. She plays football in the park with her friends. She helps her grandmother in the kitchen. On Saturday she learns how to make a paper plane. At the end of the week, Sara feels great. “My list works!” she says.`,
+ words:[["healthy","sağlam"],["sleep","yatmaq"],["move","hərəkət etmək"],["ride","sürmək (velosiped)"],["spend time","vaxt keçirmək"],["fridge","soyuducu"],["follow","əməl etmək"],["paper plane","kağız təyyarə"]],
+ mc:[
+  {q:"What does Sara’s father say?", a:["Sleep well and eat good food","Do something new every day","Move your body","Spend time with people you love"]},
+  {q:"What does her grandmother say?", a:["Spend time with people you love","Sleep well","Ride a bike","Eat sweets"]},
+  {q:"Where does Sara put the paper?", a:["On the fridge","Under her bed","In her bag","On the door"]},
+  {q:"What does she eat for breakfast?", a:["Fruit","Chocolate","Pizza","Nothing"]},
+  {q:"What does she learn on Saturday?", a:["How to make a paper plane","How to swim","How to cook","How to ride a bike"]},
+  {q:"“fridge” sözünün mənası:", a:["soyuducu","pəncərə","masa","mətbəx"]}
+ ],
+ task:"Öz “happy and healthy day” siyahını 6 bəndlə yaz."},
+// ---------- WEEK 4 ----------
+{id:"w4v1", week:4, type:"video", day:"Bazar ertəsi, 25 yanvar, 16:00",
+ title:"How the oceans can clean themselves", speaker:"Boyan Slat", yt:"ROW9F-c0kIQ", len:"təxminən 11 dəq",
+ about:"17 yaşlı Boyan dənizdəki plastik zibil haqqında danışır və onu təmizləmək üçün öz ixtirası olan fikrini göstərir.",
+ words:[["ocean","okean"],["plastic","plastik"],["clean","təmizləmək"],["current","axın (suyun axını)"]],
+ mc:[
+  {q:"What problem does Boyan talk about?", a:["Plastic in the ocean","Too many cars","Cold winters","Loud music"]},
+  {q:"What is his idea to clean the ocean?", a:["Let ocean currents bring plastic to floating barriers","Send divers to pick up every bottle","Put all fish in a zoo","Stop all ships"]},
+  {q:"Why is plastic bad for fish and birds?", a:["They eat it and get sick","It makes them fly faster","It keeps them warm","It is good for them"]},
+  {q:"“current” sözünün mənası:", a:["axın","dalğa","qum","balıq"]},
+  {q:"“ocean” sözünün mənası:", a:["okean","çay","göl","dağ"]}
+ ],
+ open:["What can you do to keep the sea clean?","Videodan öyrəndiyin bir fikri ingiliscə 3 cümlə ilə yaz."]},
+{id:"w4r1", week:4, type:"reading", day:"Çərşənbə axşamı, 26 yanvar, 15:30",
+ title:"Plastic in the Sea",
+ text:`Every year, millions of tonnes of plastic go into the sea. Bottles, bags and toys float on the water. Some plastic breaks into very small pieces. Fish and birds think these pieces are food, and they eat them. This makes them sick. The sea is big, but it is not a rubbish bin. Many young people want to help. Some of them clean beaches. Some of them invent machines that collect plastic from the water. But we can all help in small ways too. We can take our own bag to the shop. We can drink from a bottle that we use again and again. We can put rubbish in the correct bin. If many people do small things, the sea becomes cleaner.`,
+ words:[["million","milyon"],["plastic","plastik"],["float","suyun üzündə qalmaq"],["piece","parça, hissə"],["sick","xəstə"],["beach","çimərlik"],["collect","toplamaq"],["correct","düzgün"]],
+ mc:[
+  {q:"What things float on the water?", a:["Bottles, bags and toys","Cars and buses","Trees and flowers","Books and pens"]},
+  {q:"Why do fish and birds get sick?", a:["They eat small pieces of plastic","The water is cold","They swim too much","They don’t sleep"]},
+  {q:"How do some young people help?", a:["They clean beaches","They buy more plastic","They catch fish","They stay at home"]},
+  {q:"Which is a small way we can help?", a:["Take our own bag to the shop","Throw bottles in the sea","Buy a new bag every day","Put rubbish on the beach"]},
+  {q:"“collect” sözünün mənası:", a:["toplamaq","atmaq","sındırmaq","üzmək"]},
+  {q:"“beach” sözünün mənası:", a:["çimərlik","meşə","küçə","bazar"]}
+ ],
+ task:"Evdə plastikdən az istifadə etmək üçün 4 fikir yaz."},
+{id:"w4v2", week:4, type:"video", day:"Cümə axşamı, 28 yanvar, 16:00",
+ title:"Why I Don’t Use A Smart Phone", speaker:"Ann Makosinski", yt:"TjaM0tdxtYA", len:"təxminən 10 dəq",
+ about:"Gənc ixtiraçı Ann smartfondan niyə istifadə etmədiyini və az şeylə necə yaradıcı olmağı öyrəndiyini danışır.",
+ words:[["smartphone","smartfon"],["creative","yaradıcı"],["invent","ixtira etmək"],["bored","darıxmış"]],
+ mc:[
+  {q:"Ann is a young ___.", a:["inventor","singer","pilot","doctor"]},
+  {q:"Why doesn’t Ann use a smartphone?", a:["Having less helps her be creative","She can’t read","Phones are too cheap","Her friends don’t have phones"]},
+  {q:"What does she say about being bored?", a:["Being bored can help you make new things","Being bored is always bad","You must never be bored","Only adults get bored"]},
+  {q:"“bored” sözünün mənası:", a:["darıxmış","sevincli","qorxmuş","ac"]},
+  {q:"“creative” sözünün mənası:", a:["yaradıcı","tənbəl","yorğun","kədərli"]}
+ ],
+ open:["Can you spend one day without a screen? Why or why not?","Videodan öyrəndiyin bir fikri ingiliscə 3 cümlə ilə yaz."]},
+{id:"w4r2", week:4, type:"reading", day:"Cümə, 29 yanvar, 16:00",
+ title:"A Week Without Screens",
+ text:`Tural’s class has a challenge: one week without phones, tablets and computer games. Tural is worried. “What will I do?” he thinks. On Monday he feels bored. On Tuesday he finds an old box of Lego and builds a big airport with two cargo planes. On Wednesday he reads a book about space. On Thursday he helps his father fix his bicycle. On Friday he and his sister invent a board game with paper and a pencil. On Saturday the whole family plays it together and laughs a lot. On Sunday the week ends. Tural can use his tablet again, but he is not in a hurry. “Screens are useful,” he says, “but my hands and my head can make fun too.”`,
+ words:[["challenge","çağırış, sınaq"],["worried","narahat"],["bored","darıxmış"],["fix","təmir etmək"],["invent","ixtira etmək, uydurmaq"],["board game","stolüstü oyun"],["together","birlikdə"],["hurry","tələsmək"]],
+ mc:[
+  {q:"What is the class challenge?", a:["One week without phones, tablets and computer games","One week without school","One week without food","One week without sleep"]},
+  {q:"How does Tural feel on Monday?", a:["Bored","Happy","Angry","Ill"]},
+  {q:"What does he build on Tuesday?", a:["A big airport with two cargo planes","A house","A robot","A boat"]},
+  {q:"What does he read on Wednesday?", a:["A book about space","A book about animals","A comic about cars","A book about football"]},
+  {q:"What does the family do on Saturday?", a:["They play the board game together","They watch a film","They go to the sea","They fix the bicycle"]},
+  {q:"“fix” sözünün mənası:", a:["təmir etmək","sındırmaq","almaq","satmaq"]}
+ ],
+ task:"Ekransız bir gün üçün öz planını yaz: səhər, günorta, axşam."}
+];
+const FINAL = {id:"final", title:"Ayın sonunda",
+ open:["8 videodan ən çox xoşuna gələnini seç və niyə bəyəndiyini ingiliscə 5 cümlə ilə yaz.","Bu ay öyrəndiyin yeni sözlərdən 10-nu seç və hər biri ilə bir cümlə qur."]};
+const KEY = "haybulla-plan-v1";
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { store = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {} };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const name = () => store.name || CONFIG.studentName;
+
+// stable shuffle per question so options don't always put the right answer first
+function seeded(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return((h>>>0)%10000)/10000;};}
+function order(id, n){const r=seeded(id);const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+const label = it => it.type === "video" ? "Video" : "Oxu";
+const shortTitle = it => it.type === "video" ? `${it.speaker}: ${it.title}` : it.title;
+
+function header(){
+  const done = ITEMS.filter(i => store[i.id]).length;
+  $("#pbar").style.width = (done/ITEMS.length*100) + "%";
+  $("#pdone").textContent = `Bitirilib: ${done} / ${ITEMS.length}`;
+  const sc = ITEMS.filter(i => store[i.id]).map(i => store[i.id].score/store[i.id].total);
+  $("#pavg").textContent = sc.length ? `Orta bal: ${Math.round(sc.reduce((a,b)=>a+b,0)/sc.length*100)}%` : "";
+}
+
+function renderHome(){
+  header();
+  const weeks = {1:"1-ci həftə: Uşaqlar və öyrənmə",2:"2-ci həftə: Çalışmaq və yaratmaq",3:"3-cü həftə: Kəşf etmək və sağlam yaşamaq",4:"4-cü həftə: Planet və texnologiya"};
+  let h = `<div class="card"><b>Adın:</b> <input type="text" id="nm" value="${esc(name())}" style="max-width:260px;margin-left:6px">
+  <details style="margin-top:10px"><summary><b>Necə işləmək lazımdır?</b></summary>
+  <p><b>Listening saatı (1 saat):</b></p><ol class="steps">
+  <li>Videodan əvvəl 4 yeni sözə bax (5 dəq).</li>
+  <li>Birinci baxış: CC düyməsini bas, ingilis subtitri ilə bütün videoya bax. Ümumi fikri 2–3 cümlə ilə danış (15 dəq).</li>
+  <li>İkinci baxış: hər 2–3 dəqiqədən bir dayandır, 5 sözü dəftərə yaz (20 dəq).</li>
+  <li>Testi həll et və sualları cavablandır (10 dəq).</li>
+  <li>Videodan öyrəndiyin bir fikri ingiliscə 3 cümlə ilə yaz (10 dəq).</li></ol>
+  <p class="note">Çox çətin olsa, subtitri Settings → Subtitles → Auto-translate ilə Azərbaycan və ya rus dilinə keçirmək olar, amma ikinci baxış ingilis subtitri ilə olsun.</p>
+  <p><b>Reading saatı (1 saat):</b></p><ol class="steps">
+  <li>Mətni əvvəlcə səssiz oxu, sonra ucadan oxu (15 dəq).</li>
+  <li>Yeni sözləri dəftərə yaz və hər biri ilə bir cümlə qur (15 dəq).</li>
+  <li>Testi həll et (15 dəq).</li>
+  <li>Tapşırığı yerinə yetir (15 dəq).</li></ol></details></div>`;
+  for (const w of [1,2,3,4]) {
+    h += `<h2>${weeks[w]}</h2><div class="week">`;
+    for (const it of ITEMS.filter(i => i.week === w)) {
+      const r = store[it.id];
+      h += `<a class="ms" href="#${it.id}"><div class="dot ${r ? "done" : it.type}">${r ? "✓" : (it.type==="video" ? "▶" : "📖")}</div>
+      <div class="t"><span class="tag ${it.type}">${label(it)}</span><b>${esc(shortTitle(it))}</b><small>${esc(it.day)}</small></div>
+      <div class="score">${r ? `${r.score}/${r.total}` : ""}</div></a>`;
+    }
+    h += `</div>`;
+  }
+  const f = store.final;
+  h += `<h2>Ayın sonunda</h2><a class="ms" href="#final"><div class="dot ${f ? "done" : "video"}">${f ? "✓" : "★"}</div><div class="t"><b>Ayın sonu tapşırığı</b><small>Ən sevdiyin video və 10 yeni söz</small></div></a>
+  <div class="card"><b>Bütün ayın hesabatı</b><p class="note">Bütün bitirdiyin videoların və mətnlərin ballarını bir mesajda göndər.</p><div id="sendall"></div></div>`;
+  $("#home").innerHTML = h;
+  $("#nm").addEventListener("change", e => { store.name = e.target.value.trim() || CONFIG.studentName; save(); });
+  $("#sendall").innerHTML = sendButtons("all");
+  bindSend($("#sendall"), () => summaryAll());
+}
+
+function renderItem(it){
+  const r = store[it.id];
+  let h = `<button class="back" onclick="location.hash=''">← Bütün plan</button>
+  <div class="card"><span class="tag ${it.type}">${label(it)}</span> <span class="note">${esc(it.day)}</span>
+  <h2 style="margin-top:8px">${esc(shortTitle(it))}</h2>`;
+  if (it.type === "video") {
+    h += `<p>${esc(it.about)}</p><p class="note">Uzunluğu: ${esc(it.len)}</p>
+    <a class="btn" href="https://www.youtube.com/watch?v=${it.yt}" target="_blank" rel="noopener">▶ YouTube-da aç</a>
+    <button class="btn alt" id="embed">Burada izlə</button><div id="vbox"></div>`;
+  }
+  h += `<p><b>Yeni sözlər:</b></p><div class="words">${it.words.map(([e,a]) => `<span><b>${esc(e)}</b> – ${esc(a)}</span>`).join("")}</div>`;
+  if (it.type === "reading") h += `<p><b>Mətn:</b></p><div class="text">${esc(it.text)}</div>`;
+  h += `</div><div class="card zone" id="quiz"><h3>${it.type==="video" ? "🎬 Video testi" : "📖 Oxu testi"}</h3>
+  <p class="note">Hər sualda bir cavab seç. Sonra “Yoxla” düyməsini bas.</p>`;
+  it.mc.forEach((q, qi) => {
+    const ord = order(it.id + qi, q.a.length);
+    h += `<div class="q"><p>${qi+1}. ${esc(q.q)}</p>` + ord.map(oi =>
+      `<label class="opt" data-q="${qi}" data-o="${oi}"><input type="radio" name="q${qi}" value="${oi}">${esc(q.a[oi])}</label>`).join("") + `</div>`;
+  });
+  const opens = it.type === "video" ? it.open : ["Tapşırıq: " + it.task];
+  h += `<h3 style="margin-top:18px">✍️ Öz cavabların</h3>` + opens.map((o, oi) =>
+    `<div class="q"><p>${esc(o)}</p><textarea id="op${oi}" placeholder="Burada ingiliscə yaz..."></textarea></div>`).join("");
+  h += `<button class="btn green" id="check">Yoxla</button><div id="res"></div></div>`;
+  $("#detail").innerHTML = h;
+
+  if (it.type === "video") $("#embed").onclick = () => {
+    $("#vbox").innerHTML = `<div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/${it.yt}?cc_load_policy=1&cc_lang_pref=en&rel=0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(it.title)}"></iframe></div>
+    <p class="note">Video burada açılmasa, “YouTube-da aç” düyməsini bas.</p>`;
+  };
+  // restore previous attempt
+  if (r) {
+    r.picks.forEach((p, qi) => { const el = document.querySelector(`input[name=q${qi}][value="${p}"]`); if (el) el.checked = true; });
+    (r.open || []).forEach((t, oi) => { const el = $("#op" + oi); if (el) el.value = t; });
+    showResult(it, r);
+  }
+  $("#check").onclick = () => {
+    const picks = it.mc.map((q, qi) => { const el = document.querySelector(`input[name=q${qi}]:checked`); return el ? +el.value : -1; });
+    if (picks.includes(-1)) { alert("Bütün suallara cavab seç."); return; }
+    const score = picks.filter(p => p === 0).length;
+    const open = opens.map((_, oi) => $("#op" + oi).value.trim());
+    const attempts = (r ? r.attempts : 0) + 1;
+    store[it.id] = {score, total: it.mc.length, picks, open, attempts, at: new Date().toISOString()};
+    save(); header(); showResult(it, store[it.id]);
+  };
+  window.scrollTo(0,0);
+}
+
+function showResult(it, r){
+  document.querySelectorAll(".opt").forEach(l => {
+    l.classList.remove("right","wrong");
+    const qi = +l.dataset.q, oi = +l.dataset.o;
+    if (oi === 0) l.classList.add("right");
+    else if (r.picks[qi] === oi) l.classList.add("wrong");
+  });
+  const pct = Math.round(r.score / r.total * 100);
+  const msg = pct === 100 ? "Əla! 🎉" : pct >= 70 ? "Yaxşı iş! 👍" : "Yenidən oxu/bax və bir də cəhd et. 💪";
+  $("#res").innerHTML = `<div class="result">Nəticə: ${r.score} / ${r.total} (${pct}%) · ${msg}</div>
+  <p class="note">Yaşıl: düzgün cavab. Qırmızı: sənin səhv seçimin. Cəhd: ${r.attempts}</p>
+  <p><b>Nəticəni göndər:</b></p><div id="sendone"></div>`;
+  $("#sendone").innerHTML = sendButtons("one");
+  bindSend($("#sendone"), () => summaryOne(it));
+}
+
+function summaryOne(it){
+  const r = store[it.id];
+  const opens = it.type === "video" ? it.open : ["Tapşırıq: " + it.task];
+  let s = `${name()} – ${label(it)} testi\n${it.day}\n${shortTitle(it)}\nBal: ${r.score}/${r.total} (${Math.round(r.score/r.total*100)}%), cəhd ${r.attempts}\n\n`;
+  it.mc.forEach((q, qi) => { const ok = r.picks[qi] === 0; s += `${qi+1}. ${q.q}\n   ${ok ? "✅" : "❌"} ${q.a[r.picks[qi]]}${ok ? "" : `  (düzgün: ${q.a[0]})`}\n`; });
+  s += `\nÖz cavabları:\n`;
+  opens.forEach((o, oi) => { s += `• ${o}\n  ${r.open[oi] || "(boş)"}\n`; });
+  return s;
+}
+function summaryFinal(){
+  const f = store.final;
+  let s = `${name()} – Ayın sonu tapşırığı\n\n`;
+  FINAL.open.forEach((o, oi) => { s += `• ${o}\n  ${f.open[oi] || "(boş)"}\n`; });
+  return s;
+}
+function summaryAll(){
+  let s = `${name()} – Yanvar planı, ümumi hesabat\n`;
+  const done = ITEMS.filter(i => store[i.id]);
+  s += `Bitirilib: ${done.length}/${ITEMS.length}\n\n`;
+  let sum = 0, tot = 0;
+  for (const it of ITEMS) {
+    const r = store[it.id];
+    s += r ? `✅ ${label(it)}: ${shortTitle(it)} – ${r.score}/${r.total}\n` : `⬜ ${label(it)}: ${shortTitle(it)} – hələ yox\n`;
+    if (r) { sum += r.score; tot += r.total; }
+  }
+  if (tot) s += `\nCəmi: ${sum}/${tot} (${Math.round(sum/tot*100)}%)\n`;
+  return s;
+}
+
+function sendButtons(){
+  const v = CONFIG.sendVia;
+  let h = "";
+  if (v === "choose" || v === "whatsapp") h += `<button class="btn wa" data-s="wa">WhatsApp</button>`;
+  if (v === "choose") h += `<button class="btn tg" data-s="tg">Telegram</button>`;
+  if (v === "choose" || v === "email") h += `<button class="btn" data-s="mail">Email</button>`;
+  h += `<button class="btn alt" data-s="copy">Kopyala</button><span class="note copied"></span>`;
+  return h;
+}
+function bindSend(box, make){
+  box.querySelectorAll("button[data-s]").forEach(b => b.onclick = () => {
+    const text = make(), t = encodeURIComponent(text);
+    const s = b.dataset.s;
+    if (s === "wa") window.open((CONFIG.whatsappNumber ? `https://wa.me/${CONFIG.whatsappNumber}` : "https://wa.me/") + `?text=${t}`, "_blank");
+    else if (s === "tg") window.open(`https://t.me/share/url?url=${encodeURIComponent(location.href.split("#")[0])}&text=${t}`, "_blank");
+    else if (s === "mail") location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(text.split("\n")[0])}&body=${t}`;
+    else {
+      const done = () => { box.querySelector(".copied").textContent = " Kopyalandı. İndi mesaja yapışdır."; };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => prompt("Kopyala:", text));
+      else prompt("Kopyala:", text);
+    }
+  });
+}
+
+function renderFinal(){
+  const f = store.final;
+  let h = `<button class="back" onclick="location.hash=''">← Bütün plan</button><div class="card zone"><h3>★ Ayın sonunda</h3>` +
+    FINAL.open.map((o, oi) => `<div class="q"><p>${esc(o)}</p><textarea id="fo${oi}" placeholder="Burada ingiliscə yaz...">${f ? esc(f.open[oi] || "") : ""}</textarea></div>`).join("") +
+    `<button class="btn green" id="fsave">Yadda saxla</button><div id="fsend" class="${f ? "" : "hidden"}"><p><b>Göndər:</b></p>${sendButtons()}</div></div>`;
+  $("#detail").innerHTML = h;
+  bindSend($("#fsend"), summaryFinal);
+  $("#fsave").onclick = () => { store.final = {open: FINAL.open.map((_, oi) => $("#fo"+oi).value.trim()), at: new Date().toISOString()}; save(); $("#fsend").classList.remove("hidden"); };
+  window.scrollTo(0,0);
+}
+
+function route(){
+  const id = location.hash.slice(1);
+  const it = ITEMS.find(i => i.id === id);
+  if (it || id === "final") { $("#home").classList.add("hidden"); $("#detail").classList.remove("hidden"); it ? renderItem(it) : renderFinal(); }
+  else { $("#detail").classList.add("hidden"); $("#home").classList.remove("hidden"); renderHome(); }
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
