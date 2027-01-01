@@ -329,6 +329,10 @@ function renderHome(){
   <li>Yeni sözləri dəftərə yaz və hər biri ilə bir cümlə qur (15 dəq).</li>
   <li>Testi həll et (15 dəq).</li>
   <li>Tapşırığı yerinə yetir (15 dəq).</li></ol></details></div>`;
+  { const L = store.level ? levelResult(store.level.picks) : null;
+    h += `<h2>Başlamazdan əvvəl</h2><a class="ms" href="#level"><div class="dot ${L ? "done" : "reading"}">${L ? "✓" : "🎯"}</div>
+    <div class="t"><b>Səviyyə testi (30 sual)</b><small>İndiki səviyyəni ölçmək üçün, təxminən 25–30 dəqiqə</small></div>
+    <div class="score">${L ? `${L.score}/30 · ${L.lvl}` : ""}</div></a>`; }
   for (const w of [1,2,3,4]) {
     h += `<h2>${weeks[w]}</h2><div class="week">`;
     for (const it of ITEMS.filter(i => i.week === w)) {
@@ -475,10 +479,110 @@ function renderFinal(){
   window.scrollTo(0,0);
 }
 
+const LEVEL = {
+ id:"level", title:"Səviyyə testi (30 sual)",
+ intro:"Bu test ingilis dilində indiki səviyyəni ölçür. 30 sual var, təxminən 25–30 dəqiqə çəkir. Lüğət, tərcümə proqramı və ya kömək istifadə etmə. Bilmədiyin sualda ən yaxşı təxminini seç. Suallar asandan çətinə doğru gedir.",
+ bands:[
+  {code:"A1", from:0, to:6, pass:4},
+  {code:"A2", from:6, to:14, pass:5},
+  {code:"B1", from:14, to:22, pass:5},
+  {code:"B2", from:22, to:30, pass:5}
+ ],
+ qs:[
+  // A1
+  {q:"My sister ___ twelve years old.", a:["is","are","am","be"]},
+  {q:"___ you like pizza?", a:["Do","Does","Are","Is"]},
+  {q:"There are three ___ on the table.", a:["apples","apple","an apple","appleses"]},
+  {q:"I get up ___ 7 o’clock every day.", a:["at","in","on","to"]},
+  {q:"This is my friend. ___ name is Ali.", a:["His","He","Him","He’s"]},
+  {q:"We ___ football every Saturday.", a:["play","plays","playing","to play"]},
+  // A2
+  {q:"Yesterday I ___ to the cinema with my dad.", a:["went","go","goes","going"]},
+  {q:"She is ___ than her brother.", a:["taller","more tall","tallest","the tallest"]},
+  {q:"Look! It ___ outside. Take an umbrella.", a:["is raining","rains","rain","rained"]},
+  {q:"How ___ money do you have?", a:["much","many","lot","few"]},
+  {q:"Have you ever ___ to London?", a:["been","go","went","going"]},
+  {q:"I’m going ___ my grandmother tomorrow.", a:["to visit","visit","visiting","visited"]},
+  {q:"It’s cold. You ___ wear a warm jacket.", a:["should","would","did","are"]},
+  {q:"There isn’t ___ milk in the fridge.", a:["any","some","many","a"]},
+  // B1
+  {q:"If it rains tomorrow, we ___ at home.", a:["will stay","stayed","would have stayed","had stayed"]},
+  {q:"I ___ in Baku since 2020.", a:["have lived","live","am living","was living"]},
+  {q:"This book ___ by a famous writer in 1990.", a:["was written","wrote","is writing","has write"]},
+  {q:"While I ___ my homework, the phone rang.", a:["was doing","did","am doing","have done"]},
+  {q:"That’s the boy ___ father is a pilot.", a:["whose","who","which","whom"]},
+  {q:"I’m not used to ___ up so early.", a:["getting","get","got","be get"]},
+  {q:"After the long match, the players were completely ___.", a:["exhausted","exhausting","exciting","excite"]},
+  {q:"You ___ finish it today. Tomorrow is fine too.", a:["don’t have to","mustn’t","can’t","haven’t"]},
+  // B2
+  {q:"If I had known about the test, I ___ harder.", a:["would have studied","will study","would study","studied"]},
+  {q:"By the time we arrived, the film ___.", a:["had already started","already starts","has already started","was already start"]},
+  {q:"I wish I ___ play the piano.", a:["could","can","will","am able"]},
+  {q:"Hardly ___ the house when it started to rain.", a:["had I left","I had left","I left","did I left"]},
+  {q:"The football match was ___ because of the heavy snow.", a:["called off","called up","called in","called back"]},
+  {q:"He denied ___ the window.", a:["breaking","to break","break","to have break"]},
+  {q:"___ being tired, she finished the race.", a:["Despite","Although","Even","However"]},
+  {q:"The teacher made us ___ the text again.", a:["read","to read","reading","reads"]}
+ ]
+};
+
+function levelResult(picks){
+  const per = LEVEL.bands.map(b => { let s = 0; for (let i = b.from; i < b.to; i++) if (picks[i] === 0) s++; return {code:b.code, score:s, total:b.to-b.from, pass:s >= b.pass}; });
+  let lvl = "A1-dən aşağı";
+  for (const p of per) { if (p.pass) lvl = p.code; else break; }
+  return {per, lvl, score: picks.filter(p => p === 0).length};
+}
+
+function renderLevel(){
+  const r = store.level;
+  let h = `<button class="back" onclick="location.hash=''">← Bütün plan</button>
+  <div class="card zone"><h3>🎯 ${esc(LEVEL.title)}</h3><p>${esc(LEVEL.intro)}</p>`;
+  let cur = "";
+  LEVEL.qs.forEach((q, qi) => {
+    const band = LEVEL.bands.find(b => qi >= b.from && qi < b.to);
+    if (band.code !== cur) { cur = band.code; h += `<h3 style="margin-top:18px">Hissə ${LEVEL.bands.indexOf(band)+1}</h3>`; }
+    const ord = order("level" + qi, q.a.length);
+    h += `<div class="q"><p>${qi+1}. ${esc(q.q)}</p>` + ord.map(oi =>
+      `<label class="opt" data-q="${qi}" data-o="${oi}"><input type="radio" name="q${qi}" value="${oi}">${esc(q.a[oi])}</label>`).join("") + `</div>`;
+  });
+  h += `<button class="btn green" id="lcheck">Testi bitir</button><div id="lres"></div></div>`;
+  $("#detail").innerHTML = h;
+  if (r) { r.picks.forEach((p, qi) => { const el = document.querySelector(`input[name=q${qi}][value="${p}"]`); if (el) el.checked = true; }); showLevel(r); }
+  $("#lcheck").onclick = () => {
+    const picks = LEVEL.qs.map((q, qi) => { const el = document.querySelector(`input[name=q${qi}]:checked`); return el ? +el.value : -1; });
+    const empty = picks.map((p,i) => p < 0 ? i+1 : 0).filter(Boolean);
+    if (empty.length) { alert("Bu suallara cavab seç: " + empty.join(", ")); return; }
+    store.level = {picks, attempts:(r ? r.attempts : 0) + 1, at:new Date().toISOString()};
+    save(); showLevel(store.level);
+  };
+  window.scrollTo(0,0);
+}
+
+function showLevel(r){
+  const res = levelResult(r.picks);
+  document.querySelectorAll(".opt").forEach(l => {
+    l.classList.remove("right","wrong");
+    const qi = +l.dataset.q, oi = +l.dataset.o;
+    if (oi === 0) l.classList.add("right"); else if (r.picks[qi] === oi) l.classList.add("wrong");
+  });
+  $("#lres").innerHTML = `<div class="result">Nəticə: ${res.score} / 30 · Təxmini səviyyə: ${res.lvl}</div>
+  <p class="note">${res.per.map(p => `${p.code}: ${p.score}/${p.total}`).join(" · ")}</p>
+  <p><b>Nəticəni göndər:</b></p><div id="lsend"></div>`;
+  $("#lsend").innerHTML = sendButtons();
+  bindSend($("#lsend"), summaryLevel);
+}
+
+function summaryLevel(){
+  const r = store.level, res = levelResult(r.picks);
+  let s = `${name()} – Səviyyə testi (30 sual)\nBal: ${res.score}/30\nTəxmini səviyyə: ${res.lvl}\n${res.per.map(p => `${p.code}: ${p.score}/${p.total}`).join(", ")}\nCəhd: ${r.attempts}\n\n`;
+  LEVEL.qs.forEach((q, qi) => { const ok = r.picks[qi] === 0; s += `${qi+1}. ${q.q}\n   ${ok ? "✅" : "❌"} ${q.a[r.picks[qi]]}${ok ? "" : `  (düzgün: ${q.a[0]})`}\n`; });
+  return s;
+}
+
 function route(){
   const id = location.hash.slice(1);
   const it = ITEMS.find(i => i.id === id);
-  if (it || id === "final") { $("#home").classList.add("hidden"); $("#detail").classList.remove("hidden"); it ? renderItem(it) : renderFinal(); }
+  if (it || id === "final" || id === "level") { $("#home").classList.add("hidden"); $("#detail").classList.remove("hidden"); it ? renderItem(it) : (id === "level" ? renderLevel() : renderFinal()); }
   else { $("#detail").classList.add("hidden"); $("#home").classList.remove("hidden"); renderHome(); }
 }
 window.addEventListener("hashchange", route);
