@@ -82,6 +82,11 @@ textarea{min-height:90px;resize:vertical}
 .sheet a,.sheet button{display:block;width:100%;text-align:center;text-decoration:none;margin-top:8px}
 .sheet pre{white-space:pre-wrap;word-break:break-all;max-height:30vh;overflow:auto;background:var(--bg);padding:10px;border-radius:10px;font-size:.8rem}
 .empty{text-align:center;color:var(--muted);padding:10px 0}
+.sbox{margin-top:8px;padding:8px;background:var(--card2);border-radius:10px}
+.sitem{display:flex;align-items:center;gap:6px;padding:2px 0}.sitem div{flex:1}.sitem b,.scline b{color:var(--acc)}
+.srow{display:flex;gap:6px;margin-top:4px}.srow input{flex:1;min-width:0;font:inherit;font-size:.85rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px}
+.srow .btn{padding:7px 10px;font-size:.85rem}
+.scline{grid-column:1/-1;font-size:.85rem;margin:-2px 0 6px;padding-left:10px;border-left:2px solid var(--acc)}
 </style>
 </head>
 <body>
@@ -105,25 +110,25 @@ const KEY = "vaqif-tracker-v1";
 const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 const TEMPLATES = {
   a: { label: "CSCA, IELTS, Holberton, Sport", tasks: [
-    {group:"CSCA Mathematics", name:"Practice questions", target:400, unit:"questions", step:10},
-    {group:"IELTS", name:"Listening", target:5, unit:"tests", step:1},
-    {group:"IELTS", name:"Reading", target:4, unit:"tests", step:1},
-    {group:"IELTS", name:"Writing Task 1", target:3, unit:"essays", step:1},
-    {group:"IELTS", name:"Writing Task 2", target:3, unit:"essays", step:1},
+    {group:"CSCA Mathematics", name:"Practice questions", target:500, unit:"questions", step:10, scores:true},
+    {group:"IELTS", name:"Listening", target:5, unit:"tests", step:1, scores:true},
+    {group:"IELTS", name:"Reading", target:5, unit:"tests", step:1, scores:true},
+    {group:"IELTS", name:"Writing Task 1", target:3, unit:"essays", step:1, scores:true},
+    {group:"IELTS", name:"Writing Task 2", target:3, unit:"essays", step:1, scores:true},
     {group:"Holberton", name:"Attendance days", target:3, unit:"days", step:1},
-    {group:"Sport", name:"Press (Пресс)", target:800, unit:"reps", step:50}
+    {group:"Sport", name:"Press (Пресс)", target:800, unit:"reps", step:50},
+    {group:"Sport", name:"Squats (Приседания)", target:800, unit:"reps", step:50}
   ]},
   b: { label: "Reading, Listening, Writing, Tests, Teachers, Videos", tasks: [
-    {group:"English", name:"Reading", target:5, unit:"", step:1},
-    {group:"English", name:"Listening", target:5, unit:"", step:1},
-    {group:"English", name:"Writing (5–6)", target:5, unit:"", step:1},
-    {group:"Tests", name:"Tests", target:550, unit:"questions", step:10},
+    {group:"English", name:"Reading", target:5, unit:"", step:1, scores:true},
+    {group:"English", name:"Listening", target:5, unit:"", step:1, scores:true},
+    {group:"English", name:"Writing (5–6)", target:5, unit:"", step:1, scores:true},
+    {group:"Tests", name:"Tests", target:500, unit:"questions", step:10, scores:true},
     {group:"Teachers", name:"Vüsal müəllim's tasks", target:100, unit:"%", step:10},
     {group:"Teachers", name:"Nəzir abi's tasks", target:100, unit:"%", step:10},
     {group:"Videos", name:"Videos", target:150, unit:"min", step:5}
   ]}
 };
-const SCORE_SUGGESTIONS = ["IELTS Listening","IELTS Reading","IELTS Writing Task 1","IELTS Writing Task 2","IELTS mock (overall)","CSCA Mathematics mock","Practice test","Vüsal müəllim","Nəzir abi"];
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -158,7 +163,23 @@ let report = null;      // data of a status that was sent (read-only view)
 let incomingPlan = null;
 let linkError = false;
 
-if (!Object.keys(store.weeks).length) { getWeek(curWeek).tasks = fromTemplate("a"); save(); }
+if (!Object.keys(store.weeks).length) { getWeek(curWeek).tasks = fromTemplate("a"); store.v = 2; save(); }
+/* update tasks saved before Jan 1 2027 changes: tests 500, reading 5, squats added, score notes under tasks */
+if ((store.v||1) < 2) {
+  Object.values(store.weeks).forEach(w => {
+    const ts = w.tasks || [];
+    ts.forEach(t => {
+      if (t.name === "Practice questions" && t.target === 400) t.target = 500;
+      if (t.group === "IELTS" && t.name === "Reading" && t.target === 4) t.target = 5;
+      if (t.name === "Tests" && t.target === 550) t.target = 500;
+      if (/practice questions|listening|reading|writing|tests/i.test(t.name)) t.scores = true;
+    });
+    const pi = ts.findIndex(t => t.name === "Press (Пресс)");
+    if (pi >= 0 && !ts.some(t => /squat|присед/i.test(t.name)))
+      ts.splice(pi+1, 0, {id: uid(), group:"Sport", name:"Squats (Приседания)", target:800, unit:"reps", step:50});
+  });
+  store.v = 2; save();
+}
 
 /* ---------- maths ---------- */
 function done(w, t) {
@@ -219,15 +240,17 @@ function emptyWeek(){
     ${prev && prev.tasks.length ? `<button class="btn pri full" data-act="copyprev">Use last week's tasks</button>` : ""}
     <button class="btn full" data-act="gotab" data-tab="plan">Set this week's tasks</button></div>`;
 }
-function scoreForm(day){
-  return `<div class="row"><input type="text" id="sc-test" list="sc-list" placeholder="Test, e.g. IELTS Reading"><input type="text" id="sc-score" placeholder="Score, e.g. 6.5 or 32/40" style="flex:.8"></div>
-    <datalist id="sc-list">${SCORE_SUGGESTIONS.map(s=>`<option value="${esc(s)}">`).join("")}</datalist>
-    <input type="text" id="sc-note" placeholder="Note (optional): what went well, mistakes…" style="margin-top:8px">
-    <button class="btn pri full" data-act="addscore" data-day="${day}">Add score</button>`;
+const taskLabel = t => t.group && t.group !== t.name ? `${t.group} ${t.name}` : t.name;
+const scoresOf = (w, t, day) => (w.scores||[]).filter(s => s.taskId === t.id && (day === undefined || s.day === day)).sort((a,b)=>a.day-b.day);
+const looseScores = w => (w.scores||[]).filter(s => !s.taskId || !w.tasks.some(t => t.id === s.taskId)).sort((a,b)=>a.day-b.day);
+function scoreBox(w, t){
+  const list = scoresOf(w, t, curDay);
+  return `<div class="sbox">${list.map(s => `<div class="sitem"><div>Score: <b>${esc(s.score)}</b>${s.note?` <span class="small">· ${esc(s.note)}</span>`:""}</div><button class="btn del" data-act="delscore" data-id="${s.id}" aria-label="Delete score">✕</button></div>`).join("")}
+    <div class="srow"><input type="text" class="sc-score" placeholder="Score, e.g. 6.5 or 32/40"><input type="text" class="sc-note" placeholder="Note: mistakes, what to fix"><button class="btn" data-act="addscore" data-id="${t.id}">Add</button></div></div>`;
 }
-function scoreItems(w, list, editable){
+function scoreItems(w, list, editable, withTest){
   if (!list.length) return `<div class="small" style="margin-top:8px">No scores yet.</div>`;
-  return `<ul class="scorelist">${list.map(s => `<li><div><span class="small">${dayLabel(curWeekOf(w), s.day)}</span><br>${esc(s.test)}: <b>${esc(s.score)}</b>${s.note?`<div class="small">${esc(s.note)}</div>`:""}</div>${editable?`<button class="btn del" data-act="delscore" data-id="${s.id}" aria-label="Delete">✕</button>`:""}</li>`).join("")}</ul>`;
+  return `<ul class="scorelist">${list.map(s => `<li><div><span class="small">${dayLabel(curWeekOf(w), s.day)}</span><br>${withTest?esc(s.test)+": ":""}<b>${esc(s.score)}</b>${s.note?`<div class="small">${esc(s.note)}</div>`:""}</div>${editable?`<button class="btn del" data-act="delscore" data-id="${s.id}" aria-label="Delete">✕</button>`:""}</li>`).join("")}</ul>`;
 }
 let _weekKeyFor = new Map();
 const curWeekOf = w => _weekKeyFor.get(w) || curWeek;
@@ -248,12 +271,12 @@ function renderToday(){
           <input type="number" inputmode="decimal" min="0" value="${esc(v)}" placeholder="0" data-act="set" data-id="${t.id}">
           <button class="ibtn" data-act="inc" data-id="${t.id}" aria-label="More">+</button></div></div>
         <div class="bar"><i class="${tone(p)}" style="width:${Math.min(p,100)}%"></i></div>
-        <div class="sub">This week: ${done(w,t)} of ${t.target}${unitTxt(t)} · ${Math.round(p)}%</div></div>`;
+        <div class="sub">This week: ${done(w,t)} of ${t.target}${unitTxt(t)} · ${Math.round(p)}%</div>${t.scores ? scoreBox(w,t) : ""}</div>`;
     });
   });
   h += `</div>`;
-  const todays = w.scores.filter(s => s.day === curDay);
-  h += `<div class="card"><h2>Scores (${DAYS[curDay]})</h2><div class="small">Write down any test or mock score you got.</div>${scoreForm(curDay)}${scoreItems(w, todays, true)}</div>`;
+  const loose = looseScores(w).filter(s => s.day === curDay);
+  if (loose.length) h += `<div class="card"><h2>Other scores (${DAYS[curDay]})</h2>${scoreItems(w, loose, true, true)}</div>`;
   h += `<div class="card"><h2>Notes and feedback for Nazir</h2>
     <textarea data-act="note" placeholder="How did today go? What was hard? Anything you need?">${esc(w.notes[curDay]||"")}</textarea>
     <button class="btn full" data-act="senddaily">Send today's update</button></div>`;
@@ -278,14 +301,16 @@ function renderWeek(w, k, readonly){
   h += `<div class="card"><h2>Tasks</h2><div class="stat">`;
   w.tasks.forEach(t => { const p = pct(w,t);
     h += `<div>${esc(t.name)}<div class="small">${esc(t.group||"")}${t.group?" · ":""}${done(w,t)} of ${t.target}${unitTxt(t)}</div></div>
-      <div class="bar"><i class="${tone(p)}" style="width:${Math.min(p,100)}%"></i></div><div class="pc t${tone(p)}">${Math.round(p)}%</div>`; });
+      <div class="bar"><i class="${tone(p)}" style="width:${Math.min(p,100)}%"></i></div><div class="pc t${tone(p)}">${Math.round(p)}%</div>`;
+    const sc = scoresOf(w, t);
+    if (sc.length) h += `<div class="scline">${sc.map(s => `${DAYS[s.day]}: <b>${esc(s.score)}</b>${s.note?` <span class="small">(${esc(s.note)})</span>`:""}`).join("<br>")}</div>`; });
   h += `</div></div>`;
   h += `<div class="card"><h2>Day by day</h2><div class="grid"><table><tr><th>Task</th>${DAYS.map(d=>`<th>${d}</th>`).join("")}</tr>`;
   w.tasks.forEach(t => { const l = w.log[t.id]||{};
     h += `<tr><td>${esc(t.name)}</td>${DAYS.map((_,i)=>`<td>${l[i]!==undefined && l[i]!=="" && num(l[i])!==0 ? esc(l[i]) : "·"}</td>`).join("")}</tr>`; });
   h += `</table></div></div>`;
-  const sc = [...w.scores].sort((a,b)=>a.day-b.day);
-  h += `<div class="card"><h2>Scores</h2>${scoreItems(w, sc, !readonly)}</div>`;
+  const loose = looseScores(w);
+  if (loose.length) h += `<div class="card"><h2>Other scores</h2>${scoreItems(w, loose, !readonly, true)}</div>`;
   const notes = DAYS.map((_,i)=>i).filter(i => (w.notes[i]||"").trim());
   h += `<div class="card"><h2>Daily notes</h2>${notes.length ? notes.map(i=>`<div class="note"><span class="small">${dayLabel(k,i)}</span><br>${esc(w.notes[i])}</div>`).join("") : `<div class="small">No notes yet.</div>`}</div>`;
   h += `<div class="card"><h2>Feedback for Nazir</h2>${readonly
@@ -309,7 +334,7 @@ function renderPlan(){
       <div><label>Weekly target</label><input class="f" type="number" inputmode="decimal" min="0" value="${esc(t.target)}" data-act="pf" data-f="target" data-id="${t.id}"></div>
       <div><label>Unit</label><input type="text" value="${esc(t.unit)}" placeholder="e.g. tests, min, %" data-act="pf" data-f="unit" data-id="${t.id}"></div>
       <div><label>+ / − step</label><input class="f" type="number" inputmode="decimal" min="1" value="${esc(t.step||1)}" data-act="pf" data-f="step" data-id="${t.id}"></div>
-      <div style="display:flex;align-items:flex-end;justify-content:flex-end"><button class="btn del" data-act="deltask" data-id="${t.id}">Remove</button></div></div>`;
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:6px"><label style="display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--ink)"><input type="checkbox" ${t.scores?"checked":""} data-act="pf" data-f="scores" data-id="${t.id}"> Score notes</label><button class="btn del" data-act="deltask" data-id="${t.id}">Remove</button></div></div>`;
   });
   if (!w.tasks.length) h += `<div class="empty">No tasks yet.</div>`;
   h += `<button class="btn full" data-act="addtask">+ Add a task</button></div>`;
@@ -335,7 +360,7 @@ function applyTasks(k, tasks){
   const old = w.tasks;
   w.tasks = tasks.map(t => {
     const m = old.find(o => o.name.trim().toLowerCase() === String(t.name).trim().toLowerCase() && (o.group||"").trim().toLowerCase() === String(t.group||"").trim().toLowerCase());
-    return { id: m ? m.id : uid(), group: t.group||"", name: t.name||"Task", target: num(t.target), unit: t.unit||"", step: num(t.step)||1 };
+    return { id: m ? m.id : uid(), group: t.group||"", name: t.name||"Task", target: num(t.target), unit: t.unit||"", step: num(t.step)||1, scores: !!t.scores };
   });
   save();
 }
@@ -345,18 +370,20 @@ function dailyText(){
   const w = getWeek(curWeek);
   const lines = [`${CONFIG.studentName} · ${dayLabel(curWeek, curDay)}`, ""];
   w.tasks.forEach(t => { const v = num((w.log[t.id]||{})[curDay]);
-    lines.push(`${t.name}: ${t.unit==="%" ? (v? v+"% done" : "–") : (v||0)+unitTxt(t)} (week ${done(w,t)}/${t.target}${unitTxt(t)})`); });
-  const sc = w.scores.filter(s=>s.day===curDay);
-  if (sc.length){ lines.push("", "Scores:"); sc.forEach(s => lines.push(`• ${s.test}: ${s.score}${s.note?" – "+s.note:""}`)); }
+    lines.push(`${taskLabel(t)}: ${t.unit==="%" ? (v? v+"% done" : "–") : (v||0)+unitTxt(t)} (week ${done(w,t)}/${t.target}${unitTxt(t)})`);
+    scoresOf(w, t, curDay).forEach(s => lines.push(`   Score: ${s.score}${s.note?" – "+s.note:""}`)); });
+  const sc = looseScores(w).filter(s=>s.day===curDay);
+  if (sc.length){ lines.push("", "Other scores:"); sc.forEach(s => lines.push(`• ${s.test}: ${s.score}${s.note?" – "+s.note:""}`)); }
   if ((w.notes[curDay]||"").trim()) lines.push("", "Notes:", w.notes[curDay].trim());
   return lines.join("\n");
 }
 function weeklyText(link){
   const w = getWeek(curWeek), o = overall(w);
   const lines = [`${CONFIG.studentName} · weekly status, ${weekLabel(curWeek)}`, `Overall: ${round(o)}% (target ${CONFIG.weeklyTarget}%)`, ""];
-  w.tasks.forEach(t => { const p = pct(w,t); lines.push(`${mark(p)} ${t.group && t.group!==t.name ? t.group+" – " : ""}${t.name}: ${done(w,t)}/${t.target}${unitTxt(t)} (${Math.round(p)}%)`); });
-  const sc = [...w.scores].sort((a,b)=>a.day-b.day);
-  if (sc.length){ lines.push("", "Scores:"); sc.forEach(s => lines.push(`• ${DAYS[s.day]}: ${s.test} ${s.score}${s.note?" – "+s.note:""}`)); }
+  w.tasks.forEach(t => { const p = pct(w,t); lines.push(`${mark(p)} ${t.group && t.group!==t.name ? t.group+" – " : ""}${t.name}: ${done(w,t)}/${t.target}${unitTxt(t)} (${Math.round(p)}%)`);
+    scoresOf(w, t).forEach(s => lines.push(`   ${DAYS[s.day]} score: ${s.score}${s.note?" – "+s.note:""}`)); });
+  const sc = looseScores(w);
+  if (sc.length){ lines.push("", "Other scores:"); sc.forEach(s => lines.push(`• ${DAYS[s.day]}: ${s.test} ${s.score}${s.note?" – "+s.note:""}`)); }
   if ((w.feedback||"").trim()) lines.push("", "Feedback:", w.feedback.trim());
   lines.push("", "Full status with daily notes:", link);
   return lines.join("\n");
@@ -414,9 +441,10 @@ document.addEventListener("click", async e => {
       const t = w.tasks.find(x=>x.id===id); const cur = num((w.log[id]||{})[curDay]);
       setLog(id, cur + (act==="inc"?1:-1)*(num(t.step)||1)); break; }
     case "addscore": {
-      const test = $("#sc-test").value.trim(), score = $("#sc-score").value.trim(), note = $("#sc-note").value.trim();
-      if (!test || !score) { alert("Write the test name and the score."); return; }
-      w.scores.push({id:uid(), day:+el.dataset.day, test, score, note}); save(); break; }
+      const box = el.closest(".task"), t = w.tasks.find(x=>x.id===id); if (!box || !t) return;
+      const score = box.querySelector(".sc-score").value.trim(), note = box.querySelector(".sc-note").value.trim();
+      if (!score) { alert("Write the score first."); return; }
+      (w.scores = w.scores || []).push({id:uid(), day:curDay, taskId:t.id, test:taskLabel(t), score, note}); save(); break; }
     case "delscore": if (!confirm("Delete this score?")) return; w.scores = w.scores.filter(s=>s.id!==id); save(); break;
     case "addtask": w.tasks.push({id:uid(), group:"", name:"New task", target:1, unit:"", step:1}); save(); break;
     case "deltask": if (!confirm("Remove this task from this week?")) return; w.tasks = w.tasks.filter(t=>t.id!==id); save(); break;
@@ -430,7 +458,7 @@ document.addEventListener("click", async e => {
       openSheet("Send weekly status", weeklyText(link), link); return; }
     case "sendplan": {
       if (!w.tasks.length) { alert("Add tasks first."); return; }
-      const link = baseUrl() + "#p=" + await pack({v:1, week:curWeek, tasks:w.tasks.map(({group,name,target,unit,step})=>({group,name,target,unit,step}))});
+      const link = baseUrl() + "#p=" + await pack({v:1, week:curWeek, tasks:w.tasks.map(({group,name,target,unit,step,scores})=>({group,name,target,unit,step,scores}))});
       openSheet("Send task link", `Your tasks for ${weekLabel(curWeek)}:\n${w.tasks.map(t=>`• ${t.name}: ${t.target}${unitTxt(t)}`).join("\n")}\n\nOpen this link to load them:\n${link}`, link); return; }
     case "copy": { const ok = await copyText($("#sheet")._text); el.textContent = ok ? "Copied" : "Copy didn't work"; return; }
     case "nshare": try { await navigator.share({text: $("#sheet")._text}); } catch(_){} return;
@@ -444,7 +472,7 @@ document.addEventListener("change", e => {
   const w = getWeek(curWeek);
   if (act === "set") { setLog(el.dataset.id, el.value); render(); }
   if (act === "pf") { const t = w.tasks.find(x=>x.id===el.dataset.id); if (!t) return;
-    t[el.dataset.f] = (el.dataset.f==="target"||el.dataset.f==="step") ? num(el.value) : el.value; save(); }
+    t[el.dataset.f] = el.dataset.f==="scores" ? el.checked : (el.dataset.f==="target"||el.dataset.f==="step") ? num(el.value) : el.value; save(); }
 });
 document.addEventListener("input", e => {
   const el = e.target, act = el.dataset.act, w = getWeek(curWeek);
