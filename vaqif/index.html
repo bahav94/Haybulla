@@ -80,7 +80,7 @@ textarea{min-height:90px;resize:vertical}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:20}
 .sheet .box{background:var(--card);width:100%;max-width:640px;border-radius:16px 16px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom))}
 .sheet a,.sheet button{display:block;width:100%;text-align:center;text-decoration:none;margin-top:8px}
-.sheet pre{white-space:pre-wrap;max-height:30vh;overflow:auto;background:var(--bg);padding:10px;border-radius:10px;font-size:.8rem}
+.sheet pre{white-space:pre-wrap;word-break:break-all;max-height:30vh;overflow:auto;background:var(--bg);padding:10px;border-radius:10px;font-size:.8rem}
 .empty{text-align:center;color:var(--muted);padding:10px 0}
 </style>
 </head>
@@ -248,7 +248,7 @@ function renderToday(){
           <input type="number" inputmode="decimal" min="0" value="${esc(v)}" placeholder="0" data-act="set" data-id="${t.id}">
           <button class="ibtn" data-act="inc" data-id="${t.id}" aria-label="More">+</button></div></div>
         <div class="bar"><i class="${tone(p)}" style="width:${Math.min(p,100)}%"></i></div>
-        <div class="sub">This week: ${done(w,t)}${unitTxt(t)} of ${t.target}${unitTxt(t)} · ${Math.round(p)}%</div></div>`;
+        <div class="sub">This week: ${done(w,t)} of ${t.target}${unitTxt(t)} · ${Math.round(p)}%</div></div>`;
     });
   });
   h += `</div>`;
@@ -265,14 +265,14 @@ function ringSvg(p){
   const r = 46, c = 2*Math.PI*r, col = {g:"var(--g)",a:"var(--a)",r:"var(--r)"}[tone(p)];
   return `<svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--card2)" stroke-width="12"/>
     <circle cx="60" cy="60" r="${r}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c*Math.min(p,100)/100} ${c}" transform="rotate(-90 60 60)"/>
-    <text x="60" y="66" text-anchor="middle" fill="var(--ink)" font-size="22" font-weight="800">${Math.round(p)}%</text></svg>`;
+    <text x="60" y="66" text-anchor="middle" fill="var(--ink)" font-size="22" font-weight="800">${round(p)}%</text></svg>`;
 }
 function renderWeek(w, k, readonly){
   _weekKeyFor.set(w, k);
   if (!w.tasks.length) return readonly ? `<div class="card empty">No tasks in this status.</div>` : emptyWeek();
   const o = overall(w), gap = CONFIG.weeklyTarget - o;
   let h = `<div class="card"><h2>Overall this week</h2><div class="ring">${ringSvg(o)}<div>
-      <div class="big t${tone(o)}">${round(o)}%</div><div>Target: ${CONFIG.weeklyTarget}%</div>
+      <div class="big t${tone(o)}">${gap <= 0 ? "On target" : "Below target"}</div><div>Target: ${CONFIG.weeklyTarget}%</div>
       <div class="small">${gap <= 0 ? "Target reached." : `${round(gap)}% short of the target.`}</div></div></div>
       <div class="small" style="margin-top:8px">Each task counts equally, and a task counts at most 100%.</div></div>`;
   h += `<div class="card"><h2>Tasks</h2><div class="stat">`;
