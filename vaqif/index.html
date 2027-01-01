@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111418">
+<title>Vaqif · Weekly tracker</title>
+<script>
+/* ===================== SETTINGS =====================
+   studentName: shown on the page and in the messages.
+   weeklyTarget: overall % the week should reach.
+   ==================================================== */
+const CONFIG = { studentName: "Vaqif", weeklyTarget: 90 };
+</script>
+<style>
+:root{--bg:#111418;--card:#1b2027;--card2:#242b34;--ink:#eef1f5;--muted:#9aa4b2;--line:#2e3641;--g:#4ade80;--a:#fbbf24;--r:#f87171;--acc:#5eead4;--blue:#60a5fa}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
+.wrap{max-width:640px;margin:0 auto;padding:0 12px 90px}
+header{padding:16px 0 8px}
+header h1{font-size:1.25rem;margin:0}
+.weeknav{display:flex;align-items:center;gap:8px;margin-top:8px}
+.weeknav .lbl{flex:1;text-align:center;font-weight:600}
+.weeknav button,.chip,.btn,.ibtn{font:inherit;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.weeknav button{width:40px;height:36px;font-size:1.1rem}
+.small{font-size:.82rem;color:var(--muted)}
+.tabs{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+.tabs button{flex:1;padding:9px 4px;font:inherit;font-weight:600;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:10px}
+.tabs button.on{color:#0b1410;background:var(--acc);border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.card h2{font-size:1rem;margin:0 0 10px}
+.days{display:flex;gap:4px;overflow-x:auto;padding:2px 0 6px}
+.chip{padding:6px 8px;min-width:46px;text-align:center;font-size:.85rem;line-height:1.2}
+.chip b{display:block}
+.chip.on{background:var(--blue);color:#081322;border-color:var(--blue)}
+.chip.today:not(.on){border-color:var(--blue)}
+.grp{font-weight:700;margin:14px 0 2px;display:flex;justify-content:space-between}
+.grp:first-child{margin-top:0}
+.task{padding:10px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:0}
+.trow{display:flex;align-items:center;gap:8px}
+.tname{flex:1;font-weight:600}
+.tname small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+.ctr{display:flex;align-items:center;gap:6px}
+.ibtn{width:38px;height:38px;border-radius:50%;font-size:1.2rem;line-height:1}
+.ctr input{width:70px;height:38px;text-align:center;font:inherit;font-weight:700;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.bar{height:7px;background:var(--card2);border-radius:6px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;border-radius:6px}
+.g{background:var(--g)}.a{background:var(--a)}.r{background:var(--r)}
+.tg{color:var(--g)}.ta{color:var(--a)}.tr{color:var(--r)}
+.sub{font-size:.8rem;color:var(--muted);margin-top:4px}
+textarea,input[type=text],input[type=number].f,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px}
+textarea{min-height:90px;resize:vertical}
+.btn{padding:10px 14px;font-weight:600}
+.btn.pri{background:var(--acc);color:#0b1410;border-color:var(--acc)}
+.btn.full{width:100%;margin-top:10px}
+.btn.del{background:transparent;color:var(--r);border-color:transparent;padding:6px 8px}
+.row{display:flex;gap:8px;margin-top:8px}
+.row>*{flex:1}
+.scorelist{margin:8px 0 0;padding:0;list-style:none}
+.scorelist li{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.scorelist li div{flex:1}
+.scorelist b{color:var(--acc)}
+.ring{display:flex;align-items:center;gap:16px}
+.ring svg{flex:none}
+.ring .big{font-size:1.5rem;font-weight:800}
+.stat{display:grid;grid-template-columns:1fr 1.2fr auto;gap:6px 10px;align-items:center}
+.stat .bar{margin:0}
+.stat .pc{font-weight:700;text-align:right;min-width:48px}
+.grid{overflow-x:auto}
+.grid table{border-collapse:collapse;font-size:.8rem;width:100%}
+.grid th,.grid td{padding:5px 4px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.grid th:first-child,.grid td:first-child{text-align:left;white-space:normal;min-width:110px}
+.note{padding:8px 0;border-top:1px solid var(--line);white-space:pre-wrap}
+.banner{background:#15312a;border:1px solid #1f5a4a;border-radius:12px;padding:12px;margin:10px 0}
+.banner.warn{background:#3a2d12;border-color:#6b5215}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.plan .wide{grid-column:1/-1}
+.plan label{font-size:.75rem;color:var(--muted);display:block}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet .box{background:var(--card);width:100%;max-width:640px;border-radius:16px 16px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom))}
+.sheet a,.sheet button{display:block;width:100%;text-align:center;text-decoration:none;margin-top:8px}
+.sheet pre{white-space:pre-wrap;max-height:30vh;overflow:auto;background:var(--bg);padding:10px;border-radius:10px;font-size:.8rem}
+.empty{text-align:center;color:var(--muted);padding:10px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="title">Weekly tracker</h1>
+    <div class="weeknav" id="weeknav"></div>
+  </header>
+  <div id="banner"></div>
+  <div class="tabs" id="tabs">
+    <button data-tab="today">Today</button>
+    <button data-tab="week">Week status</button>
+    <button data-tab="plan">Tasks</button>
+  </div>
+  <main id="app"></main>
+</div>
+<div id="sheet"></div>
+
+<script>
+const KEY = "vaqif-tracker-v1";
+const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const TEMPLATES = {
+  a: { label: "CSCA, IELTS, Holberton, Sport", tasks: [
+    {group:"CSCA Mathematics", name:"Practice questions", target:400, unit:"questions", step:10},
+    {group:"IELTS", name:"Listening", target:5, unit:"tests", step:1},
+    {group:"IELTS", name:"Reading", target:4, unit:"tests", step:1},
+    {group:"IELTS", name:"Writing Task 1", target:3, unit:"essays", step:1},
+    {group:"IELTS", name:"Writing Task 2", target:3, unit:"essays", step:1},
+    {group:"Holberton", name:"Attendance days", target:3, unit:"days", step:1},
+    {group:"Sport", name:"Press (Пресс)", target:800, unit:"reps", step:50}
+  ]},
+  b: { label: "Reading, Listening, Writing, Tests, Teachers, Videos", tasks: [
+    {group:"English", name:"Reading", target:5, unit:"", step:1},
+    {group:"English", name:"Listening", target:5, unit:"", step:1},
+    {group:"English", name:"Writing (5–6)", target:5, unit:"", step:1},
+    {group:"Tests", name:"Tests", target:550, unit:"questions", step:10},
+    {group:"Teachers", name:"Vüsal müəllim's tasks", target:100, unit:"%", step:10},
+    {group:"Teachers", name:"Nəzir abi's tasks", target:100, unit:"%", step:10},
+    {group:"Videos", name:"Videos", target:150, unit:"min", step:5}
+  ]}
+};
+const SCORE_SUGGESTIONS = ["IELTS Listening","IELTS Reading","IELTS Writing Task 1","IELTS Writing Task 2","IELTS mock (overall)","CSCA Mathematics mock","Practice test","Vüsal müəllim","Nəzir abi"];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2,"0");
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseISO = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const addDays = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+const mondayOf = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - (x.getDay()+6)%7); return x; };
+const fmt = d => d.toLocaleDateString("en-GB", {day:"numeric", month:"short"});
+const uid = () => Math.random().toString(36).slice(2,9);
+const num = v => { const n = parseFloat(String(v).replace(",", ".")); return isNaN(n) ? 0 : n; };
+const round = n => Math.round(n*10)/10;
+const weekLabel = k => { const m = parseISO(k); return `${fmt(m)} – ${fmt(addDays(m,6))}`; };
+const dayLabel = (k,i) => `${DAYS[i]} ${fmt(addDays(parseISO(k), i))}`;
+const tone = p => p >= CONFIG.weeklyTarget ? "g" : p >= 50 ? "a" : "r";
+const mark = p => p >= CONFIG.weeklyTarget ? "✅" : p >= 50 ? "🟡" : "🔴";
+
+/* ---------- storage ---------- */
+let store;
+try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { store = {}; }
+store.weeks = store.weeks || {};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {} };
+const blankWeek = () => ({ tasks:[], log:{}, notes:{}, scores:[], feedback:"" });
+const getWeek = k => store.weeks[k] || (store.weeks[k] = blankWeek());
+const fromTemplate = key => TEMPLATES[key].tasks.map(t => ({...t, id: uid()}));
+
+const todayKey = iso(mondayOf(new Date()));
+const todayIdx = (new Date().getDay()+6)%7;
+let curWeek = todayKey, curDay = todayIdx, tab = "today";
+let report = null;      // data of a status that was sent (read-only view)
+let incomingPlan = null;
+let linkError = false;
+
+if (!Object.keys(store.weeks).length) { getWeek(curWeek).tasks = fromTemplate("a"); save(); }
+
+/* ---------- maths ---------- */
+function done(w, t) {
+  const vals = Object.values(w.log[t.id] || {}).map(num);
+  if (t.unit === "%") return vals.length ? Math.max(...vals) : 0;
+  return round(vals.reduce((a,b) => a+b, 0));
+}
+const pct = (w,t) => t.target > 0 ? done(w,t) / t.target * 100 : 0;
+const overall = w => w.tasks.length ? w.tasks.reduce((a,t) => a + Math.min(pct(w,t),100), 0) / w.tasks.length : 0;
+const unitTxt = t => t.unit === "%" ? "%" : (t.unit ? " " + t.unit : "");
+const groups = tasks => { const g = []; tasks.forEach(t => { let x = g.find(y => y.name === (t.group||"")); if (!x) g.push(x = {name:t.group||"", tasks:[]}); x.tasks.push(t); }); return g; };
+
+/* ---------- encode data for links ---------- */
+function b64u(bytes){ let s=""; for (let i=0;i<bytes.length;i++) s+=String.fromCharCode(bytes[i]); return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+function unb64u(str){ str=str.replace(/-/g,"+").replace(/_/g,"/"); while(str.length%4) str+="="; const s=atob(str); return Uint8Array.from(s, c=>c.charCodeAt(0)); }
+async function pack(obj){
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  if (window.CompressionStream) {
+    try { const st = new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+          return "z" + b64u(new Uint8Array(await new Response(st).arrayBuffer())); } catch(e) {}
+  }
+  return "j" + b64u(bytes);
+}
+async function unpack(s){
+  let raw = unb64u(s.slice(1));
+  if (s[0] === "z") { const st = new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw")); raw = new Uint8Array(await new Response(st).arrayBuffer()); }
+  return JSON.parse(new TextDecoder().decode(raw));
+}
+const baseUrl = () => location.href.split("#")[0];
+
+/* ---------- header ---------- */
+function renderHeader(){
+  const name = report ? report.name : CONFIG.studentName;
+  $("#title").textContent = `${name} · weekly tracker`;
+  const k = report ? report.week : curWeek;
+  $("#weeknav").innerHTML = report
+    ? `<div class="lbl">${weekLabel(k)}</div>`
+    : `<button data-act="prevw" aria-label="Previous week">‹</button>
+       <div class="lbl">${weekLabel(k)}${k===todayKey?"":`<div class="small">not this week · <a href="#" data-act="thisw" style="color:var(--blue)">back to this week</a></div>`}</div>
+       <button data-act="nextw" aria-label="Next week">›</button>`;
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  $("#tabs").style.display = report ? "none" : "flex";
+}
+
+/* ---------- Today ---------- */
+function dayChips(){
+  let h = `<div class="days">`;
+  for (let i=0;i<7;i++){
+    const d = addDays(parseISO(curWeek), i);
+    const isToday = curWeek===todayKey && i===todayIdx;
+    h += `<button class="chip${i===curDay?" on":""}${isToday?" today":""}" data-act="day" data-i="${i}"><b>${DAYS[i]}</b>${d.getDate()}</button>`;
+  }
+  return h + `</div>`;
+}
+function emptyWeek(){
+  const prev = store.weeks[iso(addDays(parseISO(curWeek),-7))];
+  return `<div class="card"><div class="empty">No tasks for this week yet.</div>
+    ${prev && prev.tasks.length ? `<button class="btn pri full" data-act="copyprev">Use last week's tasks</button>` : ""}
+    <button class="btn full" data-act="gotab" data-tab="plan">Set this week's tasks</button></div>`;
+}
+function scoreForm(day){
+  return `<div class="row"><input type="text" id="sc-test" list="sc-list" placeholder="Test, e.g. IELTS Reading"><input type="text" id="sc-score" placeholder="Score, e.g. 6.5 or 32/40" style="flex:.8"></div>
+    <datalist id="sc-list">${SCORE_SUGGESTIONS.map(s=>`<option value="${esc(s)}">`).join("")}</datalist>
+    <input type="text" id="sc-note" placeholder="Note (optional): what went well, mistakes…" style="margin-top:8px">
+    <button class="btn pri full" data-act="addscore" data-day="${day}">Add score</button>`;
+}
+function scoreItems(w, list, editable){
+  if (!list.length) return `<div class="small" style="margin-top:8px">No scores yet.</div>`;
+  return `<ul class="scorelist">${list.map(s => `<li><div><span class="small">${dayLabel(curWeekOf(w), s.day)}</span><br>${esc(s.test)}: <b>${esc(s.score)}</b>${s.note?`<div class="small">${esc(s.note)}</div>`:""}</div>${editable?`<button class="btn del" data-act="delscore" data-id="${s.id}" aria-label="Delete">✕</button>`:""}</li>`).join("")}</ul>`;
+}
+let _weekKeyFor = new Map();
+const curWeekOf = w => _weekKeyFor.get(w) || curWeek;
+
+function renderToday(){
+  const w = getWeek(curWeek);
+  let h = dayChips();
+  if (!w.tasks.length) return h + emptyWeek();
+  h += `<div class="card"><h2>${dayLabel(curWeek, curDay)} · what did you do?</h2>`;
+  groups(w.tasks).forEach(g => {
+    if (g.name) h += `<div class="grp"><span>${esc(g.name)}</span></div>`;
+    g.tasks.forEach(t => {
+      const v = (w.log[t.id]||{})[curDay] ?? "";
+      const p = pct(w,t), isPct = t.unit === "%";
+      h += `<div class="task"><div class="trow">
+          <div class="tname">${esc(t.name)}<small>${isPct ? "How much is done so far (%)" : `Today${t.unit?" ("+esc(t.unit)+")":""}`}</small></div>
+          <div class="ctr"><button class="ibtn" data-act="dec" data-id="${t.id}" aria-label="Less">−</button>
+          <input type="number" inputmode="decimal" min="0" value="${esc(v)}" placeholder="0" data-act="set" data-id="${t.id}">
+          <button class="ibtn" data-act="inc" data-id="${t.id}" aria-label="More">+</button></div></div>
+        <div class="bar"><i class="${tone(p)}" style="width:${Math.min(p,100)}%"></i></div>
+        <div class="sub">This week: ${done(w,t)}${unitTxt(t)} of ${t.target}${unitTxt(t)} · ${Math.round(p)}%</div></div>`;
+    });
+  });
+  h += `</div>`;
+  const todays = w.scores.filter(s => s.day === curDay);
+  h += `<div class="card"><h2>Scores (${DAYS[curDay]})</h2><div class="small">Write down any test or mock score you got.</div>${scoreForm(curDay)}${scoreItems(w, todays, true)}</div>`;
+  h += `<div class="card"><h2>Notes and feedback for Nazir</h2>
+    <textarea data-act="note" placeholder="How did today go? What was hard? Anything you need?">${esc(w.notes[curDay]||"")}</textarea>
+    <button class="btn full" data-act="senddaily">Send today's update</button></div>`;
+  return h;
+}
+
+/* ---------- Week status ---------- */
+function ringSvg(p){
+  const r = 46, c = 2*Math.PI*r, col = {g:"var(--g)",a:"var(--a)",r:"var(--r)"}[tone(p)];
+  return `<svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--card2)" stroke-width="12"/>
+    <circle cx="60" cy="60" r="${r}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c*Math.min(p,100)/100} ${c}" transform="rotate(-90 60 60)"/>
+    <text x="60" y="66" text-anchor="middle" fill="var(--ink)" font-size="22" font-weight="800">${Math.round(p)}%</text></svg>`;
+}
+function renderWeek(w, k, readonly){
+  _weekKeyFor.set(w, k);
+  if (!w.tasks.length) return readonly ? `<div class="card empty">No tasks in this status.</div>` : emptyWeek();
+  const o = overall(w), gap = CONFIG.weeklyTarget - o;
+  let h = `<div class="card"><h2>Overall this week</h2><div class="ring">${ringSvg(o)}<div>
+      <div class="big t${tone(o)}">${round(o)}%</div><div>Target: ${CONFIG.weeklyTarget}%</div>
+      <div class="small">${gap <= 0 ? "Target reached." : `${round(gap)}% short of the target.`}</div></div></div>
+      <div class="small" style="margin-top:8px">Each task counts equally, and a task counts at most 100%.</div></div>`;
+  h += `<div class="card"><h2>Tasks</h2><div class="stat">`;
+  w.tasks.forEach(t => { const p = pct(w,t);
+    h += `<div>${esc(t.name)}<div class="small">${esc(t.group||"")}${t.group?" · ":""}${done(w,t)} of ${t.target}${unitTxt(t)}</div></div>
+      <div class="bar"><i class="${tone(p)}" style="width:${Math.min(p,100)}%"></i></div><div class="pc t${tone(p)}">${Math.round(p)}%</div>`; });
+  h += `</div></div>`;
+  h += `<div class="card"><h2>Day by day</h2><div class="grid"><table><tr><th>Task</th>${DAYS.map(d=>`<th>${d}</th>`).join("")}</tr>`;
+  w.tasks.forEach(t => { const l = w.log[t.id]||{};
+    h += `<tr><td>${esc(t.name)}</td>${DAYS.map((_,i)=>`<td>${l[i]!==undefined && l[i]!=="" && num(l[i])!==0 ? esc(l[i]) : "·"}</td>`).join("")}</tr>`; });
+  h += `</table></div></div>`;
+  const sc = [...w.scores].sort((a,b)=>a.day-b.day);
+  h += `<div class="card"><h2>Scores</h2>${scoreItems(w, sc, !readonly)}</div>`;
+  const notes = DAYS.map((_,i)=>i).filter(i => (w.notes[i]||"").trim());
+  h += `<div class="card"><h2>Daily notes</h2>${notes.length ? notes.map(i=>`<div class="note"><span class="small">${dayLabel(k,i)}</span><br>${esc(w.notes[i])}</div>`).join("") : `<div class="small">No notes yet.</div>`}</div>`;
+  h += `<div class="card"><h2>Feedback for Nazir</h2>${readonly
+      ? ((w.feedback||"").trim() ? `<div class="note" style="border:0;padding:0">${esc(w.feedback)}</div>` : `<div class="small">No feedback written.</div>`)
+      : `<textarea data-act="feedback" placeholder="How did the week go? What worked, what was hard, what do you need from Nazir?">${esc(w.feedback||"")}</textarea>
+         <button class="btn pri full" data-act="sendweek">Send weekly status to Nazir</button>`}</div>`;
+  return h;
+}
+
+/* ---------- Tasks (plan) ---------- */
+function renderPlan(){
+  const w = getWeek(curWeek);
+  let h = "";
+  if (incomingPlan) h += planBanner();
+  h += `<div class="card"><h2>Tasks for ${weekLabel(curWeek)}</h2>
+    <div class="small">Set the weekly target for each task. A task with unit % counts the latest value, not a sum.</div>`;
+  w.tasks.forEach(t => {
+    h += `<div class="plan">
+      <div><label>Group</label><input type="text" value="${esc(t.group)}" data-act="pf" data-f="group" data-id="${t.id}"></div>
+      <div><label>Task</label><input type="text" value="${esc(t.name)}" data-act="pf" data-f="name" data-id="${t.id}"></div>
+      <div><label>Weekly target</label><input class="f" type="number" inputmode="decimal" min="0" value="${esc(t.target)}" data-act="pf" data-f="target" data-id="${t.id}"></div>
+      <div><label>Unit</label><input type="text" value="${esc(t.unit)}" placeholder="e.g. tests, min, %" data-act="pf" data-f="unit" data-id="${t.id}"></div>
+      <div><label>+ / − step</label><input class="f" type="number" inputmode="decimal" min="1" value="${esc(t.step||1)}" data-act="pf" data-f="step" data-id="${t.id}"></div>
+      <div style="display:flex;align-items:flex-end;justify-content:flex-end"><button class="btn del" data-act="deltask" data-id="${t.id}">Remove</button></div></div>`;
+  });
+  if (!w.tasks.length) h += `<div class="empty">No tasks yet.</div>`;
+  h += `<button class="btn full" data-act="addtask">+ Add a task</button></div>`;
+  const prev = store.weeks[iso(addDays(parseISO(curWeek),-7))];
+  h += `<div class="card"><h2>Start from</h2>
+    ${prev && prev.tasks.length ? `<button class="btn full" data-act="copyprev">Last week's tasks</button>` : ""}
+    <button class="btn full" data-act="tpl" data-k="a">Template: ${TEMPLATES.a.label}</button>
+    <button class="btn full" data-act="tpl" data-k="b">Template: ${TEMPLATES.b.label}</button>
+    <div class="small" style="margin-top:8px">This replaces the task list for this week. What's already logged stays for tasks with the same name.</div></div>`;
+  h += `<div class="card"><h2>Send these tasks as a link</h2>
+    <div class="small">Nazir can set the targets on his own phone and send them. When Vaqif opens the link, the tasks load here.</div>
+    <button class="btn full" data-act="sendplan">Send task link</button></div>`;
+  return h;
+}
+function planBanner(){
+  const p = incomingPlan;
+  return `<div class="banner"><b>New tasks received for ${weekLabel(p.week)}</b>
+    <div class="small">${p.tasks.map(t=>esc(t.name)+" "+t.target+unitTxt(t)).join(" · ")}</div>
+    <div class="row"><button class="btn pri" data-act="applyplan">Use these tasks</button><button class="btn" data-act="dropplan">Ignore</button></div></div>`;
+}
+function applyTasks(k, tasks){
+  const w = getWeek(k);
+  const old = w.tasks;
+  w.tasks = tasks.map(t => {
+    const m = old.find(o => o.name.trim().toLowerCase() === String(t.name).trim().toLowerCase() && (o.group||"").trim().toLowerCase() === String(t.group||"").trim().toLowerCase());
+    return { id: m ? m.id : uid(), group: t.group||"", name: t.name||"Task", target: num(t.target), unit: t.unit||"", step: num(t.step)||1 };
+  });
+  save();
+}
+
+/* ---------- messages ---------- */
+function dailyText(){
+  const w = getWeek(curWeek);
+  const lines = [`${CONFIG.studentName} · ${dayLabel(curWeek, curDay)}`, ""];
+  w.tasks.forEach(t => { const v = num((w.log[t.id]||{})[curDay]);
+    lines.push(`${t.name}: ${t.unit==="%" ? (v? v+"% done" : "–") : (v||0)+unitTxt(t)} (week ${done(w,t)}/${t.target}${unitTxt(t)})`); });
+  const sc = w.scores.filter(s=>s.day===curDay);
+  if (sc.length){ lines.push("", "Scores:"); sc.forEach(s => lines.push(`• ${s.test}: ${s.score}${s.note?" – "+s.note:""}`)); }
+  if ((w.notes[curDay]||"").trim()) lines.push("", "Notes:", w.notes[curDay].trim());
+  return lines.join("\n");
+}
+function weeklyText(link){
+  const w = getWeek(curWeek), o = overall(w);
+  const lines = [`${CONFIG.studentName} · weekly status, ${weekLabel(curWeek)}`, `Overall: ${round(o)}% (target ${CONFIG.weeklyTarget}%)`, ""];
+  w.tasks.forEach(t => { const p = pct(w,t); lines.push(`${mark(p)} ${t.group && t.group!==t.name ? t.group+" – " : ""}${t.name}: ${done(w,t)}/${t.target}${unitTxt(t)} (${Math.round(p)}%)`); });
+  const sc = [...w.scores].sort((a,b)=>a.day-b.day);
+  if (sc.length){ lines.push("", "Scores:"); sc.forEach(s => lines.push(`• ${DAYS[s.day]}: ${s.test} ${s.score}${s.note?" – "+s.note:""}`)); }
+  if ((w.feedback||"").trim()) lines.push("", "Feedback:", w.feedback.trim());
+  lines.push("", "Full status with daily notes:", link);
+  return lines.join("\n");
+}
+function openSheet(title, text, link){
+  const t = encodeURIComponent(text), s = encodeURIComponent(text.split("\n")[0]);
+  const tgUrl = `https://t.me/share/url?url=${encodeURIComponent(link || baseUrl())}&text=${encodeURIComponent(link ? text.replace(link,"").trim() : text)}`;
+  $("#sheet").innerHTML = `<div class="sheet" data-act="closesheet"><div class="box">
+    <h2 style="margin:0 0 8px;font-size:1rem">${esc(title)}</h2><pre>${esc(text)}</pre>
+    <a class="btn pri" href="https://wa.me/?text=${t}" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn" href="${tgUrl}" target="_blank" rel="noopener">Telegram</a>
+    <a class="btn" href="mailto:?subject=${s}&body=${t}">Email</a>
+    ${navigator.share ? `<button class="btn" data-act="nshare">More apps…</button>` : ""}
+    <button class="btn" data-act="copy">Copy text</button>
+    <button class="btn" data-act="closesheet">Close</button></div></div>`;
+  $("#sheet")._text = text;
+}
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch(e){ const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); let ok=false; try{ ok=document.execCommand("copy"); }catch(_){} ta.remove(); return ok; }
+}
+
+/* ---------- render ---------- */
+function render(){
+  renderHeader();
+  if (report) {
+    $("#banner").innerHTML = `<div class="banner"><b>${esc(report.name)}'s status as sent on ${esc(new Date(report.sent).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}</b>
+      <div class="small">This is a copy for reading. Nothing here can be changed.</div></div>`;
+    $("#app").innerHTML = renderWeek(report.w, report.week, true);
+    return;
+  }
+  $("#banner").innerHTML = linkError ? `<div class="banner warn">This link couldn't be opened. It may be cut short, or this browser is too old. Try opening it in Chrome or Safari.</div>` : incomingPlan && tab !== "plan" ? planBanner() : "";
+  $("#app").innerHTML = tab === "today" ? renderToday() : tab === "week" ? renderWeek(getWeek(curWeek), curWeek, false) : renderPlan();
+}
+
+/* ---------- events ---------- */
+function setLog(id, val){
+  const w = getWeek(curWeek);
+  const l = w.log[id] || (w.log[id] = {});
+  const v = Math.max(0, round(num(val)));
+  if (v === 0) delete l[curDay]; else l[curDay] = v;
+  save();
+}
+document.addEventListener("click", async e => {
+  const el = e.target.closest("[data-act],[data-tab]"); if (!el) return;
+  if (el.closest("#tabs") && el.dataset.tab) { tab = el.dataset.tab; render(); window.scrollTo(0,0); return; }
+  const act = el.dataset.act, id = el.dataset.id, w = getWeek(curWeek);
+  switch (act) {
+    case "prevw": curWeek = iso(addDays(parseISO(curWeek),-7)); curDay = 0; break;
+    case "nextw": curWeek = iso(addDays(parseISO(curWeek),7)); curDay = 0; break;
+    case "thisw": e.preventDefault(); curWeek = todayKey; curDay = todayIdx; break;
+    case "day": curDay = +el.dataset.i; break;
+    case "gotab": tab = el.dataset.tab; break;
+    case "inc": case "dec": {
+      const t = w.tasks.find(x=>x.id===id); const cur = num((w.log[id]||{})[curDay]);
+      setLog(id, cur + (act==="inc"?1:-1)*(num(t.step)||1)); break; }
+    case "addscore": {
+      const test = $("#sc-test").value.trim(), score = $("#sc-score").value.trim(), note = $("#sc-note").value.trim();
+      if (!test || !score) { alert("Write the test name and the score."); return; }
+      w.scores.push({id:uid(), day:+el.dataset.day, test, score, note}); save(); break; }
+    case "delscore": if (!confirm("Delete this score?")) return; w.scores = w.scores.filter(s=>s.id!==id); save(); break;
+    case "addtask": w.tasks.push({id:uid(), group:"", name:"New task", target:1, unit:"", step:1}); save(); break;
+    case "deltask": if (!confirm("Remove this task from this week?")) return; w.tasks = w.tasks.filter(t=>t.id!==id); save(); break;
+    case "tpl": if (w.tasks.length && !confirm("Replace this week's tasks with the template?")) return; applyTasks(curWeek, TEMPLATES[el.dataset.k].tasks); break;
+    case "copyprev": applyTasks(curWeek, store.weeks[iso(addDays(parseISO(curWeek),-7))].tasks); break;
+    case "applyplan": curWeek = incomingPlan.week; applyTasks(curWeek, incomingPlan.tasks); incomingPlan = null; history.replaceState(null,"",baseUrl()); tab = "today"; curDay = curWeek===todayKey?todayIdx:0; break;
+    case "dropplan": incomingPlan = null; history.replaceState(null,"",baseUrl()); break;
+    case "senddaily": openSheet("Send today's update", dailyText()); return;
+    case "sendweek": {
+      const link = baseUrl() + "#r=" + await pack({v:1, name:CONFIG.studentName, week:curWeek, sent:new Date().toISOString(), w});
+      openSheet("Send weekly status", weeklyText(link), link); return; }
+    case "sendplan": {
+      if (!w.tasks.length) { alert("Add tasks first."); return; }
+      const link = baseUrl() + "#p=" + await pack({v:1, week:curWeek, tasks:w.tasks.map(({group,name,target,unit,step})=>({group,name,target,unit,step}))});
+      openSheet("Send task link", `Your tasks for ${weekLabel(curWeek)}:\n${w.tasks.map(t=>`• ${t.name}: ${t.target}${unitTxt(t)}`).join("\n")}\n\nOpen this link to load them:\n${link}`, link); return; }
+    case "copy": { const ok = await copyText($("#sheet")._text); el.textContent = ok ? "Copied" : "Copy didn't work"; return; }
+    case "nshare": try { await navigator.share({text: $("#sheet")._text}); } catch(_){} return;
+    case "closesheet": if (e.target === el) $("#sheet").innerHTML = ""; return;
+    default: return;
+  }
+  render();
+});
+document.addEventListener("change", e => {
+  const el = e.target, act = el.dataset.act; if (!act) return;
+  const w = getWeek(curWeek);
+  if (act === "set") { setLog(el.dataset.id, el.value); render(); }
+  if (act === "pf") { const t = w.tasks.find(x=>x.id===el.dataset.id); if (!t) return;
+    t[el.dataset.f] = (el.dataset.f==="target"||el.dataset.f==="step") ? num(el.value) : el.value; save(); }
+});
+document.addEventListener("input", e => {
+  const el = e.target, act = el.dataset.act, w = getWeek(curWeek);
+  if (act === "note") { if (el.value.trim()) w.notes[curDay] = el.value; else delete w.notes[curDay]; save(); }
+  if (act === "feedback") { w.feedback = el.value; save(); }
+});
+
+/* ---------- start ---------- */
+(async function start(){
+  const h = location.hash;
+  try {
+    if (h.startsWith("#r=")) report = await unpack(h.slice(3));
+    else if (h.startsWith("#p=")) { incomingPlan = await unpack(h.slice(3)); tab = "plan"; }
+  } catch(err) {
+    linkError = true; report = null; incomingPlan = null;
+  }
+  render();
+})();
+window.addEventListener("hashchange", () => location.reload());
+</script>
+</body>
+</html>
