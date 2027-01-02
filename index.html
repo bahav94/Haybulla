@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Haybulla: yanvar planı (TED + Reading)</title>
+<title>Haybulla: 8 həftəlik B2 planı (Listening + Reading)</title>
 <script>
 /* ===================== NƏTİCƏLƏRİN GÖNDƏRİLMƏSİ / RESULTS SETTINGS =====================
    Change only these lines to choose where results go.
@@ -61,14 +61,19 @@ textarea{min-height:80px}
 .video-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .steps{margin:6px 0 0 18px;padding:0}
 .hidden{display:none}
+.text p{margin:0 0 12px}
+.timerbox{position:sticky;top:0;z-index:5;background:#111827;color:#fff;border-radius:10px;padding:8px 12px;font-weight:600;margin:8px 0}
+.days{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.days label{background:#f1f5f9;border-radius:8px;padding:6px 10px}
+.btn:disabled{background:#9ca3af}
 .note{color:var(--muted);font-size:.9rem}
 footer{color:var(--muted);font-size:.85rem;text-align:center;padding:30px 10px}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <h1>Haybulla: 1 aylıq plan</h1>
-  <p>4–29 yanvar 2027 · 8 TED video · 8 oxu mətni · hər birindən sonra test</p>
+  <h1>Haybulla: 8 həftəlik B2 planı</h1>
+  <p>4 yanvar – 27 fevral 2027 · 16 video · 16 mətn · hər məşğələ ən azı 1 saat</p>
   <div class="bar"><div id="pbar"></div></div>
   <div class="stats"><span id="pdone"></span><span id="pavg"></span></div>
 </div></header>
@@ -78,417 +83,7 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:30px 10px}
 </main>
 <footer>Nəticələr bu cihazda yadda saxlanır. Testi bitirəndən sonra “Nəticəni göndər” düyməsini bas.</footer>
 <script>
-const ITEMS = [
-// ---------- WEEK 1 ----------
-{id:"w1v1", week:1, type:"video", day:"Bazar ertəsi, 4 yanvar, 16:00",
- title:"How every child can thrive by five", speaker:"Molly Wright", yt:"aISXCw0Pi94", len:"7:43",
- about:"8 yaşlı Molly balaca uşaqların beyninin ilk 5 ildə necə inkişaf etdiyini və valideynlərin oyunla, söhbətlə buna necə kömək etdiyini danışır.",
- words:[["brain","beyin"],["connect","birləşdirmək"],["child","uşaq"],["play","oynamaq"]],
- mc:[
-  {q:"How old is Molly?", a:["8","6","10","12"]},
-  {q:"What helps a small child’s brain grow?", a:["Playing and talking with adults","Watching TV all day","Sleeping all day","Eating sweets"]},
-  {q:"Molly talks about the first ___ years of a child’s life.", a:["5","2","10","15"]},
-  {q:"“brain” sözünün mənası:", a:["beyin","ürək","əl","oyun"]},
-  {q:"“connect” sözünün mənası:", a:["birləşdirmək","qaçmaq","yatmaq","yemək"]}
- ],
- open:["Which game did you see in the video?","Videodan öyrəndiyin bir fikri ingiliscə 3 cümlə ilə yaz."]},
-{id:"w1r1", week:1, type:"reading", day:"Çərşənbə axşamı, 5 yanvar, 15:30",
- title:"Play Is Learning",
- text:`Leyla is eight years old. Every evening she plays with her little brother, Ali. Ali is only two. They build towers with blocks, and Ali laughs when the towers fall down. Leyla reads picture books to him and points at the animals. “Cat! Dog! Bird!” says Ali. Their mother says that small children learn very fast. When we talk, sing and play with them, their brains grow strong. Leyla thinks this is wonderful. She is not only playing, she is also a teacher! On Sunday, Leyla and Ali play a new game. Leyla hides a toy car, and Ali looks for it. He finds it under the sofa and shouts, “Car!” Leyla smiles. Ali learned a new word today.`,
- words:[["build","tikmək, qurmaq"],["tower","qüllə"],["block","kubik"],["picture book","şəkilli kitab"],["point","göstərmək"],["brain","beyin"],["hide","gizlətmək"],["look for","axtarmaq"]],
- mc:[
-  {q:"How old is Ali?", a:["Two","Eight","Five","Ten"]},
-  {q:"What do Leyla and Ali build?", a:["Towers with blocks","A sand castle","A robot","A toy car"]},
-  {q:"What happens when we talk, sing and play with small children?", a:["Their brains grow strong","They get tired","They go to sleep","They cry"]},
-  {q:"Where does Ali find the toy car?", a:["Under the sofa","In the kitchen","In a box","Under the bed"]},
-  {q:"“hide” sözünün mənası:", a:["gizlətmək","tikmək","oxumaq","gülmək"]},
-  {q:"“look for” sözünün mənası:", a:["axtarmaq","gülmək","oturmaq","yazmaq"]}
- ],
- task:"Balaca uşaqla oynamaq üçün 3 oyunu ingiliscə yaz."},
-{id:"w1v2", week:1, type:"video", day:"Cümə axşamı, 7 yanvar, 16:00",
- title:"What adults can learn from kids", speaker:"Adora Svitak", yt:"V-bjOJzB7LY", len:"10:45",
- about:"12 yaşlı yazıçı Adora böyüklərin uşaqlardan nə öyrənə biləcəyini danışır: cəsarətli fikirlər, xəyal qurmaq və yeni şeyləri sınamaq.",
- words:[["adult","böyük, yaşlı insan"],["idea","fikir, ideya"],["dream","xəyal"],["trust","etibar etmək"]],
- mc:[
-  {q:"How old is Adora in the talk?", a:["12","8","16","20"]},
-  {q:"Adora is a young ___.", a:["writer","singer","footballer","doctor"]},
-  {q:"What does Adora say adults can learn from kids?", a:["Bold ideas and big dreams","How to drive a car","How to cook","Nothing"]},
-  {q:"What does she want adults to do?", a:["Listen to kids and learn from them","Give kids more homework","Stop kids from dreaming","Take kids’ books away"]},
-  {q:"“adult” sözünün mənası:", a:["böyük, yaşlı insan","uşaq","müəllim","dost"]},
-  {q:"“trust” sözünün mənası:", a:["etibar etmək","qaçmaq","unutmaq","satmaq"]}
- ],
- open:["Do you agree with her? Why?","Videodan öyrəndiyin bir fikri ingiliscə 3 cümlə ilə yaz."]},
-{id:"w1r2", week:1, type:"reading", day:"Cümə, 8 yanvar, 16:00",
- title:"The Young Writer",
- text:`Murad is eleven, and he loves stories. He has a notebook, and every day he writes in it. Some stories are about space, some are about animals, and some are about his family. At first, his stories were short. Now they are long and exciting. One day his teacher reads one of his stories to the class. Everybody listens quietly. When she finishes, the children clap. Murad’s face goes red, but he is very proud. “Kids have big ideas,” his teacher says. “Adults can learn from you.” After school, Murad shows the story to his grandfather. His grandfather reads it with his glasses on and says, “Write more, Murad. The world needs your stories.” That evening Murad starts a new story.`,
- words:[["notebook","dəftər"],["exciting","maraqlı, həyəcanlı"],["quietly","sakitcə"],["clap","əl çalmaq"],["proud","qürurlu"],["idea","fikir"],["adult","böyük, yaşlı insan"],["grandfather","baba"]],
- mc:[
-  {q:"How old is Murad?", a:["Eleven","Eight","Twelve","Fifteen"]},
-  {q:"What does Murad write in his notebook?", a:["Stories","Maths problems","Shopping lists","Letters"]},
-  {q:"What do the children do when the teacher finishes?", a:["They clap","They go home","They sleep","They laugh at Murad"]},
-  {q:"What does the teacher say about kids?", a:["Kids have big ideas","Kids are too noisy","Kids can’t write","Kids must play more"]},
-  {q:"What does Murad do in the evening?", a:["He starts a new story","He plays football","He watches TV","He goes to his grandfather"]},
-  {q:"“proud” sözünün mənası:", a:["qürurlu","kədərli","ac","yorğun"]}
- ],
- task:"Öz 5 cümləlik qısa hekayəni yaz, mövzu sərbəstdir."},
-// ---------- WEEK 2 ----------
-{id:"w2v1", week:2, type:"video", day:"Bazar ertəsi, 11 yanvar, 16:00",
- title:"The power of believing that you can improve", speaker:"Carol Dweck", yt:"_X0mgOOSpLU", len:"10:25",
- about:"Alim Carol Dweck “not yet” (“hələ yox”) sözlərinin gücünü izah edir: çətin tapşırıqda səhv etmək beyni gücləndirir.",
- words:[["improve","yaxşılaşmaq, inkişaf etmək"],["believe","inanmaq"],["fail","uğursuz olmaq"],["effort","səy, zəhmət"]],
- mc:[
-  {q:"Carol Dweck is a ___.", a:["scientist","singer","footballer","child"]},
-  {q:"What does “not yet” mean?", a:["You can learn it later","You will never learn it","You passed the test","Stop trying"]},
-  {q:"What happens in the brain when we try something hard?", a:["The brain grows stronger","The brain goes to sleep","The brain gets smaller","Nothing happens"]},
-  {q:"“improve” sözünün mənası:", a:["yaxşılaşmaq","pisləşmək","unutmaq","dayanmaq"]},
-  {q:"“effort” sözünün mənası:", a:["səy, zəhmət","tənbəllik","oyun","səs"]},
-  {q:"“fail” sözünün mənası:", a:["uğursuz olmaq","qalib gəlmək","yatmaq","qaçmaq"]}
- ],
- open:["What can you say to yourself when a task is difficult?","Videodan öyrəndiyin bir fikri ingiliscə 3 cümlə ilə yaz."]},
-{id:"w2r1", week:2, type:"reading", day:"Çərşənbə axşamı, 12 yanvar, 15:30",
- title:"Not Yet",
- text:`Kamal has a maths test. He studies, but the test is very hard. He gets a low mark and feels sad. “I am bad at maths,” he says. His teacher shakes her head. “You are not bad at maths. You have not learned it yet.” Kamal thinks about the word “yet”. It means that he can learn it later. Every day he does five maths problems. When he makes a mistake, he looks at it carefully and tries again. Sometimes it is difficult, but he does not stop. After one month, he has another test. This time he finishes all the questions. His mark is much better. Kamal understands something important: the brain is like a muscle. When you practise, it gets stronger.`,
- words:[["test","imtahan, yoxlama"],["mark","qiymət"],["yet","hələ"],["problem","məsələ"],["mistake","səhv"],["carefully","diqqətlə"],["muscle","əzələ"],["practise","məşq etmək"]],
- mc:[
-  {q:"Why is Kamal sad?", a:["He gets a low mark","He loses his bag","He is ill","His friend is angry"]},
-  {q:"What does “not yet” mean in the text?", a:["He can learn it later","He can never learn it","He is the best","He must stop"]},
-  {q:"What does Kamal do every day?", a:["Five maths problems","Five English words","Five push-ups","Five pages of a book"]},
-  {q:"What is the brain like?", a:["A muscle","A stone","A book","A phone"]},
-  {q:"How is his second test?", a:["His mark is much better","His mark is worse","He doesn’t go","He doesn’t finish"]},
-  {q:"“mistake” sözünün mənası:", a:["səhv","qiymət","dərs","əzələ"]}
- ],
- task:"“I can’t ... yet” ilə 3 cümlə yaz, məsələn: I can’t swim fast yet."},
-{id:"w2v2", week:2, type:"video", day:"Cümə axşamı, 14 yanvar, 16:00",
- title:"Meet a young entrepreneur, cartoonist, designer, activist", speaker:"Maya Penn", yt:"jVcaTtJmRNs", len:"təxminən 7 dəq",
- about:"Maya uşaq yaşlarından öz biznesini qurub: köhnə parçalardan təbiətə zərər verməyən paltar tikir və gəlirin bir hissəsini xeyriyyəyə verir.",
- words:[["business","biznes, iş"],["design","dizayn etmək"],["fabric","parça"],["environment","ətraf mühit"]],
- mc:[
-  {q:"What does Maya make?", a:["Clothes that don’t hurt nature","Toy cars","Computer games","Cakes"]},
-  {q:"How does she help the planet?", a:["She uses old fabric","She drives a big car","She throws clothes away","She sells plastic bags"]},
-  {q:"What does she do with part of her money?", a:["She gives it to charity","She buys sweets","She keeps it all","She loses it"]},
-  {q:"“fabric” sözünün mənası:", a:["parça","fabrik","kağız","rəng"]},
-  {q:"“environment” sözünün mənası:", a:["ətraf mühit","otaq","məktəb","bazar"]}
- ],
- open:["Which of her ideas do you like most?","Videodan öyrəndiyin bir fikri ingiliscə 3 cümlə ilə yaz."]},
-{id:"w2r2", week:2, type:"reading", day:"Cümə, 15 yanvar, 16:00",
- title:"Nigar’s Little Business",
- text:`Nigar is twelve. She likes drawing and making things with her hands. One day she makes a bag from old jeans. Her friends love it. “Can you make one for me?” they ask. Nigar starts a small business at home. She uses old clothes, so she does not make rubbish. Her father helps her take photos of the bags, and her mother helps her with prices. Every Saturday she makes two bags. She saves some money and gives some money to an animal shelter. Running a business is not always easy. Sometimes she is tired, and sometimes a bag goes wrong. But Nigar is happy because she is doing something she loves, and she is helping the planet too.`,
- words:[["business","biznes, iş"],["jeans","cins şalvar"],["rubbish","zibil"],["price","qiymət"],["save","yığmaq, qənaət etmək"],["shelter","sığınacaq"],["tired","yorğun"],["planet","planet"]],
- mc:[
-  {q:"What does Nigar make from old jeans?", a:["A bag","A hat","A dress","A toy"]},
-  {q:"Why does she use old clothes?", a:["So she does not make rubbish","Because they are new","Because her friends say so","Because they are expensive"]},
-  {q:"How many bags does she make every Saturday?", a:["Two","One","Five","Ten"]},
-  {q:"What does she do with her money?", a:["She saves some and gives some to an animal shelter","She spends it all on games","She gives it all to her father","She doesn’t take money"]},
-  {q:"Why is Nigar happy?", a:["She does something she loves and helps the planet","She is very rich","She doesn’t go to school","She has a lot of bags"]},
-  {q:"“rubbish” sözünün mənası:", a:["zibil","qiymət","çanta","pul"]}
- ],
- task:"Sən hansı biznesi açardın? 5 cümlə ilə yaz."},
-// ---------- WEEK 3 ----------
-{id:"w3v1", week:3, type:"video", day:"Bazar ertəsi, 18 yanvar, 16:00",
- title:"A promising test for pancreatic cancer ... from a teenager", speaker:"Jack Andraka", yt:"g-ycQufrgK4", len:"təxminən 10:35",
- about:"15 yaşlı Jack internetdə oxuyaraq xəstəliyi tez tapmağın yeni yolunu düşünüb. Çox adam ona “yox” deyib, amma o, dayanmayıb.",
- words:[["scientist","alim"],["test","yoxlama, analiz"],["invent","ixtira etmək"],["laboratory","laboratoriya"]],
- mc:[
-  {q:"How old was Jack?", a:["15","10","20","30"]},
-  {q:"Where did Jack find information?", a:["On the internet","On TV cartoons","From his dog","In a comic book"]},
-  {q:"What did Jack make?", a:["A new test to find an illness early","A new computer game","A fast car","A robot dog"]},
-  {q:"How many people said “no” to Jack before one person said “yes”?", a:["199","2","10","50"]},
-  {q:"“invent” sözünün mənası:", a:["ixtira etmək","satmaq","unutmaq","oynamaq"]},
-  {q:"“scientist” sözünün mənası:", a:["alim","həkim","şagird","sürücü"]}
- ],
- open:["Jack heard “no” many times. What would you do?","Videodan öyrəndiyin bir fikri ingiliscə 3 cümlə ilə yaz."]},
-{id:"w3r1", week:3, type:"reading", day:"Çərşənbə axşamı, 19 yanvar, 15:30",
- title:"Ask a Question",
- text:`Elvin is a curious boy. He always asks questions. “Why is the sky blue? How do planes fly? What is inside a battery?” Sometimes people say, “Stop asking so many questions!” But Elvin’s science teacher says that questions are the start of every invention. Elvin joins the school science club. In the club, the children do simple experiments. They make a small car that runs on air from a balloon. The first car does not move. The second car moves only a little. The third car goes across the whole room! Everybody cheers. Elvin writes in his notebook: “Try, fail, learn, try again.” Now he has a new question: “Can I make a car that runs on sunlight?”`,
- words:[["curious","maraqlanan"],["invention","ixtira"],["join","qoşulmaq"],["experiment","təcrübə"],["balloon","şar"],["fail","alınmamaq, uğursuz olmaq"],["cheer","alqışlamaq, sevinclə qışqırmaq"],["sunlight","günəş işığı"]],
- mc:[
-  {q:"Which question does Elvin ask?", a:["Why is the sky blue?","What time is it?","Where is my bag?","Can I have a sweet?"]},
-  {q:"What does his teacher say about questions?", a:["They are the start of every invention","They are boring","They are bad","Only teachers can ask them"]},
-  {q:"What does the car run on?", a:["Air from a balloon","Petrol","Water","Batteries"]},
-  {q:"Which car goes across the whole room?", a:["The third car","The first car","The second car","No car"]},
-  {q:"What is Elvin’s new question?", a:["Can I make a car that runs on sunlight?","How do planes fly?","Why is the sea blue?","What is inside a phone?"]},
-  {q:"“experiment” sözünün mənası:", a:["təcrübə","imtahan","oyuncaq","dərslik"]}
- ],
- task:"Elmə aid 3 sual yaz və cavabını internetdə tap."},
-{id:"w3v2", week:3, type:"video", day:"Cümə axşamı, 21 yanvar, 16:00",
- title:"Hackschooling makes me happy", speaker:"Logan LaPlante", yt:"h11u3vtcpaY", len:"təxminən 11 dəq",
- about:"13 yaşlı Logan öz maraqlarına görə qurduğu təhsilindən danışır və deyir ki, böyüyəndə ən çox xoşbəxt və sağlam olmaq istəyir.",
- words:[["happy","xoşbəxt"],["healthy","sağlam"],["creative","yaradıcı"],["hack","yeni, ağıllı yol tapmaq"]],
- mc:[
-  {q:"How old is Logan?", a:["13","8","17","21"]},
-  {q:"What does Logan want to be when he grows up?", a:["Happy and healthy","A pilot","Very rich","A teacher"]},
-  {q:"What is “hackschooling”?", a:["Learning built around your own interests","Not learning at all","Breaking computers","A football game"]},
-  {q:"“healthy” sözünün mənası:", a:["sağlam","xəstə","yorğun","ac"]},
-  {q:"“creative” sözünün mənası:", a:["yaradıcı","tənbəl","qorxaq","səssiz"]}
- ],
- open:["What makes you happy and healthy?","Videodan öyrəndiyin bir fikri ingiliscə 3 cümlə ilə yaz."]},
-{id:"w3r2", week:3, type:"reading", day:"Cümə, 22 yanvar, 16:00",
- title:"A Happy and Healthy Day",
- text:`What makes a day happy and healthy? Sara asks her family this question. Her father says, “Sleep well and eat good food.” Her mother says, “Move your body. Walk, run or ride a bike.” Her grandmother says, “Spend time with people you love.” Her brother says, “Do something new every day!” Sara writes all the answers on a big piece of paper and puts it on the fridge. The next week she tries to follow the list. She goes to bed early. She eats fruit for breakfast. She plays football in the park with her friends. She helps her grandmother in the kitchen. On Saturday she learns how to make a paper plane. At the end of the week, Sara feels great. “My list works!” she says.`,
- words:[["healthy","sağlam"],["sleep","yatmaq"],["move","hərəkət etmək"],["ride","sürmək (velosiped)"],["spend time","vaxt keçirmək"],["fridge","soyuducu"],["follow","əməl etmək"],["paper plane","kağız təyyarə"]],
- mc:[
-  {q:"What does Sara’s father say?", a:["Sleep well and eat good food","Do something new every day","Move your body","Spend time with people you love"]},
-  {q:"What does her grandmother say?", a:["Spend time with people you love","Sleep well","Ride a bike","Eat sweets"]},
-  {q:"Where does Sara put the paper?", a:["On the fridge","Under her bed","In her bag","On the door"]},
-  {q:"What does she eat for breakfast?", a:["Fruit","Chocolate","Pizza","Nothing"]},
-  {q:"What does she learn on Saturday?", a:["How to make a paper plane","How to swim","How to cook","How to ride a bike"]},
-  {q:"“fridge” sözünün mənası:", a:["soyuducu","pəncərə","masa","mətbəx"]}
- ],
- task:"Öz “happy and healthy day” siyahını 6 bəndlə yaz."},
-// ---------- WEEK 4 ----------
-{id:"w4v1", week:4, type:"video", day:"Bazar ertəsi, 25 yanvar, 16:00",
- title:"How the oceans can clean themselves", speaker:"Boyan Slat", yt:"ROW9F-c0kIQ", len:"təxminən 11 dəq",
- about:"17 yaşlı Boyan dənizdəki plastik zibil haqqında danışır və onu təmizləmək üçün öz ixtirası olan fikrini göstərir.",
- words:[["ocean","okean"],["plastic","plastik"],["clean","təmizləmək"],["current","axın (suyun axını)"]],
- mc:[
-  {q:"What problem does Boyan talk about?", a:["Plastic in the ocean","Too many cars","Cold winters","Loud music"]},
-  {q:"What is his idea to clean the ocean?", a:["Let ocean currents bring plastic to floating barriers","Send divers to pick up every bottle","Put all fish in a zoo","Stop all ships"]},
-  {q:"Why is plastic bad for fish and birds?", a:["They eat it and get sick","It makes them fly faster","It keeps them warm","It is good for them"]},
-  {q:"“current” sözünün mənası:", a:["axın","dalğa","qum","balıq"]},
-  {q:"“ocean” sözünün mənası:", a:["okean","çay","göl","dağ"]}
- ],
- open:["What can you do to keep the sea clean?","Videodan öyrəndiyin bir fikri ingiliscə 3 cümlə ilə yaz."]},
-{id:"w4r1", week:4, type:"reading", day:"Çərşənbə axşamı, 26 yanvar, 15:30",
- title:"Plastic in the Sea",
- text:`Every year, millions of tonnes of plastic go into the sea. Bottles, bags and toys float on the water. Some plastic breaks into very small pieces. Fish and birds think these pieces are food, and they eat them. This makes them sick. The sea is big, but it is not a rubbish bin. Many young people want to help. Some of them clean beaches. Some of them invent machines that collect plastic from the water. But we can all help in small ways too. We can take our own bag to the shop. We can drink from a bottle that we use again and again. We can put rubbish in the correct bin. If many people do small things, the sea becomes cleaner.`,
- words:[["million","milyon"],["plastic","plastik"],["float","suyun üzündə qalmaq"],["piece","parça, hissə"],["sick","xəstə"],["beach","çimərlik"],["collect","toplamaq"],["correct","düzgün"]],
- mc:[
-  {q:"What things float on the water?", a:["Bottles, bags and toys","Cars and buses","Trees and flowers","Books and pens"]},
-  {q:"Why do fish and birds get sick?", a:["They eat small pieces of plastic","The water is cold","They swim too much","They don’t sleep"]},
-  {q:"How do some young people help?", a:["They clean beaches","They buy more plastic","They catch fish","They stay at home"]},
-  {q:"Which is a small way we can help?", a:["Take our own bag to the shop","Throw bottles in the sea","Buy a new bag every day","Put rubbish on the beach"]},
-  {q:"“collect” sözünün mənası:", a:["toplamaq","atmaq","sındırmaq","üzmək"]},
-  {q:"“beach” sözünün mənası:", a:["çimərlik","meşə","küçə","bazar"]}
- ],
- task:"Evdə plastikdən az istifadə etmək üçün 4 fikir yaz."},
-{id:"w4v2", week:4, type:"video", day:"Cümə axşamı, 28 yanvar, 16:00",
- title:"Why I Don’t Use A Smart Phone", speaker:"Ann Makosinski", yt:"TjaM0tdxtYA", len:"təxminən 10 dəq",
- about:"Gənc ixtiraçı Ann smartfondan niyə istifadə etmədiyini və az şeylə necə yaradıcı olmağı öyrəndiyini danışır.",
- words:[["smartphone","smartfon"],["creative","yaradıcı"],["invent","ixtira etmək"],["bored","darıxmış"]],
- mc:[
-  {q:"Ann is a young ___.", a:["inventor","singer","pilot","doctor"]},
-  {q:"Why doesn’t Ann use a smartphone?", a:["Having less helps her be creative","She can’t read","Phones are too cheap","Her friends don’t have phones"]},
-  {q:"What does she say about being bored?", a:["Being bored can help you make new things","Being bored is always bad","You must never be bored","Only adults get bored"]},
-  {q:"“bored” sözünün mənası:", a:["darıxmış","sevincli","qorxmuş","ac"]},
-  {q:"“creative” sözünün mənası:", a:["yaradıcı","tənbəl","yorğun","kədərli"]}
- ],
- open:["Can you spend one day without a screen? Why or why not?","Videodan öyrəndiyin bir fikri ingiliscə 3 cümlə ilə yaz."]},
-{id:"w4r2", week:4, type:"reading", day:"Cümə, 29 yanvar, 16:00",
- title:"A Week Without Screens",
- text:`Tural’s class has a challenge: one week without phones, tablets and computer games. Tural is worried. “What will I do?” he thinks. On Monday he feels bored. On Tuesday he finds an old box of Lego and builds a big airport with two cargo planes. On Wednesday he reads a book about space. On Thursday he helps his father fix his bicycle. On Friday he and his sister invent a board game with paper and a pencil. On Saturday the whole family plays it together and laughs a lot. On Sunday the week ends. Tural can use his tablet again, but he is not in a hurry. “Screens are useful,” he says, “but my hands and my head can make fun too.”`,
- words:[["challenge","çağırış, sınaq"],["worried","narahat"],["bored","darıxmış"],["fix","təmir etmək"],["invent","ixtira etmək, uydurmaq"],["board game","stolüstü oyun"],["together","birlikdə"],["hurry","tələsmək"]],
- mc:[
-  {q:"What is the class challenge?", a:["One week without phones, tablets and computer games","One week without school","One week without food","One week without sleep"]},
-  {q:"How does Tural feel on Monday?", a:["Bored","Happy","Angry","Ill"]},
-  {q:"What does he build on Tuesday?", a:["A big airport with two cargo planes","A house","A robot","A boat"]},
-  {q:"What does he read on Wednesday?", a:["A book about space","A book about animals","A comic about cars","A book about football"]},
-  {q:"What does the family do on Saturday?", a:["They play the board game together","They watch a film","They go to the sea","They fix the bicycle"]},
-  {q:"“fix” sözünün mənası:", a:["təmir etmək","sındırmaq","almaq","satmaq"]}
- ],
- task:"Ekransız bir gün üçün öz planını yaz: səhər, günorta, axşam."}
-];
-const FINAL = {id:"final", title:"Ayın sonunda",
- open:["8 videodan ən çox xoşuna gələnini seç və niyə bəyəndiyini ingiliscə 5 cümlə ilə yaz.","Bu ay öyrəndiyin yeni sözlərdən 10-nu seç və hər biri ilə bir cümlə qur."]};
-const KEY = "haybulla-plan-v1";
-let store = {};
-try { store = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { store = {}; }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {} };
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const name = () => store.name || CONFIG.studentName;
-
-// stable shuffle per question so options don't always put the right answer first
-function seeded(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return((h>>>0)%10000)/10000;};}
-function order(id, n){const r=seeded(id);const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-
-const label = it => it.type === "video" ? "Video" : "Oxu";
-const shortTitle = it => it.type === "video" ? `${it.speaker}: ${it.title}` : it.title;
-
-function header(){
-  const done = ITEMS.filter(i => store[i.id]).length;
-  $("#pbar").style.width = (done/ITEMS.length*100) + "%";
-  $("#pdone").textContent = `Bitirilib: ${done} / ${ITEMS.length}`;
-  const sc = ITEMS.filter(i => store[i.id]).map(i => store[i.id].score/store[i.id].total);
-  $("#pavg").textContent = sc.length ? `Orta bal: ${Math.round(sc.reduce((a,b)=>a+b,0)/sc.length*100)}%` : "";
-}
-
-function renderHome(){
-  header();
-  const weeks = {1:"1-ci həftə: Uşaqlar və öyrənmə",2:"2-ci həftə: Çalışmaq və yaratmaq",3:"3-cü həftə: Kəşf etmək və sağlam yaşamaq",4:"4-cü həftə: Planet və texnologiya"};
-  let h = `<div class="card"><b>Adın:</b> <input type="text" id="nm" value="${esc(name())}" style="max-width:260px;margin-left:6px">
-  <details style="margin-top:10px"><summary><b>Necə işləmək lazımdır?</b></summary>
-  <p><b>Listening saatı (1 saat):</b></p><ol class="steps">
-  <li>Videodan əvvəl 4 yeni sözə bax (5 dəq).</li>
-  <li>Birinci baxış: CC düyməsini bas, ingilis subtitri ilə bütün videoya bax. Ümumi fikri 2–3 cümlə ilə danış (15 dəq).</li>
-  <li>İkinci baxış: hər 2–3 dəqiqədən bir dayandır, 5 sözü dəftərə yaz (20 dəq).</li>
-  <li>Testi həll et və sualları cavablandır (10 dəq).</li>
-  <li>Videodan öyrəndiyin bir fikri ingiliscə 3 cümlə ilə yaz (10 dəq).</li></ol>
-  <p class="note">Çox çətin olsa, subtitri Settings → Subtitles → Auto-translate ilə Azərbaycan və ya rus dilinə keçirmək olar, amma ikinci baxış ingilis subtitri ilə olsun.</p>
-  <p><b>Reading saatı (1 saat):</b></p><ol class="steps">
-  <li>Mətni əvvəlcə səssiz oxu, sonra ucadan oxu (15 dəq).</li>
-  <li>Yeni sözləri dəftərə yaz və hər biri ilə bir cümlə qur (15 dəq).</li>
-  <li>Testi həll et (15 dəq).</li>
-  <li>Tapşırığı yerinə yetir (15 dəq).</li></ol></details></div>`;
-  { const L = store.level ? levelResult(store.level.picks) : null;
-    h += `<h2>Başlamazdan əvvəl</h2><a class="ms" href="#level"><div class="dot ${L ? "done" : "reading"}">${L ? "✓" : "🎯"}</div>
-    <div class="t"><b>Səviyyə testi (30 sual)</b><small>İndiki səviyyəni ölçmək üçün, təxminən 25–30 dəqiqə</small></div>
-    <div class="score">${L ? `${L.score}/30 · ${L.lvl}` : ""}</div></a>`; }
-  for (const w of [1,2,3,4]) {
-    h += `<h2>${weeks[w]}</h2><div class="week">`;
-    for (const it of ITEMS.filter(i => i.week === w)) {
-      const r = store[it.id];
-      h += `<a class="ms" href="#${it.id}"><div class="dot ${r ? "done" : it.type}">${r ? "✓" : (it.type==="video" ? "▶" : "📖")}</div>
-      <div class="t"><span class="tag ${it.type}">${label(it)}</span><b>${esc(shortTitle(it))}</b><small>${esc(it.day)}</small></div>
-      <div class="score">${r ? `${r.score}/${r.total}` : ""}</div></a>`;
-    }
-    h += `</div>`;
-  }
-  const f = store.final;
-  h += `<h2>Ayın sonunda</h2><a class="ms" href="#final"><div class="dot ${f ? "done" : "video"}">${f ? "✓" : "★"}</div><div class="t"><b>Ayın sonu tapşırığı</b><small>Ən sevdiyin video və 10 yeni söz</small></div></a>
-  <div class="card"><b>Bütün ayın hesabatı</b><p class="note">Bütün bitirdiyin videoların və mətnlərin ballarını bir mesajda göndər.</p><div id="sendall"></div></div>`;
-  $("#home").innerHTML = h;
-  $("#nm").addEventListener("change", e => { store.name = e.target.value.trim() || CONFIG.studentName; save(); });
-  $("#sendall").innerHTML = sendButtons("all");
-  bindSend($("#sendall"), () => summaryAll());
-}
-
-function renderItem(it){
-  const r = store[it.id];
-  let h = `<button class="back" onclick="location.hash=''">← Bütün plan</button>
-  <div class="card"><span class="tag ${it.type}">${label(it)}</span> <span class="note">${esc(it.day)}</span>
-  <h2 style="margin-top:8px">${esc(shortTitle(it))}</h2>`;
-  if (it.type === "video") {
-    h += `<p>${esc(it.about)}</p><p class="note">Uzunluğu: ${esc(it.len)}</p>
-    <a class="btn" href="https://www.youtube.com/watch?v=${it.yt}" target="_blank" rel="noopener">▶ YouTube-da aç</a>
-    <button class="btn alt" id="embed">Burada izlə</button><div id="vbox"></div>`;
-  }
-  h += `<p><b>Yeni sözlər:</b></p><div class="words">${it.words.map(([e,a]) => `<span><b>${esc(e)}</b> – ${esc(a)}</span>`).join("")}</div>`;
-  if (it.type === "reading") h += `<p><b>Mətn:</b></p><div class="text">${esc(it.text)}</div>`;
-  h += `</div><div class="card zone" id="quiz"><h3>${it.type==="video" ? "🎬 Video testi" : "📖 Oxu testi"}</h3>
-  <p class="note">Hər sualda bir cavab seç. Sonra “Yoxla” düyməsini bas.</p>`;
-  it.mc.forEach((q, qi) => {
-    const ord = order(it.id + qi, q.a.length);
-    h += `<div class="q"><p>${qi+1}. ${esc(q.q)}</p>` + ord.map(oi =>
-      `<label class="opt" data-q="${qi}" data-o="${oi}"><input type="radio" name="q${qi}" value="${oi}">${esc(q.a[oi])}</label>`).join("") + `</div>`;
-  });
-  const opens = it.type === "video" ? it.open : ["Tapşırıq: " + it.task];
-  h += `<h3 style="margin-top:18px">✍️ Öz cavabların</h3>` + opens.map((o, oi) =>
-    `<div class="q"><p>${esc(o)}</p><textarea id="op${oi}" placeholder="Burada ingiliscə yaz..."></textarea></div>`).join("");
-  h += `<button class="btn green" id="check">Yoxla</button><div id="res"></div></div>`;
-  $("#detail").innerHTML = h;
-
-  if (it.type === "video") $("#embed").onclick = () => {
-    $("#vbox").innerHTML = `<div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/${it.yt}?cc_load_policy=1&cc_lang_pref=en&rel=0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(it.title)}"></iframe></div>
-    <p class="note">Video burada açılmasa, “YouTube-da aç” düyməsini bas.</p>`;
-  };
-  // restore previous attempt
-  if (r) {
-    r.picks.forEach((p, qi) => { const el = document.querySelector(`input[name=q${qi}][value="${p}"]`); if (el) el.checked = true; });
-    (r.open || []).forEach((t, oi) => { const el = $("#op" + oi); if (el) el.value = t; });
-    showResult(it, r);
-  }
-  $("#check").onclick = () => {
-    const picks = it.mc.map((q, qi) => { const el = document.querySelector(`input[name=q${qi}]:checked`); return el ? +el.value : -1; });
-    if (picks.includes(-1)) { alert("Bütün suallara cavab seç."); return; }
-    const score = picks.filter(p => p === 0).length;
-    const open = opens.map((_, oi) => $("#op" + oi).value.trim());
-    const attempts = (r ? r.attempts : 0) + 1;
-    store[it.id] = {score, total: it.mc.length, picks, open, attempts, at: new Date().toISOString()};
-    save(); header(); showResult(it, store[it.id]);
-  };
-  window.scrollTo(0,0);
-}
-
-function showResult(it, r){
-  document.querySelectorAll(".opt").forEach(l => {
-    l.classList.remove("right","wrong");
-    const qi = +l.dataset.q, oi = +l.dataset.o;
-    if (oi === 0) l.classList.add("right");
-    else if (r.picks[qi] === oi) l.classList.add("wrong");
-  });
-  const pct = Math.round(r.score / r.total * 100);
-  const msg = pct === 100 ? "Əla! 🎉" : pct >= 70 ? "Yaxşı iş! 👍" : "Yenidən oxu/bax və bir də cəhd et. 💪";
-  $("#res").innerHTML = `<div class="result">Nəticə: ${r.score} / ${r.total} (${pct}%) · ${msg}</div>
-  <p class="note">Yaşıl: düzgün cavab. Qırmızı: sənin səhv seçimin. Cəhd: ${r.attempts}</p>
-  <p><b>Nəticəni göndər:</b></p><div id="sendone"></div>`;
-  $("#sendone").innerHTML = sendButtons("one");
-  bindSend($("#sendone"), () => summaryOne(it));
-}
-
-function summaryOne(it){
-  const r = store[it.id];
-  const opens = it.type === "video" ? it.open : ["Tapşırıq: " + it.task];
-  let s = `${name()} – ${label(it)} testi\n${it.day}\n${shortTitle(it)}\nBal: ${r.score}/${r.total} (${Math.round(r.score/r.total*100)}%), cəhd ${r.attempts}\n\n`;
-  it.mc.forEach((q, qi) => { const ok = r.picks[qi] === 0; s += `${qi+1}. ${q.q}\n   ${ok ? "✅" : "❌"} ${q.a[r.picks[qi]]}${ok ? "" : `  (düzgün: ${q.a[0]})`}\n`; });
-  s += `\nÖz cavabları:\n`;
-  opens.forEach((o, oi) => { s += `• ${o}\n  ${r.open[oi] || "(boş)"}\n`; });
-  return s;
-}
-function summaryFinal(){
-  const f = store.final;
-  let s = `${name()} – Ayın sonu tapşırığı\n\n`;
-  FINAL.open.forEach((o, oi) => { s += `• ${o}\n  ${f.open[oi] || "(boş)"}\n`; });
-  return s;
-}
-function summaryAll(){
-  let s = `${name()} – Yanvar planı, ümumi hesabat\n`;
-  const done = ITEMS.filter(i => store[i.id]);
-  s += `Bitirilib: ${done.length}/${ITEMS.length}\n\n`;
-  let sum = 0, tot = 0;
-  for (const it of ITEMS) {
-    const r = store[it.id];
-    s += r ? `✅ ${label(it)}: ${shortTitle(it)} – ${r.score}/${r.total}\n` : `⬜ ${label(it)}: ${shortTitle(it)} – hələ yox\n`;
-    if (r) { sum += r.score; tot += r.total; }
-  }
-  if (tot) s += `\nCəmi: ${sum}/${tot} (${Math.round(sum/tot*100)}%)\n`;
-  return s;
-}
-
-function sendButtons(){
-  const v = CONFIG.sendVia;
-  let h = "";
-  if (v === "choose" || v === "whatsapp") h += `<button class="btn wa" data-s="wa">WhatsApp</button>`;
-  if (v === "choose") h += `<button class="btn tg" data-s="tg">Telegram</button>`;
-  if (v === "choose" || v === "email") h += `<button class="btn" data-s="mail">Email</button>`;
-  h += `<button class="btn alt" data-s="copy">Kopyala</button><span class="note copied"></span>`;
-  return h;
-}
-function bindSend(box, make){
-  box.querySelectorAll("button[data-s]").forEach(b => b.onclick = () => {
-    const text = make(), t = encodeURIComponent(text);
-    const s = b.dataset.s;
-    if (s === "wa") window.open((CONFIG.whatsappNumber ? `https://wa.me/${CONFIG.whatsappNumber}` : "https://wa.me/") + `?text=${t}`, "_blank");
-    else if (s === "tg") window.open(`https://t.me/share/url?url=${encodeURIComponent(location.href.split("#")[0])}&text=${t}`, "_blank");
-    else if (s === "mail") location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(text.split("\n")[0])}&body=${t}`;
-    else {
-      const done = () => { box.querySelector(".copied").textContent = " Kopyalandı. İndi mesaja yapışdır."; };
-      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => prompt("Kopyala:", text));
-      else prompt("Kopyala:", text);
-    }
-  });
-}
-
-function renderFinal(){
-  const f = store.final;
-  let h = `<button class="back" onclick="location.hash=''">← Bütün plan</button><div class="card zone"><h3>★ Ayın sonunda</h3>` +
-    FINAL.open.map((o, oi) => `<div class="q"><p>${esc(o)}</p><textarea id="fo${oi}" placeholder="Burada ingiliscə yaz...">${f ? esc(f.open[oi] || "") : ""}</textarea></div>`).join("") +
-    `<button class="btn green" id="fsave">Yadda saxla</button><div id="fsend" class="${f ? "" : "hidden"}"><p><b>Göndər:</b></p>${sendButtons()}</div></div>`;
-  $("#detail").innerHTML = h;
-  bindSend($("#fsend"), summaryFinal);
-  $("#fsave").onclick = () => { store.final = {open: FINAL.open.map((_, oi) => $("#fo"+oi).value.trim()), at: new Date().toISOString()}; save(); $("#fsend").classList.remove("hidden"); };
-  window.scrollTo(0,0);
-}
-
-const LEVEL = {
- id:"level", title:"Səviyyə testi (30 sual)",
- intro:"Bu test ingilis dilində indiki səviyyəni ölçür. 30 sual var, təxminən 25–30 dəqiqə çəkir. Lüğət, tərcümə proqramı və ya kömək istifadə etmə. Bilmədiyin sualda ən yaxşı təxminini seç. Suallar asandan çətinə doğru gedir.",
- bands:[
-  {code:"A1", from:0, to:6, pass:4},
-  {code:"A2", from:6, to:14, pass:5},
-  {code:"B1", from:14, to:22, pass:5},
-  {code:"B2", from:22, to:30, pass:5}
- ],
- qs:[
+const LEVEL_QS = [
   // A1
   {q:"My sister ___ twelve years old.", a:["is","are","am","be"]},
   {q:"___ you like pizza?", a:["Do","Does","Are","Is"]},
@@ -523,69 +118,875 @@ const LEVEL = {
   {q:"He denied ___ the window.", a:["breaking","to break","break","to have break"]},
   {q:"___ being tired, she finished the race.", a:["Despite","Although","Even","However"]},
   {q:"The teacher made us ___ the text again.", a:["read","to read","reading","reads"]}
- ]
+];
+const WEEKS = {
+ 1:{t:"1-ci həftə: Dil və beyin", g:"Third conditional: If I had known, I would have…"},
+ 2:{t:"2-ci həftə: Vərdişlər və vaxt", g:"Despite / In spite of / Although"},
+ 3:{t:"3-cü həftə: Elm: uçuş və yuxu", g:"Gerund və infinitive: enjoy doing, decide to do, deny doing"},
+ 4:{t:"4-cü həftə: Sağlamlıq və insanlar", g:"Phrasal verbs: call off, put off, give up, look forward to"},
+ 5:{t:"5-ci həftə: Gənc ixtiraçılar", g:"Inversion: Hardly had I…, Never have I…, Not only did he…"},
+ 6:{t:"6-cı həftə: Bacarıq və məşq", g:"Wish / If only + mixed conditionals"},
+ 7:{t:"7-ci həftə: Stress və yuxular", g:"Passive və reported speech"},
+ 8:{t:"8-ci həftə: Gələcəyin məktəbi", g:"Təkrar: bütün 7 mövzu"}
 };
+const ITEMS = [
+// ===== WEEK 1 =====
+{id:"b1v1",week:1,type:"video",day:"Bazar ertəsi, 4 yanvar, 16:00",title:"The benefits of a bilingual brain",speaker:"Mia Nacamulli (TED-Ed)",yt:"MMmOLN5zBLY",len:"təxminən 5 dəq",
+ about:"İki dil bilmək beyinə necə təsir edir, uşaqlıqda dil öyrənmək niyə asandır və bu bacarıq yaşlı vaxtda beyni necə qoruyur.",
+ words:[["bilingual","iki dilli"],["fluent","sərbəst danışan"],["acquire","əldə etmək, mənimsəmək"],["decline","azalma, zəifləmə"]],
+ mc:[
+  {q:"What is the video mainly about?",a:["How knowing two languages affects the brain","How to choose a language school","Why English is the most important language","How computers translate languages"]},
+  {q:"When is it usually easiest to learn a language?",a:["In childhood","In old age","Only at university","It is the same at every age"]},
+  {q:"What long-term benefit of being bilingual does the video mention?",a:["It can help protect the brain as we get older","It makes people taller","It stops people from forgetting anything","It means you never need to sleep"]},
+  {q:"“fluent” sözünün mənası:",a:["sərbəst danışan","yavaş danışan","səssiz","yorğun"]},
+  {q:"If Mia ___ about this research earlier, she would have learned another language.",a:["had known","knew","has known","would know"]},
+  {q:"If I had started English at five, I ___ fluent by now. (third conditional)",a:["would have been","will be","am","had been"]}
+ ],
+ open:["Which languages do you know, and how did you learn them?","Write 3 sentences: If I had…, I would have…"]},
+{id:"b1r1",week:1,type:"reading",day:"Çərşənbə axşamı, 5 yanvar, 15:30",title:"Growing Up with Two Languages",
+ text:`When Kenan was six, his family moved from Baku to Toronto because his father had found a job at an engineering company. On his first day at school, Kenan did not understand a single word. He sat quietly at the back of the class and watched the other children laugh at jokes he could not follow. "If I had learned some English before we moved," he thought, "this would have been much easier."
 
-function levelResult(picks){
-  const per = LEVEL.bands.map(b => { let s = 0; for (let i = b.from; i < b.to; i++) if (picks[i] === 0) s++; return {code:b.code, score:s, total:b.to-b.from, pass:s >= b.pass}; });
-  let lvl = "A1-dən aşağı";
-  for (const p of per) { if (p.pass) lvl = p.code; else break; }
-  return {per, lvl, score: picks.filter(p => p === 0).length};
+But children are surprisingly good at languages. Within a few months, Kenan was chatting with his classmates during break time. By the end of the year, he was reading English books on his own. At home, however, his parents always spoke Azerbaijani, so he never lost his first language.
+
+Now Kenan is fourteen, and he switches between the two languages without thinking. Scientists say that this kind of switching is like exercise for the brain. Bilingual people often become better at focusing, solving problems and ignoring distractions. Some studies even suggest that speaking two languages can help keep the brain healthy in old age.
+
+Kenan's life is not always easy. Sometimes he forgets a word in one language and remembers it only in the other. His grandmother laughs when he says "Nənə, pass the salt, please." But Kenan feels lucky. "If my parents hadn't spoken Azerbaijani at home, I would have forgotten it," he says. "Now I have two languages, two sets of friends and two ways of seeing the world." This summer he plans to start learning Spanish as well.`,
+ words:[["engineering","mühəndislik"],["follow","başa düşmək, izləmək"],["within","ərzində, içində"],["switch","keçmək, dəyişmək"],["focus","diqqəti cəmləmək"],["distraction","diqqəti yayındıran şey"],["suggest","göstərmək, təklif etmək"],["lucky","bəxtli"]],
+ mc:[
+  {q:"Why did Kenan's family move to Toronto?",a:["His father had found a job there","His mother wanted to study","They wanted a holiday","Kenan asked to go"]},
+  {q:"How did Kenan feel on his first day at school?",a:["He understood nothing and felt left out","He was the best student","He was angry with his teacher","He spoke English perfectly"]},
+  {q:"Why did Kenan not lose his first language?",a:["His parents always spoke Azerbaijani at home","He went to an Azerbaijani school","He watched Azerbaijani TV all day","He didn't learn English"]},
+  {q:"According to scientists, switching between languages…",a:["is like exercise for the brain","makes people confused forever","is bad for children","has no effect"]},
+  {q:"\"If my parents hadn't spoken Azerbaijani at home, I would have forgotten it.\" This means…",a:["His parents spoke Azerbaijani, so he didn't forget it","His parents didn't speak Azerbaijani","He forgot Azerbaijani","He will forget Azerbaijani"]},
+  {q:"If we ___ earlier, we wouldn't have missed the bus.",a:["had left","left","would leave","have left"]}
+ ],
+ task:"Mətndəki kimi 4 cümlə yaz: If I had…, I would have… (öz həyatından)."},
+{id:"b1v2",week:1,type:"video",day:"Cümə axşamı, 7 yanvar, 16:00",title:"Grit: The power of passion and perseverance",speaker:"Angela Lee Duckworth (TED)",yt:"H14bBuluwB8",len:"təxminən 6 dəq",
+ about:"Keçmiş riyaziyyat müəllimi və alim Angela Duckworth deyir ki, uğuru ən çox ağıl (IQ) yox, uzun müddət bir hədəfə bağlı qalmaq (grit) müəyyən edir.",
+ words:[["perseverance","səbr, inadkarlıq"],["passion","ehtiras, böyük maraq"],["predictor","əvvəlcədən göstərən amil"],["long-term","uzunmüddətli"]],
+ mc:[
+  {q:"What was Angela Duckworth's job before she became a psychologist?",a:["A maths teacher","A doctor","A pilot","A football coach"]},
+  {q:"What does “grit” mean in the talk?",a:["Passion and perseverance for long-term goals","Being the smartest in the class","Being lucky","Working only when you like it"]},
+  {q:"According to the talk, what was not the only difference between her best and worst students?",a:["IQ","Grit","Effort","Passion"]},
+  {q:"Which idea does she say can help build grit?",a:["A growth mindset: believing you can improve","Never trying hard things","Changing goals every week","Sleeping less"]},
+  {q:"If she hadn't taught maths, she ___ this question.",a:["might not have asked","won't ask","doesn't ask","hadn't asked"]},
+  {q:"“perseverance” sözünün mənası:",a:["inadkarlıq, səbr","tənbəllik","qorxu","sürət"]}
+ ],
+ open:["Think of something you gave up. If you hadn't given up, what would have happened?","What long-term goal do you have, and how will you stick with it?"]},
+{id:"b1r2",week:1,type:"reading",day:"Cümə, 8 yanvar, 16:00",title:"The Girl Who Didn't Give Up",
+ text:`Aysel was not the fastest runner in her school. In fact, when she joined the athletics club at the age of twelve, she finished last in almost every race. The coach told her she could try the long jump or the high jump instead, but Aysel shook her head. "I want to run the 800 metres," she said.
+
+For the first few months, nothing seemed to change. She trained three evenings a week, in the rain and in the cold, while some of her friends stayed at home playing video games. Once, after a very bad race, she sat on the track and cried. "If I had chosen an easier sport, I wouldn't feel like this," she told her mother. Her mother listened and then said, "Talent shows you where to start. Hard work shows you where you can finish."
+
+Aysel kept a small notebook. After every training session, she wrote down her time and one thing she could do better: "Start faster." "Breathe more slowly." "Don't look behind you." Slowly, her times improved, a few seconds at a time.
+
+Two years later, at the city championship, Aysel lined up next to girls who had beaten her many times before. When the race began, she stayed calm and followed her plan. On the last bend, she moved to the outside and passed two runners. She did not win, but she came second and broke her personal record by nine seconds.
+
+Her coach shook her hand. "If you had given up two years ago, you would never have known what you could do," he said. Aysel smiled. She was already thinking about next year.`,
+ words:[["athletics","yüngül atletika"],["coach","məşqçi"],["train","məşq etmək"],["track","qaçış yolu"],["talent","istedad"],["improve","yaxşılaşmaq"],["championship","çempionat"],["personal record","şəxsi rekord"]],
+ mc:[
+  {q:"What happened when Aysel first joined the athletics club?",a:["She finished last in almost every race","She won every race","She chose the long jump","She left after one week"]},
+  {q:"What did the coach first suggest?",a:["Trying a different event","Stopping sport completely","Running every day","Changing schools"]},
+  {q:"What did Aysel write in her notebook?",a:["Her time and one thing to do better","Her friends' phone numbers","Her homework","Stories about running"]},
+  {q:"What was her result at the city championship?",a:["She came second and broke her personal record","She won the race","She fell and stopped","She finished last again"]},
+  {q:"The main message of the text is that…",a:["steady hard work can matter more than talent","talent is all you need","sport is only for fast people","you should choose easy goals"]},
+  {q:"If you had given up two years ago, you ___ what you could do.",a:["would never have known","never know","will never know","had never known"]}
+ ],
+ task:"Sən heç nədən imtina etməmisən? 6–8 cümləlik qısa hekayə yaz və ən azı 2 third conditional cümlə işlət."},
+// ===== WEEK 2 =====
+{id:"b2v1",week:2,type:"video",day:"Bazar ertəsi, 11 yanvar, 16:00",title:"Try something new for 30 days",speaker:"Matt Cutts (TED)",yt:"UNP03fDSj1U",len:"təxminən 3,5 dəq",
+ about:"Matt Cutts hər ay 30 günlük kiçik çağırışlar edir: hər gün şəkil çəkmək, velosipedlə işə getmək, bir ayda roman yazmaq. O deyir ki, kiçik və davamlı dəyişikliklər daha çox qalır.",
+ words:[["challenge","çağırış, sınaq"],["habit","vərdiş"],["sustainable","davamlı, uzun sürə bilən"],["memorable","yadda qalan"]],
+ mc:[
+  {q:"How long does each of Matt Cutts' challenges last?",a:["30 days","One week","One year","Three months"]},
+  {q:"Which big challenge did he complete in one month?",a:["He wrote a novel","He learned to fly a plane","He built a house","He ran around the world"]},
+  {q:"What does he say about small changes?",a:["Small, sustainable changes are more likely to stick","Only big changes matter","Small changes are a waste of time","Changes never last"]},
+  {q:"Despite ___ very busy, he tried something new every month.",a:["being","he was","to be","be"]},
+  {q:"___ the challenge was hard, he didn't stop.",a:["Although","Despite","In spite of","However"]},
+  {q:"“habit” sözünün mənası:",a:["vərdiş","hədiyyə","səhv","xəyal"]}
+ ],
+ open:["Choose your own 30-day challenge. What is it and why?","Write 2 sentences with despite and 2 with although."]},
+{id:"b2r1",week:2,type:"reading",day:"Çərşənbə axşamı, 12 yanvar, 15:30",title:"Thirty Days Without Sugar",
+ text:`Last October, my cousin Farid announced at dinner that he was going to stop eating sugar for thirty days. Everyone laughed. Farid is the person who always takes the biggest piece of cake at birthday parties. "You won't last a week," his sister said.
+
+The first three days were the hardest. Despite drinking lots of water, Farid had headaches and felt tired in the afternoons. Although he wanted to give up, he kept a list on the fridge and ticked off each day. He discovered that sugar is hidden in many foods he had never suspected: tomato sauce, bread, fruit yoghurt and even some crisps.
+
+In the second week, something surprising happened. Farid started to notice real flavours. An apple tasted sweet. Carrots tasted almost like sweets. In spite of all the chocolate his friends ate in front of him at school, he didn't feel the strong need to join them any more. He also slept better and stopped feeling sleepy in maths lessons.
+
+On day twenty, there was a real test: his best friend's birthday party. There was a huge chocolate cake on the table. Although everybody told him that one piece wouldn't matter, Farid said no and ate some grapes instead. "It wasn't easy," he admitted later, "but I wanted to prove that I could do it."
+
+When the thirty days ended, Farid didn't go back to eating sugar every day. He still enjoys a piece of cake sometimes, but now he chooses it instead of eating it without thinking. "The challenge taught me something more important than healthy eating," he says. "It showed me that I'm in control of my habits, not the other way round."`,
+ words:[["announce","elan etmək"],["last","davam etmək, tab gətirmək"],["hidden","gizli"],["suspect","şübhələnmək"],["flavour","dad"],["admit","etiraf etmək"],["prove","sübut etmək"],["in control","nəzarətdə"]],
+ mc:[
+  {q:"Why did everyone laugh when Farid announced his challenge?",a:["He usually loves sweet food","He never eats cake","He was joking","He hates sugar"]},
+  {q:"What happened in the first three days?",a:["He had headaches and felt tired","He felt wonderful","He gave up","He ate more cake"]},
+  {q:"What did Farid discover about sugar?",a:["It is hidden in many everyday foods","It is only in sweets","It is good for sleep","It is in no foods at all"]},
+  {q:"What did he eat at his friend's birthday party?",a:["Grapes","Chocolate cake","Crisps","Nothing"]},
+  {q:"What was the most important lesson for Farid?",a:["He is in control of his habits","Sugar is always bad","He should never eat cake","Challenges are too difficult"]},
+  {q:"Choose the correct sentence.",a:["Despite the rain, we played football.","Despite it was raining, we played football.","Although the rain, we played football.","In spite of it rained, we played football."]}
+ ],
+ task:"Öz 30 günlük çağırışın üçün plan yaz (6 cümlə). Despite və although sözlərini işlət."},
+{id:"b2v2",week:2,type:"video",day:"Cümə axşamı, 14 yanvar, 16:00",title:"Inside the mind of a master procrastinator",speaker:"Tim Urban (TED)",yt:"arj7oStGLkU",len:"təxminən 14 dəq",
+ about:"Tim Urban işləri son ana qədər niyə təxirə saldığımızı gülməli şəkildə izah edir: beynimizdə “Rational Decision-Maker”, “Instant Gratification Monkey” və “Panic Monster” var.",
+ words:[["procrastinate","işi təxirə salmaq"],["deadline","son müddət"],["gratification","həzz, məmnunluq"],["panic","çaxnaşma, qorxu"]],
+ mc:[
+  {q:"What does “procrastinate” mean?",a:["To leave things until later","To finish work early","To work very carefully","To help other people"]},
+  {q:"In Tim Urban's story, who wants only easy and fun things right now?",a:["The Instant Gratification Monkey","The Rational Decision-Maker","The Panic Monster","The teacher"]},
+  {q:"What usually wakes up the Panic Monster?",a:["A deadline that is very close","A good night's sleep","A holiday","A video game"]},
+  {q:"What is his warning about things with no deadline?",a:["The Panic Monster never comes, so we may never start them","They are not important","They finish themselves","They are always easy"]},
+  {q:"___ knowing about the deadline, he started the work very late.",a:["Despite","Although","Because","So"]},
+  {q:"“deadline” sözünün mənası:",a:["son müddət","ölü xətt","uzun yol","qısa fasilə"]}
+ ],
+ open:["When did the 'monkey' win in your life? What happened?","What is one thing you keep putting off? Plan the first small step."]},
+{id:"b2r2",week:2,type:"reading",day:"Cümə, 15 yanvar, 16:00",title:"The Night Before the Deadline",
+ text:`On Monday, Mr Aliyev gave the class a science project: build a model that shows how a volcano works, and write a two-page report. The deadline was Friday. "You have five days," he said. "Don't leave it until the last minute."
+
+Elvin had every intention of starting that evening. But when he got home, his friends were online, and one quick game turned into three hours. On Tuesday, he told himself, "I'll start tomorrow. I still have plenty of time." On Wednesday, there was a football match on TV. Although he felt a little guilty, he watched the whole match and then went to bed.
+
+On Thursday evening, Elvin suddenly realised he had only one night left. His stomach turned. He ran around the house looking for cardboard, glue and paint. His mother had to drive to the shop at nine o'clock to buy baking soda and vinegar for the "lava". Despite working until after midnight, he still hadn't finished the report. He wrote the last paragraph at breakfast with toast in his hand.
+
+On Friday, his volcano worked, but only just. The paint was still wet, and half of the report had no pictures. His classmate Nigar had started on Monday. Her project was neat and clear, and she had even filmed a short video. She didn't look tired at all.
+
+That weekend, Elvin made a decision. He drew a simple calendar for his next project and split the work into small steps: research on Monday, model on Tuesday and Wednesday, report on Thursday. "The work is the same," he thought, "but doing it in pieces feels much easier than doing it all at once." It was the first time he had finished a project with a whole day to spare.`,
+ words:[["intention","niyyət"],["plenty of","çoxlu"],["guilty","günahkar"],["realise","başa düşmək, fərqinə varmaq"],["cardboard","karton"],["neat","səliqəli"],["split","bölmək"],["to spare","artıq qalan (vaxt)"]],
+ mc:[
+  {q:"What was the science project?",a:["A volcano model and a two-page report","A poem about science","A video about animals","A maths test"]},
+  {q:"What did Elvin do on Tuesday?",a:["He decided to start the next day","He finished the model","He bought paint","He wrote the report"]},
+  {q:"Why did his mother go to the shop at nine o'clock?",a:["To buy baking soda and vinegar","To buy food for dinner","To buy a new game","To buy a football ticket"]},
+  {q:"How was Nigar's project different?",a:["It was neat and she had started early","It didn't work","She finished it at breakfast","She didn't write a report"]},
+  {q:"What did Elvin learn?",a:["Splitting work into small steps makes it easier","Projects should be done in one night","Science is boring","Calendars don't help"]},
+  {q:"Which word can complete both? ___ working until midnight, he didn't finish. / ___ the rain, the match continued.",a:["Despite","Although","Even","Because"]}
+ ],
+ task:"Növbəti həftə üçün öz planını cədvəl kimi yaz: hər gün hansı kiçik addımı atacaqsan? Sonra 4 cümlə ilə izah et."},
+// ===== WEEK 3 =====
+{id:"b3v1",week:3,type:"video",day:"Bazar ertəsi, 18 yanvar, 16:00",title:"How do airplanes actually fly?",speaker:"Raymond Adkins (TED-Ed)",yt:"p4VHMsIuPmk",len:"təxminən 5 dəq",
+ about:"Təyyarəni havada saxlayan qüvvə “lift”dir. Video göstərir ki, məşhur izahların bir hissəsi səhv və ya natamamdır və əsl cavab daha maraqlıdır.",
+ words:[["lift","qaldırıcı qüvvə"],["wing","qanad"],["pressure","təzyiq"],["explanation","izah"]],
+ mc:[
+  {q:"What is the name of the force that holds a plane up in the air?",a:["Lift","Drag","Weight","Thrust"]},
+  {q:"What does the video say about a popular explanation of flight?",a:["It is wrong or incomplete","It is the only correct answer","Scientists never talk about it","It explains everything perfectly"]},
+  {q:"Which part of the plane is most important for lift?",a:["The wings","The windows","The seats","The wheels"]},
+  {q:"Pilots must avoid ___ too slowly when they take off.",a:["flying","to fly","fly","flew"]},
+  {q:"Engineers decided ___ new wings for the plane.",a:["to design","designing","design","designed"]},
+  {q:"“pressure” sözünün mənası:",a:["təzyiq","sürət","ağırlıq","səs"]}
+ ],
+ open:["Explain in 3 sentences how a plane stays in the air.","Write 2 sentences with 'enjoy + -ing' and 2 with 'want/decide + to'."]},
+{id:"b3r1",week:3,type:"reading",day:"Çərşənbə axşamı, 19 yanvar, 15:30",title:"My First Flying Lesson",
+ text:`For my fifteenth birthday, my uncle, who works as an aircraft engineer, gave me a very special present: a trial flying lesson at a small airfield outside the city. I had always enjoyed watching planes take off, but I had never imagined sitting at the controls myself.
+
+The instructor, Captain Rashad, was calm and friendly. Before we got into the plane, he insisted on checking everything carefully. We walked around the aircraft, looking at the wings, the tyres and the propeller. "Pilots never skip this part," he said. "A good flight starts on the ground."
+
+Inside the cockpit, there were more instruments than I had expected. Captain Rashad explained what each one showed: speed, height, direction and fuel. Then he started the engine, and the whole plane began to shake. I remember trying to look relaxed, although my hands were sweating.
+
+We took off smoothly. At about 1,000 metres, he let me hold the control stick. I was surprised to find how light it felt. When I pushed it forward a little, the nose went down; when I pulled it back, we started to climb. "Don't forget to breathe," he laughed. I hadn't realised I was holding my breath.
+
+After twenty minutes, he took control again and brought us back down. I will never forget seeing the runway get bigger and bigger until the wheels touched the ground with a soft bump.
+
+That evening I told my uncle I had decided to study aviation. He smiled and said, "Then you'll need to keep practising your maths and physics — and your English. Every pilot in the world uses it on the radio." I promised to work harder, and for once I didn't mind doing my homework.`,
+ words:[["trial","sınaq"],["airfield","kiçik aerodrom"],["insist on","israr etmək"],["propeller","pervanə"],["cockpit","pilot kabinəsi"],["instrument","cihaz, göstərici"],["climb","yüksəlmək"],["runway","uçuş-enmə zolağı"]],
+ mc:[
+  {q:"Who gave the writer the flying lesson?",a:["His uncle, an aircraft engineer","His teacher","His father, a pilot","A friend from school"]},
+  {q:"What did the instructor do before the flight?",a:["Checked the plane carefully on the ground","Gave a maths test","Drank coffee in the cockpit","Went home"]},
+  {q:"What happened when the writer pushed the control stick forward?",a:["The nose went down","The plane climbed","The engine stopped","The wheels came out"]},
+  {q:"Why does the uncle say English is important?",a:["Pilots use it on the radio everywhere","Planes are made in England","It helps you fly faster","Instructors only speak English"]},
+  {q:"\"He insisted on ___ everything carefully.\"",a:["checking","to check","check","checked"]},
+  {q:"I hadn't realised I was holding my breath. This means…",a:["He didn't notice he was holding his breath","He was breathing normally","He knew he wasn't breathing","He stopped the plane"]}
+ ],
+ task:"Aviasiya haqqında 6 cümlə yaz. Bu sözləri işlət: enjoy, avoid, decide, hope, insist on (gerund və ya infinitive)."},
+{id:"b3v2",week:3,type:"video",day:"Cümə axşamı, 21 yanvar, 16:00",title:"What would happen if you didn't sleep?",speaker:"Claudia Aguirre (TED-Ed)",yt:"dqONk48l5vY",len:"təxminən 5 dəq",
+ about:"Yuxusuzluq yaddaşa, əhval-ruhiyyəyə və sağlamlığa necə təsir edir. Video bir gəncin 11 gün yatmadığı məşhur təcrübədən də danışır.",
+ words:[["deprivation","məhrum olma"],["memory","yaddaş"],["mood","əhval-ruhiyyə"],["toxic","zəhərli"]],
+ mc:[
+  {q:"The video mentions a famous case of a student who stayed awake for about…",a:["11 days (264 hours)","2 days","1 month","6 hours"]},
+  {q:"What happens to memory when we don't sleep enough?",a:["It gets worse","It gets much better","Nothing changes","We remember everything"]},
+  {q:"What does the brain do during sleep, according to the video?",a:["It cleans out waste","It stops working completely","It grows new bones","It forgets our name"]},
+  {q:"Teenagers should avoid ___ on their phones late at night.",a:["staying","to stay","stay","stayed"]},
+  {q:"She managed ___ eight hours every night during exams.",a:["to sleep","sleeping","sleep","slept"]},
+  {q:"“mood” sözünün mənası:",a:["əhval-ruhiyyə","yemək","ay","yuxu"]}
+ ],
+ open:["How many hours do you sleep? Is it enough? Why?","Give 3 tips to sleep better. Use 'try to…', 'avoid …-ing', 'stop …-ing'."]},
+{id:"b3r2",week:3,type:"reading",day:"Cümə, 22 yanvar, 16:00",title:"Why Teenagers Need More Sleep",
+ text:`Many parents complain that their teenage children stay up too late and find it impossible to get out of bed in the morning. It is easy to call this laziness, but scientists say the truth is more complicated.
+
+During the teenage years, the body's internal clock changes. The brain starts producing melatonin, the hormone that makes us feel sleepy, about two hours later than it did in childhood. This means that a fourteen-year-old who goes to bed at ten o'clock may simply lie awake, unable to sleep. At the same time, teenagers still need between eight and ten hours of sleep a night, more than most adults.
+
+When school starts early, the result is a kind of permanent jet lag. Students who regularly sleep less than seven hours find it harder to concentrate, remember new information and control their emotions. Some research has even linked a lack of sleep to more accidents and a weaker immune system.
+
+Phones make the problem worse. The blue light from screens tells the brain that it is still daytime, and exciting videos or messages keep the mind active. Experts recommend switching off screens at least an hour before bed and keeping phones out of the bedroom.
+
+A few schools have tried starting later, at 9:00 instead of 8:00. The results were interesting: attendance improved, students were less sleepy in class, and some exam results went up. Not everyone agrees that this is possible everywhere, because it affects parents' working hours and school buses.
+
+However, there are things teenagers can do for themselves: going to bed at the same time every night, getting some sunlight in the morning, and avoiding caffeine after lunch. Sleep is not a waste of time. It is when the brain files away everything it has learned during the day.`,
+ words:[["complain","şikayət etmək"],["internal clock","daxili saat"],["hormone","hormon"],["permanent","daimi"],["concentrate","diqqəti cəmləmək"],["immune system","immun sistemi"],["attendance","dərsə davamiyyət"],["caffeine","kofein"]],
+ mc:[
+  {q:"According to the text, why do teenagers go to sleep later?",a:["Their internal clock changes","They are lazy","They drink too much water","Their parents tell them to"]},
+  {q:"How much sleep do teenagers need?",a:["Eight to ten hours","Four to five hours","Six hours","Twelve to fourteen hours"]},
+  {q:"What does blue light from screens do?",a:["Tells the brain it is still daytime","Helps us fall asleep","Makes eyes stronger","Has no effect"]},
+  {q:"What happened in schools that started later?",a:["Attendance and some results improved","Students slept in class more","Nothing changed","Exams were cancelled"]},
+  {q:"Which is NOT a tip from the text?",a:["Drink coffee in the evening","Go to bed at the same time","Get morning sunlight","Switch off screens before bed"]},
+  {q:"Experts recommend ___ screens an hour before bed.",a:["switching off","to switch off","switch off","switched off"]}
+ ],
+ task:"Bir həftə yuxu gündəliyi aparmaq üçün plan yaz və yuxunu yaxşılaşdırmaq üçün özünə 5 qayda yaz (gerund/infinitive ilə)."},
+// ===== WEEK 4 =====
+{id:"b4v1",week:4,type:"video",day:"Bazar ertəsi, 25 yanvar, 16:00",title:"What makes a good life? Lessons from the longest study on happiness",speaker:"Robert Waldinger (TED)",yt:"8KkKuTCFvzI",len:"təxminən 13 dəq",
+ about:"Harvard alimləri 75 ildən çox insanların həyatını izləyib. Nəticə: bizi xoşbəxt və sağlam edən pul və şöhrət yox, yaxşı münasibətlərdir.",
+ words:[["study","araşdırma, tədqiqat"],["relationship","münasibət"],["loneliness","təklik"],["fame","şöhrət"]],
+ mc:[
+  {q:"For how long has the study followed people's lives?",a:["More than 75 years","5 years","One year","200 years"]},
+  {q:"What is the main lesson of the study?",a:["Good relationships keep us happier and healthier","Money makes us happy","Fame is the most important thing","Working more is the key"]},
+  {q:"What does the talk say about loneliness?",a:["It is harmful to our health","It is good for us","It doesn't matter","It makes us famous"]},
+  {q:"Which matters most, according to the talk?",a:["The quality of our relationships","The number of our friends","How rich our friends are","How often we travel"]},
+  {q:"Don't ___ your old friends. Call them! (= don't stop contacting)",a:["give up on","give out","give in to","give away"]},
+  {q:"“loneliness” sözünün mənası:",a:["təklik","xoşbəxtlik","sevgi","dostluq"]}
+ ],
+ open:["Who are the most important people in your life? Why?","Write 4 sentences with: look forward to, get on with, put off, give up."]},
+{id:"b4r1",week:4,type:"reading",day:"Çərşənbə axşamı, 26 yanvar, 15:30",title:"The Match That Was Called Off",
+ text:`For weeks, Tural had been looking forward to Saturday's football final. His team had worked hard all season, and now they were only one match away from the school cup. On Friday night, he packed his bag, set two alarms and went to bed early.
+
+When he woke up, everything was white. More than thirty centimetres of snow had fallen overnight, and it was still coming down. At eight o'clock, the coach sent a message to the team: "Sorry, boys. The final has been called off. We'll let you know the new date soon."
+
+Tural was so disappointed that he didn't want to get out of bed. His younger brother, Ali, ran into the room. "Come and help me build a snowman!" he shouted. At first, Tural turned him down. But after half an hour of staring at his phone, he gave in and went outside.
+
+Something unexpected happened. Other children from the street came out too, and soon there were fifteen of them. They built a huge snowman, then divided into two teams and had a snowball fight. Tural's teammate Murad, who lived nearby, joined them, and the two friends ended up organising a game of football in the snow. Nobody could see the lines, and the ball kept disappearing, but everyone was laughing.
+
+By lunchtime, Tural had completely forgotten about the cancelled final. "I thought today would be the worst day of the season," he told his mother over hot soup, "but it turned out to be one of the best."
+
+The final was put off until the following Saturday. Tural's team lost 2–1. Surprisingly, he wasn't too upset. He had learned that plans often don't work out, but something good can come out of them anyway.`,
+ words:[["look forward to","səbirsizliklə gözləmək"],["call off","ləğv etmək"],["disappointed","məyus"],["turn down","rədd etmək"],["give in","razılaşmaq, təslim olmaq"],["end up","sonda ... olmaq"],["turn out","nəticədə məlum olmaq"],["put off","təxirə salmaq"]],
+ mc:[
+  {q:"Why was the final called off?",a:["Because of heavy snow","Because the coach was ill","Because nobody came","Because the pitch was closed for repairs"]},
+  {q:"How did Tural react at first to Ali's invitation?",a:["He turned it down","He said yes immediately","He shouted at Ali","He called the coach"]},
+  {q:"What did the children do outside?",a:["Built a snowman and played in the snow","Went to the football final","Watched TV","Went to the shops"]},
+  {q:"What happened in the final the next Saturday?",a:["Tural's team lost 2–1","Tural's team won","It was called off again","Tural didn't play"]},
+  {q:"\"The final was put off until the following Saturday.\" = The final was…",a:["moved to a later date","cancelled forever","played earlier","won"]},
+  {q:"\"It turned out to be one of the best days.\" = In the end, it…",a:["was one of the best days","was the worst day","was cancelled","turned off"]}
+ ],
+ task:"Planların alınmadığı bir gün haqqında 6–8 cümlə yaz. Ən azı 4 phrasal verb işlət: call off, put off, turn out, end up, give in, look forward to."},
+{id:"b4v2",week:4,type:"video",day:"Cümə axşamı, 28 yanvar, 16:00",title:"How do vaccines work?",speaker:"Kelwalin Dhanasarnsombut (TED-Ed)",yt:"rb7TVW77ZCs",len:"təxminən 5 dəq",
+ about:"İmmun sistemi xəstəlikləri necə tanıyır və peyvəndlər ona necə “məşq” etdirir. Video Edward Jenner-in tarixi təcrübəsindən də danışır.",
+ words:[["immune","immun, müqavimətli"],["disease","xəstəlik"],["germ","mikrob"],["defend","müdafiə etmək"]],
+ mc:[
+  {q:"What does a vaccine train?",a:["The immune system","The muscles","The eyes","The lungs only"]},
+  {q:"Who is famous for the first smallpox vaccine?",a:["Edward Jenner","Isaac Newton","Albert Einstein","Charles Darwin"]},
+  {q:"What does the body remember after a vaccine?",a:["How to fight a certain germ","Nothing at all","How to run faster","The name of the doctor"]},
+  {q:"Scientists found ___ a way to stop the disease. (= discovered)",a:["out","off","up","down"]},
+  {q:"The doctor told him to keep ___ his medicine until the end.",a:["on taking","on to take","off taking","up take"]},
+  {q:"“defend” sözünün mənası:",a:["müdafiə etmək","hücum etmək","unutmaq","satmaq"]}
+ ],
+ open:["Explain in 3–4 sentences how a vaccine helps the body.","Write 3 sentences with: find out, carry on, get over."]},
+{id:"b4r2",week:4,type:"reading",day:"Cümə, 29 yanvar, 16:00",title:"The Doctor and the Milkmaid",
+ text:`In the eighteenth century, smallpox was one of the most feared diseases in the world. It killed millions of people, and many of those who survived were left with deep scars on their faces. Doctors had no cure, and families lived in fear whenever it broke out in their town.
+
+Edward Jenner was a country doctor in England. He had grown up in the countryside, and he had heard farmers say something strange: milkmaids, the women who milked cows, rarely caught smallpox. Many of them had caught cowpox, a mild disease from cows that caused a few spots on the hands and then went away.
+
+Jenner wondered whether cowpox somehow protected people from smallpox. In 1796, he decided to test the idea. He took some material from a cowpox spot on the hand of a milkmaid called Sarah Nelmes and put it into a small cut on the arm of James Phipps, the eight-year-old son of his gardener. James became a little ill for a few days and then got over it.
+
+A few weeks later, Jenner did something that would not be allowed today. He exposed James to smallpox. To everyone's relief, the boy did not become ill. His body had learned to defend itself.
+
+At first, many doctors laughed at Jenner's idea, and some people were afraid that the treatment would turn them into cows. But Jenner carried on with his research and wrote about his results. Slowly, the method spread around the world. The word "vaccine" comes from vacca, the Latin word for cow.
+
+Almost two hundred years later, in 1980, the World Health Organization announced that smallpox had been wiped out completely. It was the first human disease to disappear from the planet, and it all started with a doctor who listened carefully to what ordinary people were saying.`,
+ words:[["feared","qorxulu, qorxulan"],["survive","sağ qalmaq"],["scar","çapıq"],["break out","başlamaq, yayılmaq (xəstəlik)"],["mild","yüngül"],["get over","sağalmaq"],["carry on","davam etmək"],["wipe out","tamamilə yox etmək"]],
+ mc:[
+  {q:"What did Jenner notice about milkmaids?",a:["They rarely caught smallpox","They were often very ill","They never had cowpox","They were doctors"]},
+  {q:"Who was James Phipps?",a:["The son of Jenner's gardener","A famous doctor","A milkmaid","Jenner's brother"]},
+  {q:"What does the word “vaccine” come from?",a:["The Latin word for cow","The name of a town","The word for doctor","Jenner's first name"]},
+  {q:"When was smallpox announced to be wiped out?",a:["1980","1796","1900","2000"]},
+  {q:"\"James became a little ill and then got over it.\" = He…",a:["recovered","got worse","died","went away from home"]},
+  {q:"\"Jenner carried on with his research.\" = He…",a:["continued it","stopped it","carried it home","forgot it"]}
+ ],
+ task:"Bu hekayəni öz sözlərinlə 8 cümlədə danış (yaz). Ən azı 4 phrasal verb işlət."},
+// ===== WEEK 5 =====
+{id:"b5v1",week:5,type:"video",day:"Bazar ertəsi, 1 fevral, 16:00",title:"My invention that made peace with lions",speaker:"Richard Turere (TED)",yt:"r78MdnJEdHg",len:"təxminən 7 dəq",
+ about:"Keniyalı Maasai oğlanı Richard aslanların ailəsinin inəklərini öldürməsinin qarşısını almaq üçün köhnə hissələrdən yanıb-sönən işıqlar düzəldib.",
+ words:[["cattle","iri buynuzlu mal-qara"],["invention","ixtira"],["flash","yanıb-sönmək"],["scholarship","təqaüd"]],
+ mc:[
+  {q:"What problem did Richard want to solve?",a:["Lions were killing his family's cattle","His school had no electricity","His village had no water","Elephants were eating crops"]},
+  {q:"What did his invention do?",a:["Made lights flash around the cows at night","Made a loud noise all day","Built a wall","Gave food to the lions"]},
+  {q:"What did he use to build it?",a:["Old parts, like a car battery and small bulbs","Expensive new computers","Only wood","Nothing, it was a drawing"]},
+  {q:"Not only ___ the problem, but he also helped his neighbours.",a:["did he solve","he solved","he did solve","solved he"]},
+  {q:"Never ___ such a clever idea from someone so young.",a:["had they seen","they had seen","they saw","did they saw"]},
+  {q:"“invention” sözünün mənası:",a:["ixtira","dəvət","imtahan","səyahət"]}
+ ],
+ open:["What problem in your home or school could you solve with an invention?","Write 2 sentences starting with 'Not only…' and 'Never have I…'."]},
+{id:"b5r1",week:5,type:"reading",day:"Çərşənbə axşamı, 2 fevral, 15:30",title:"The Solar Lamp",
+ text:`In a small mountain village, electricity often went off in the evenings, especially in winter. When it did, the whole village went dark, and children had to do their homework by candlelight. Samir, who was thirteen, hated this. His eyes hurt, and once his little sister knocked over a candle and nearly set the curtains on fire.
+
+Samir had always liked taking things apart. His room was full of old radios, broken torches and bits of wire. One day at school, his physics teacher showed the class a cheap solar panel and explained how it turned sunlight into electricity. Hardly had the lesson finished when Samir ran to the teacher with a question: "Could I use one of these to make a lamp?"
+
+The teacher lent him a small panel. For two weeks, Samir worked every afternoon. He connected the panel to an old phone battery and a row of LEDs from a broken torch. The first lamp didn't work at all. The second one gave light for only ten minutes. Not until his third attempt did he realise that he needed a small controller to stop the battery from being damaged.
+
+Finally, the lamp worked. It charged on the windowsill during the day and gave four hours of bright light at night. Never had his sister been so impressed. "Can you make one for my friend?" she asked.
+
+Soon, neighbours were knocking on the door. Samir couldn't afford to make lamps for everyone, so his teacher helped him write to a local company, which agreed to donate twenty solar panels. Samir and his classmates spent their Saturdays building lamps.
+
+Little did Samir know that a regional newspaper would write about the project. Now the school runs a "young engineers" club every week, and the village is a little brighter every winter.`,
+ words:[["candlelight","şam işığı"],["take apart","sökmək"],["solar panel","günəş paneli"],["lend","borc vermək"],["attempt","cəhd"],["charge","şarj olmaq"],["afford","imkanı çatmaq"],["donate","bağışlamaq"]],
+ mc:[
+  {q:"Why did children do homework by candlelight?",a:["Electricity often went off in the evenings","They liked candles","Lamps were not allowed","It was a school rule"]},
+  {q:"What did the physics teacher show the class?",a:["A cheap solar panel","A broken radio","A new phone","A candle"]},
+  {q:"What did Samir need before the lamp worked well?",a:["A small controller","A bigger candle","A new house","A stronger teacher"]},
+  {q:"Who donated twenty solar panels?",a:["A local company","The newspaper","His sister","The government"]},
+  {q:"\"Hardly had the lesson finished when Samir ran to the teacher.\" = Samir ran to the teacher…",a:["immediately after the lesson","before the lesson","the next day","during the lesson"]},
+  {q:"Choose the correct sentence.",a:["Never had I seen such a bright lamp.","Never I had seen such a bright lamp.","Never had seen I such a bright lamp.","Never I have seen such a bright lamp."]}
+ ],
+ task:"Aşağıdakı cümlələri inversion ilə yenidən yaz və sonra öz 3 cümləni əlavə et: 1) I had never felt so proud. → Never… 2) As soon as I got home, it started to rain. → Hardly… 3) He fixed the lamp and he also made a second one. → Not only…"},
+{id:"b5v2",week:5,type:"video",day:"Cümə axşamı, 4 fevral, 16:00",title:"How I harnessed the wind",speaker:"William Kamkwamba (TED)",yt:"crjU5hu2fag",len:"təxminən 6 dəq",
+ about:"Malavili William aclıq ili məktəbi tərk etmək məcburiyyətində qalıb, amma kitabxanadan götürdüyü kitabla köhnə hissələrdən külək dəyirmanı qurub və evinə elektrik gətirib.",
+ words:[["harness","istifadəyə tabe etmək"],["windmill","külək dəyirmanı"],["famine","aclıq"],["scrap","köhnə hissələr, tullantı"]],
+ mc:[
+  {q:"Which country is William from?",a:["Malawi","Kenya","Brazil","India"]},
+  {q:"Why did William have to leave school?",a:["His family couldn't pay the fees during a famine","He didn't like school","He moved to another country","He was ill"]},
+  {q:"Where did he learn how to build a windmill?",a:["From a book in the library","From a TV programme","From his teacher at school","From the internet"]},
+  {q:"What did the windmill give his family?",a:["Electricity","Food","Money","A new house"]},
+  {q:"Only after he read the book ___ how to make electricity.",a:["did he understand","he understood","he did understand","understood he"]},
+  {q:"“scrap” sözünün mənası:",a:["köhnə hissələr, tullantı","yeni avadanlıq","qızıl","kağız"]}
+ ],
+ open:["What would you build with old things from your house?","Write 3 sentences about William with 'Not only…', 'Never…', 'Only after…'."]},
+{id:"b5r2",week:5,type:"reading",day:"Cümə, 5 fevral, 16:00",title:"Lessons from the Library",
+ text:`When people think of great inventors, they often imagine expensive laboratories and university degrees. But many important ideas have come from people who had little more than curiosity and a library card.
+
+Libraries have always been places where people could learn for free. In the nineteenth century, the American businessman Andrew Carnegie paid to build more than 2,500 public libraries around the world. He had grown up poor, and as a boy he had borrowed books from a local man who opened his private collection to working boys every Saturday. Not only did these books change his life, but they also made him believe that knowledge should be open to everyone.
+
+Today, many people say libraries are no longer necessary because everything is online. It is true that the internet contains a huge amount of information. However, not all of it is reliable, and it can be hard to concentrate when notifications keep appearing. A library offers something different: a quiet place, trained librarians who can help you find good sources, and books that have been checked by editors.
+
+Modern libraries have also changed. Many now have "makerspaces" where young people can use 3D printers, robotics kits and laptops. Others run coding clubs, language exchanges and homework help after school.
+
+Rarely do we stop to think about how much a single book can do. A boy in Malawi built a windmill after reading a library book about energy. A girl in a small town might discover a love of chemistry from a book she picked up by accident.
+
+So next time you are bored, try visiting your local library. Only by exploring will you find out what really interests you. Who knows? The book that changes your life might be sitting on a shelf right now, waiting for you.`,
+ words:[["curiosity","maraq, marağa düşmə"],["degree","diplom, dərəcə"],["collection","kolleksiya"],["reliable","etibarlı"],["notification","bildiriş"],["source","mənbə"],["by accident","təsadüfən"],["explore","kəşf etmək, araşdırmaq"]],
+ mc:[
+  {q:"How many public libraries did Andrew Carnegie pay for?",a:["More than 2,500","About 25","Only one","More than 250,000"]},
+  {q:"Why did Carnegie believe knowledge should be open to everyone?",a:["Borrowed books had changed his own life","He wanted to sell books","He was a librarian","He didn't like schools"]},
+  {q:"According to the text, what is a problem with online information?",a:["Not all of it is reliable","It is always too old","It is only in English","There is too little of it"]},
+  {q:"What is a “makerspace”?",a:["A place in a library with tools like 3D printers","A quiet reading room","A shop that sells books","A type of website"]},
+  {q:"\"Rarely do we stop to think…\" = We…",a:["almost never stop to think","often stop to think","always think","stop thinking"]},
+  {q:"Only by exploring ___ what interests you.",a:["will you find out","you will find out","you find out","find you out"]}
+ ],
+ task:"Kitabxana və ya internet: hansı öyrənmək üçün daha yaxşıdır? 8 cümləlik fikir yazısı yaz və ən azı 2 inversion işlət."},
+// ===== WEEK 6 =====
+{id:"b6v1",week:6,type:"video",day:"Bazar ertəsi, 8 fevral, 16:00",title:"A 12-year-old app developer",speaker:"Thomas Suarez (TED)",yt:"Fkd9TWUtFm0",len:"təxminən 5 dəq",
+ about:"12 yaşlı Thomas öz tətbiqlərini necə yaratdığını və məktəbində uşaqların bir-birinə proqramlaşdırma öyrətdiyi klub açdığını danışır.",
+ words:[["developer","proqramçı, hazırlayan"],["app","tətbiq (proqram)"],["resource","resurs, vəsait"],["club","dərnək, klub"]],
+ mc:[
+  {q:"What does Thomas make?",a:["Apps for phones","Robots for factories","Films","Video game consoles"]},
+  {q:"What did Thomas start at his school?",a:["An app club where students help each other","A football team","A school newspaper","A music band"]},
+  {q:"What is his main message?",a:["Kids can learn from each other and create technology","Only adults can make apps","Apps are bad for children","School is not needed"]},
+  {q:"I wish I ___ how to program like Thomas.",a:["knew","know","will know","am knowing"]},
+  {q:"If I had learned coding last year, I ___ my own app now. (mixed conditional)",a:["would have","would have had","will have","had"]},
+  {q:"“resource” sözünün mənası:",a:["resurs, vəsait","səbəb","qayda","nəticə"]}
+ ],
+ open:["If you could make any app, what would it do?","Write 3 sentences: 'I wish I could…', 'If only I had…', 'If I had…, I would…now'."]},
+{id:"b6r1",week:6,type:"reading",day:"Çərşənbə axşamı, 9 fevral, 15:30",title:"If Only I Had Started Earlier",
+ text:`Leyla's older brother Rauf is a software developer. He works for a company that makes apps for airlines, and he often travels to conferences in other countries. When people ask him how he became a programmer, he laughs and says, "Very late, and by accident."
+
+At school, Rauf was not interested in computers. He spent most of his free time playing basketball. When he was seventeen, he injured his knee and had to stay at home for two months. Bored, he watched an online video about building simple games. Within a week, he had made a tiny game where a square jumped over circles. "It was terrible," he says, "but I was hooked."
+
+"I wish I had discovered coding when I was ten," Rauf often tells Leyla. "If I had started earlier, I would be much better at maths now, because programming and maths help each other." He also regrets not learning English properly at school. "Almost every programming tutorial is in English. If my English had been better, I would have learned twice as fast."
+
+Leyla is twelve. She listens to her brother's stories and has decided not to make the same mistakes. Every Saturday, Rauf teaches her a little Python, a programming language that is popular with beginners. Last month, she wrote a program that asks quiz questions and keeps a score. She wishes she could make it look nicer, with colours and pictures, and Rauf has promised to show her how.
+
+"If only I had had someone to teach me," Rauf says, watching her work. "But maybe it's better this way. Now I understand how hard it is at the start, so I can be a patient teacher." Leyla rolls her eyes. "Patient? You shouted when I deleted your file!"`,
+ words:[["software","proqram təminatı"],["conference","konfrans"],["injure","zədələmək"],["hooked","çox aludə olmuş"],["regret","təəssüflənmək, peşman olmaq"],["tutorial","dərs, təlimat"],["beginner","başlanğıc səviyyəli"],["patient","səbirli"]],
+ mc:[
+  {q:"What does Rauf do now?",a:["He is a software developer","He is a basketball player","He is a teacher","He is a pilot"]},
+  {q:"How did Rauf start programming?",a:["He watched a video while staying home with an injury","His teacher made him","He studied it at university first","Leyla taught him"]},
+  {q:"Why does Rauf say English is important for programmers?",a:["Almost every tutorial is in English","Computers only understand English","His company is in England","Python is an English city"]},
+  {q:"What program did Leyla write?",a:["A quiz that keeps a score","A game with a jumping square","An airline app","A drawing program"]},
+  {q:"\"I wish I had discovered coding when I was ten.\" = He…",a:["didn't discover it at ten and is sorry about it","discovered it at ten","will discover it at ten","doesn't care"]},
+  {q:"If I had started earlier, I ___ better at maths now.",a:["would be","would have been","will be","am"]}
+ ],
+ task:"'I wish…' ilə 3 cümlə, 'If only…' ilə 2 cümlə və 1 mixed conditional cümlə yaz: həyatında nəyi dəyişmək istərdin?"},
+{id:"b6v2",week:6,type:"video",day:"Cümə axşamı, 11 fevral, 16:00",title:"How to practice effectively… for just about anything",speaker:"Annie Bosler & Don Greene (TED-Ed)",yt:"f2O6mQkFiiw",len:"təxminən 5 dəq",
+ about:"Səmərəli məşq necə olmalıdır: diqqəti yayındıran şeylər olmadan, əvvəl yavaş, sonra sürətli, tez-tez və fasilələrlə. Beyində myelin nə rol oynayır.",
+ words:[["effective","səmərəli"],["focus","diqqət"],["gradually","tədricən"],["repetition","təkrar"]],
+ mc:[
+  {q:"What should you remove when you practise?",a:["Distractions like your phone","All your books","Breaks","Your teacher"]},
+  {q:"How should you practise a new skill at first?",a:["Slowly, then faster","As fast as possible","Only once","Without thinking"]},
+  {q:"What does the video say about practice time?",a:["Frequent practice with breaks works better","One very long session is best","Practice only once a month","Time doesn't matter"]},
+  {q:"I wish I ___ more time to practise the piano. (now)",a:["had","have","would have had","will have"]},
+  {q:"If only I ___ my phone away yesterday! (past)",a:["had put","put","would put","have put"]},
+  {q:"“gradually” sözünün mənası:",a:["tədricən","dərhal","heç vaxt","təsadüfən"]}
+ ],
+ open:["Which skill do you want to practise better? Make a plan using the video's tips.","Write 2 sentences with 'I wish' and 2 with 'If only'."]},
+{id:"b6r2",week:6,type:"reading",day:"Cümə, 12 fevral, 16:00",title:"Is Talent Just Practice?",
+ text:`You may have heard of the "10,000-hour rule". It says that anyone can become an expert at anything if they practise for ten thousand hours. The idea became famous after a popular book in 2008, and many people still repeat it. But is it true?
+
+The rule came from research by the psychologist Anders Ericsson, who studied young violinists at a music school in Berlin. He found that the best students had practised much more than the others — on average about ten thousand hours by the age of twenty. However, Ericsson later explained that the number was only an average, not a magic target. More importantly, he said that the type of practice mattered more than the amount.
+
+Ericsson called the best kind "deliberate practice". It means working on the things you find difficult, not the things you can already do. A football player who only practises the shots he is good at will not improve much. Deliberate practice usually needs clear goals, quick feedback from a coach or teacher, and full concentration. It is often hard and not very enjoyable.
+
+Other scientists have argued that practice is not the whole story. Genes, the age you start, and even luck can play a part. A very tall person has an advantage in basketball, no matter how much a shorter person trains.
+
+So what should we believe? Most experts now agree on a middle position: practice is essential, but it has to be the right kind. If only more students understood this! Many of us read our notes again and again and feel that we are learning, when really we are just repeating what we already know. Testing yourself, explaining ideas to a friend and focusing on your weak points are far more effective. It is never too late to start practising smarter.`,
+ words:[["expert","mütəxəssis"],["psychologist","psixoloq"],["average","orta (hesabla)"],["deliberate","şüurlu, qəsdən"],["feedback","rəy, geri bildirim"],["gene","gen"],["advantage","üstünlük"],["essential","vacib, əsas"]],
+ mc:[
+  {q:"Who did Anders Ericsson study?",a:["Young violinists in Berlin","Football players in London","Pilots in Baku","Basketball players"]},
+  {q:"What did Ericsson say later about 10,000 hours?",a:["It was an average, not a magic target","It is the exact number for everyone","It was a mistake in the book","It is only for music"]},
+  {q:"What is “deliberate practice”?",a:["Working on what you find difficult, with focus and feedback","Repeating what you already do well","Practising without a goal","Watching other people practise"]},
+  {q:"Which study method does the text say is LESS effective?",a:["Reading your notes again and again","Testing yourself","Explaining ideas to a friend","Focusing on weak points"]},
+  {q:"The text's conclusion is that…",a:["practice is essential but must be the right kind","talent doesn't exist","only genes matter","practice is a waste of time"]},
+  {q:"If only more students ___ this! (now, in general)",a:["understood","understand","had understood","will understand"]}
+ ],
+ task:"Öz ingilis dili öyrənmə üsulunu təsvir et (8 cümlə): nəyi dəyişməlisən? 'I wish…' və 'If only…' işlət."},
+// ===== WEEK 7 =====
+{id:"b7v1",week:7,type:"video",day:"Bazar ertəsi, 15 fevral, 16:00",title:"How to make stress your friend",speaker:"Kelly McGonigal (TED)",yt:"RcGyVTAoXEU",len:"təxminən 14 dəq",
+ about:"Psixoloq Kelly McGonigal deyir ki, stressin özündən çox, stress haqqında necə düşündüyümüz vacibdir. Başqalarına kömək etmək və yardım istəmək də stressə qarşı güclü vasitədir.",
+ words:[["stress","stress, gərginlik"],["harmful","zərərli"],["response","reaksiya, cavab"],["reach out","kömək istəmək / əlaqə saxlamaq"]],
+ mc:[
+  {q:"What is the talk's main idea?",a:["How we think about stress changes how it affects us","Stress is always deadly","We should never feel stress","Stress only affects adults"]},
+  {q:"Which people were at higher risk in the study she describes?",a:["People who had a lot of stress and believed it was harmful","People with no stress","People who exercised","People who slept a lot"]},
+  {q:"What does she say about helping others?",a:["It can protect us from the harm of stress","It makes stress worse","It doesn't matter","It is only for doctors"]},
+  {q:"The study ___ by scientists over eight years. (passive)",a:["was carried out","carried out","is carrying out","has carry out"]},
+  {q:"She said that stress ___ our friend. (reported speech)",a:["could be","can being","will been","is be"]},
+  {q:"“harmful” sözünün mənası:",a:["zərərli","faydalı","xoşbəxt","sakit"]}
+ ],
+ open:["When do you feel stressed? What helps you?","Report what she said in 3 sentences: She said that… / She told us that…"]},
+{id:"b7r1",week:7,type:"reading",day:"Çərşənbə axşamı, 16 fevral, 15:30",title:"The Week Before the Exam",
+ text:`Nigar had always been a good student, but when the date of her first big national exam was announced, she started to panic. She couldn't sleep, she lost her appetite, and every time someone mentioned the exam, her heart started beating fast.
+
+One evening her grandfather found her crying over a maths textbook. He sat down next to her and asked what was wrong. "I'm going to fail," she said. "Everyone says this exam decides my whole future."
+
+Her grandfather was quiet for a moment. Then he told her that when he was young, he had been chosen to play the violin at a concert in front of five hundred people. He said that before the concert his hands had been shaking so much that he had almost dropped the violin. "My teacher told me something I've never forgotten," he said. "She told me that the shaking meant my body was getting ready to do something important."
+
+Nigar wasn't sure she believed him, but the next day she decided to test the idea. Instead of thinking "I'm scared," she tried telling herself, "My body is preparing me." She also made a timetable: two hours of revision in the morning, a walk in the afternoon, and no screens after nine. Her friend Aysel suggested that they should test each other on history dates, and they met every afternoon in the library.
+
+On the morning of the exam, Nigar's heart was still beating fast. But this time she noticed it, breathed slowly and smiled. The exam was difficult, and she wasn't able to answer every question. However, when the results were published a month later, she was told that she had passed with a high mark.
+
+"Stress didn't disappear," she later explained to her younger cousin. "I just stopped seeing it as my enemy."`,
+ words:[["national","milli"],["appetite","iştah"],["textbook","dərslik"],["shake","titrəmək"],["prepare","hazırlamaq"],["timetable","cədvəl"],["revision","təkrar (imtahana hazırlıq)"],["enemy","düşmən"]],
+ mc:[
+  {q:"How did Nigar feel before the exam?",a:["She panicked and couldn't sleep","She was completely relaxed","She didn't care","She was excited and happy"]},
+  {q:"What did her grandfather's teacher say about the shaking?",a:["It meant his body was getting ready","It meant he should stop playing","It meant he was ill","It meant he would fail"]},
+  {q:"What did Nigar's timetable include?",a:["Revision, a walk and no screens after nine","Only revision all day","Watching films at night","Nothing at all"]},
+  {q:"What was the result?",a:["She passed with a high mark","She failed","She didn't take the exam","She got a low mark"]},
+  {q:"\"Her grandfather told her that he ___ chosen to play the violin.\"",a:["had been","has been","is","will be"]},
+  {q:"\"When the results were published…\" — this is…",a:["passive voice","reported speech","a question","future tense"]}
+ ],
+ task:"Kiməsə stress haqqında məsləhət ver (8 cümlə). 3 passive cümlə və 2 reported speech cümlə işlət (He told me that…)."},
+{id:"b7v2",week:7,type:"video",day:"Cümə axşamı, 18 fevral, 16:00",title:"Why do we dream?",speaker:"Amy Adkins (TED-Ed)",yt:"2W85Dwxx218",len:"təxminən 6 dəq",
+ about:"Alimlər yuxuların niyə gördüyümüz haqqında bir neçə nəzəriyyə irəli sürüb: yaddaşı saxlamaq, hissləri emal etmək, təhlükələrə hazırlaşmaq və başqaları. Dəqiq cavab hələ yoxdur.",
+ words:[["theory","nəzəriyyə"],["emotion","hiss, emosiya"],["process","emal etmək"],["threat","təhlükə"]],
+ mc:[
+  {q:"Do scientists know for sure why we dream?",a:["No, there are several theories","Yes, there is one clear answer","Dreams have never been studied","Only animals dream"]},
+  {q:"Which is one theory mentioned in the video?",a:["Dreams help us store memories","Dreams are caused by food only","Dreams make us taller","Dreams are messages from the moon"]},
+  {q:"Another theory says dreams help us…",a:["deal with emotions","forget our names","stop breathing","wake up early"]},
+  {q:"Many theories about dreams ___ over the last 100 years. (passive)",a:["have been suggested","have suggested","are suggesting","suggested"]},
+  {q:"The scientist explained that dreams ___ help us learn. (reported)",a:["might","mights","are might","might to"]},
+  {q:"“threat” sözünün mənası:",a:["təhlükə","hədiyyə","yuxu","yol"]}
+ ],
+ open:["Describe a dream you remember. What do you think it meant?","Which theory do you believe most? Why? (4 sentences)"]},
+{id:"b7r2",week:7,type:"reading",day:"Cümə, 19 fevral, 16:00",title:"The Dream Diary",
+ text:`When our English teacher, Ms Hasanova, asked us to keep a dream diary for two weeks, most of the class groaned. "I never remember my dreams," said Kamal. Ms Hasanova smiled and told us that everybody dreams every night, but most dreams are forgotten within minutes of waking up.
+
+She gave us three rules. First, the diary had to be kept next to the bed. Second, we had to write immediately after waking up, before checking our phones. Third, we had to write in English, even if it was only a few words.
+
+The first two mornings, my pages were almost empty. I had been woken up by my alarm, and by the time I found my pen, the dream had disappeared. On the third day, I set the alarm ten minutes earlier and lay still for a moment before moving. Suddenly I remembered a strange scene: I was being chased through an airport by a giant suitcase. I wrote it down as quickly as I could.
+
+After a week, something interesting happened. I was remembering two or three dreams every night, and they were becoming clearer. I noticed that many of them were connected to things I was worried about. Before a football match, I dreamed that my shoes had been stolen. Before a test, I dreamed that the questions were written in a language I couldn't read.
+
+When we shared our diaries in class, Ms Hasanova explained that scientists have several theories about why we dream. Some believe dreams help the brain to sort and store memories. Others think they are a way of practising how to react to danger. "Nobody is completely sure," she said. "But writing them down is excellent practice for your English — you've all used the past continuous and the passive more this fortnight than in the whole term!"`,
+ words:[["groan","narazılıqla inildəmək"],["immediately","dərhal"],["lie still","tərpənmədən uzanmaq"],["chase","qovmaq"],["giant","nəhəng"],["worried","narahat"],["sort","çeşidləmək"],["fortnight","iki həftə"]],
+ mc:[
+  {q:"Why did most of the class groan?",a:["They thought they never remembered dreams","They hated Ms Hasanova","The diary was too expensive","They had no beds"]},
+  {q:"Which was one of the three rules?",a:["Write before checking your phone","Write in Azerbaijani","Keep the diary at school","Write only at night"]},
+  {q:"What did the writer do on the third day?",a:["Set the alarm earlier and lay still","Stopped writing","Bought a new phone","Went to the airport"]},
+  {q:"What did the writer notice about the dreams?",a:["Many were connected to worries","They were all about food","They were always happy","They never changed"]},
+  {q:"\"I was being chased by a giant suitcase.\" This is…",a:["passive past continuous","active present simple","future perfect","reported speech"]},
+  {q:"Ms Hasanova told us that everybody ___ every night.",a:["dreams","is dream","dreaming","dreamt of"]}
+ ],
+ task:"3 gün yuxu gündəliyi yaz (ingiliscə). Sonra ən maraqlı yuxunu 6 cümlə ilə danış: past continuous və passive işlət."},
+// ===== WEEK 8 =====
+{id:"b8v1",week:8,type:"video",day:"Bazar ertəsi, 22 fevral, 16:00",title:"Do schools kill creativity?",speaker:"Sir Ken Robinson (TED)",yt:"iG9CE55wbtY",len:"təxminən 19 dəq (B2 səviyyəsi, uzundur)",
+ about:"TED-in ən məşhur çıxışlarından biri. Ken Robinson deyir ki, yaradıcılıq oxumaq-yazmaq qədər vacibdir və məktəblər uşaqlara səhv etməkdən qorxmağı öyrətməməlidir. Çox yumorludur.",
+ words:[["creativity","yaradıcılıq"],["literacy","savadlılıq"],["be prepared to be wrong","səhv etməyə hazır olmaq"],["talent","istedad"]],
+ mc:[
+  {q:"What does Ken Robinson say creativity is as important as?",a:["Literacy (reading and writing)","Sport","Money","Sleep"]},
+  {q:"What does he say about children and mistakes?",a:["Children aren't afraid of being wrong, but school can teach them to be","Children never make mistakes","Mistakes should be punished","Only adults are creative"]},
+  {q:"Gillian Lynne, in his story, became a famous…",a:["dancer","doctor","pilot","teacher"]},
+  {q:"Which review point is correct? Despite ___ very funny, the talk has a serious message.",a:["being","it is","to be","been"]},
+  {q:"If Gillian's mother hadn't taken her to a doctor, she ___ a dancer.",a:["might not have become","won't become","doesn't become","hadn't become"]},
+  {q:"Never ___ a TED talk so many times as this one!",a:["has anyone watched","anyone has watched","did anyone watched","anyone watched"]}
+ ],
+ open:["Do you agree that schools kill creativity? Give 3 reasons.","Write 5 sentences using 5 different grammar points from these 8 weeks."]},
+{id:"b8r1",week:8,type:"reading",day:"Çərşənbə axşamı, 23 fevral, 15:30",title:"The School of the Future",
+ text:`What will school look like in twenty years? Last month, our class was asked to write a report on this question, and we interviewed teachers, parents and a local education expert. Here are some of the ideas we found.
+
+First, almost everyone agreed that technology will play a bigger role. Some lessons might be taught by artificial intelligence tutors that adjust to each student's speed. If a student finds fractions difficult, the program will notice and give extra practice; if a student is bored, it will offer something more challenging. However, our teachers insisted that computers would never replace human teachers completely. "A machine can explain a formula," said Mr Rzayev, our physics teacher, "but it can't notice that you're upset because your dog is ill."
+
+Second, learning may become more practical. Instead of memorising facts, students could spend more time on projects: designing a garden, building a robot or planning a small business. Not only would this make school more interesting, but it would also teach skills like teamwork and problem-solving that employers say they need.
+
+Third, the school day itself may change. Because research shows that teenagers need more sleep, some experts suggested that lessons should start later. Others imagined that students could study from home two days a week.
+
+Not all of the ideas were positive. One parent worried that too much screen time would damage children's eyes and make them less social. Despite all the advantages of online learning, she said, children still need to play outside and talk face to face.
+
+Had we done this project ten years ago, our answers would probably have been very different. Perhaps the most important thing we learned is that nobody knows exactly what the future holds. That is why, as our education expert told us, the most valuable skill of all is learning how to learn.`,
+ words:[["interview","müsahibə almaq"],["artificial intelligence","süni intellekt"],["adjust","uyğunlaşdırmaq"],["challenging","çətin, maraqlı sınaq"],["replace","əvəz etmək"],["memorise","əzbərləmək"],["employer","işəgötürən"],["valuable","dəyərli"]],
+ mc:[
+  {q:"Who did the class interview?",a:["Teachers, parents and an education expert","Only students","Famous scientists","Robots"]},
+  {q:"What did the teachers insist on?",a:["Computers would never replace teachers completely","Computers should replace teachers","Schools will close","Technology is useless"]},
+  {q:"Why might lessons start later?",a:["Teenagers need more sleep","Teachers want to sleep","Buses are slow","Parents asked for it"]},
+  {q:"What was the parent worried about?",a:["Too much screen time","Too many books","Too much sport","Too little homework"]},
+  {q:"\"Had we done this project ten years ago, our answers would have been different.\" = ",a:["If we had done this project ten years ago…","If we do this project…","We did this project ten years ago","We will do this project"]},
+  {q:"The most valuable skill, according to the expert, is…",a:["learning how to learn","using computers","memorising facts","starting school later"]}
+ ],
+ task:"'The School of My Dreams' adlı 10–12 cümləlik esse yaz. Ən azı bir dəfə: third conditional, despite/although, phrasal verb, inversion, wish, passive."},
+{id:"b8v2",week:8,type:"video",day:"Cümə axşamı, 25 fevral, 16:00",title:"How to manage your time more effectively (according to machines)",speaker:"Brian Christian (TED-Ed)",yt:"iDbdXTMnOmE",len:"təxminən 5 dəq",
+ about:"Kompüterlər eyni vaxtda çoxlu işi necə idarə edir və biz onlardan vaxtımızı idarə etmək üçün nə öyrənə bilərik: bir işdən digərinə tez-tez keçmək vaxt itirir.",
+ words:[["manage","idarə etmək"],["priority","üstünlük, prioritet"],["switch","keçmək"],["efficient","səmərəli"]],
+ mc:[
+  {q:"What does the video compare our time problems to?",a:["How computers handle many tasks","How animals sleep","How planes fly","How cars are built"]},
+  {q:"What wastes time, according to the video?",a:["Switching between tasks too often","Doing one task at a time","Taking short breaks","Making a list"]},
+  {q:"What is one useful idea from the video?",a:["Group small tasks, like messages, together","Answer every message immediately","Never finish anything","Do the longest task first always"]},
+  {q:"He wishes he ___ less time checking messages. (now)",a:["spent","spends","had spent","will spend"]},
+  {q:"These ideas ___ by computer scientists. (passive, present perfect)",a:["have been studied","have studied","are study","studied"]},
+  {q:"“priority” sözünün mənası:",a:["üstünlük, prioritet","problem","proqram","sual"]}
+ ],
+ open:["What is your biggest time problem? How will you fix it?","What was your favourite video of the 8 weeks? Why? (5 sentences)"]},
+{id:"b8r2",week:8,type:"reading",day:"Cümə, 26 fevral, 16:00",title:"Eight Weeks Later",
+ text:`Two months ago, Orxan's English teacher told him that his level was "somewhere around B1". He could understand simple conversations and read stories for teenagers, but films without subtitles were still too fast, and newspaper articles felt like a wall of words. He set himself a goal: to reach B2 by the end of the winter.
+
+He started by changing his habits. Instead of scrolling through videos in Azerbaijani before bed, he watched one short English video every evening, first with English subtitles and then, a second time, without them. On the way to school, he listened to a podcast for learners. Every day he wrote ten new words on small cards and tested himself on the bus.
+
+The first weeks were frustrating. Despite all his effort, he still didn't understand half of what the speakers said. "If I had known it would be this hard, I might not have started," he admitted to his sister. But he didn't give up. Slowly, he began to notice small changes. Words he had learned on Monday appeared in a video on Thursday, and he understood them immediately. Grammar that had seemed impossible, like "Hardly had I arrived when…", started to sound natural.
+
+By the seventh week, Orxan was reading short articles from English news websites for young people. He still used a dictionary, but much less often. Not only had his listening improved, but his confidence had grown as well. He even answered a question in English when a tourist asked for directions in the old city.
+
+At the end of the eight weeks, he took another level test. He didn't reach B2 in every part, but his reading and listening scores had gone up a lot. "I wish I had started this routine years ago," he said. "Now I know that language learning isn't a race. It's a habit."`,
+ words:[["subtitles","altyazı"],["scroll","sürüşdürmək (ekranda)"],["podcast","podkast"],["frustrating","əsəbiləşdirici"],["effort","səy"],["confidence","özünəinam"],["directions","yol göstərmə"],["routine","gündəlik qayda"]],
+ mc:[
+  {q:"What was Orxan's level two months ago?",a:["Around B1","A1","C1","He didn't know any English"]},
+  {q:"How did he watch his evening videos?",a:["First with English subtitles, then without","Only with Azerbaijani subtitles","Without sound","He didn't watch videos"]},
+  {q:"How did he feel in the first weeks?",a:["Frustrated","Very confident","Bored","Angry with his teacher"]},
+  {q:"What happened at the end of eight weeks?",a:["His reading and listening scores went up a lot","He reached C2","He stopped learning","His scores went down"]},
+  {q:"\"Not only had his listening improved, but his confidence had grown as well.\" = ",a:["Both his listening and his confidence had improved","Only his listening improved","His confidence got worse","Nothing changed"]},
+  {q:"What is Orxan's final lesson?",a:["Language learning is a habit, not a race","You must learn fast","Only grammar matters","Tests are not useful"]}
+ ],
+ task:"Bu 8 həftə haqqında özün üçün hesabat yaz (10 cümlə): nə öyrəndin, nə çətin idi, növbəti 2 ay üçün planın nədir?"}
+];
+const TESTS = {
+ level: {title:"Səviyyə testi (30 sual)", note:"İndiki səviyyəni ölçmək üçün, təxminən 25–30 dəqiqə",
+   intro:"Bu test ingilis dilində indiki səviyyəni ölçür. 30 sual var, təxminən 25–30 dəqiqə çəkir. Lüğət, tərcümə proqramı və ya kömək istifadə etmə. Bilmədiyin sualda ən yaxşı təxminini seç.",
+   bands:[{code:"A1",from:0,to:6,pass:4},{code:"A2",from:6,to:14,pass:5},{code:"B1",from:14,to:22,pass:5},{code:"B2",from:22,to:30,pass:5}],
+   qs: LEVEL_QS},
+ check4: {title:"1-ci ayın yoxlama testi (15 sual)", note:"Şənbə, 30 yanvar · 1–4-cü həftələrin mövzuları",
+   intro:"Bu test 1–4-cü həftələrdə öyrəndiklərini yoxlayır. Lüğətsiz, köməksiz işlə. Cavablar səhifədə göstərilmir, nəticə sənə və Nazirə bal kimi gedir.",
+   qs:[
+    {q:"If she ___ harder, she would have passed the test.",a:["had studied","studied","has studied","would study"]},
+    {q:"If I hadn't missed the bus, I ___ late.",a:["wouldn't have been","won't be","wasn't","hadn't been"]},
+    {q:"___ the cold weather, they went swimming.",a:["Despite","Although","Even though","However"]},
+    {q:"___ it was late, he kept working.",a:["Although","Despite","In spite of","Because of"]},
+    {q:"In spite of ___ tired, she finished the race.",a:["feeling","she felt","to feel","feel"]},
+    {q:"She avoided ___ the teacher's question.",a:["answering","to answer","answer","answered"]},
+    {q:"They decided ___ home earlier.",a:["to go","going","go","gone"]},
+    {q:"I'm really looking forward to ___ you.",a:["seeing","see","to see","saw"]},
+    {q:"The concert was ___ because of the storm.",a:["called off","put on","taken off","set up"]},
+    {q:"Don't ___ your homework until tomorrow. Do it now!",a:["put off","put on","put out","put up"]},
+    {q:"It took him a week to ___ his cold.",a:["get over","get on","get off","get by"]},
+    {q:"He denied ___ the money.",a:["taking","to take","take","took"]},
+    {q:"“reliable” sözünün mənası:",a:["etibarlı","sürətli","çətin","qorxulu"]},
+    {q:"“The match went ahead despite the rain.” This means…",a:["The match was played although it was raining","The match was cancelled","It didn't rain","The match was put off"]},
+    {q:"If Kenan's parents hadn't spoken Azerbaijani at home, he ___ it.",a:["would have forgotten","will forget","forgot","had forgotten"]}
+   ]},
+ check8: {title:"Son yoxlama testi (15 sual)", note:"Şənbə, 27 fevral · 5–8-ci həftələr və ümumi təkrar",
+   intro:"Bu son test 5–8-ci həftələri və bütün qrammatikanı yoxlayır. Bundan sonra 30 suallıq səviyyə testini bir də etmək olar. Cavablar səhifədə göstərilmir.",
+   qs:[
+    {q:"Hardly ___ down when the phone rang.",a:["had I sat","I had sat","did I sat","I sat"]},
+    {q:"Not only ___ the exam, but she also got the top mark.",a:["did she pass","she passed","she did pass","passed she"]},
+    {q:"Never ___ such a beautiful view.",a:["have I seen","I have seen","I saw","did I saw"]},
+    {q:"Rarely ___ so much snow in Baku.",a:["do we see","we see","we do see","see we"]},
+    {q:"I wish I ___ taller.",a:["were","am","will be","have been"]},
+    {q:"If only I ___ to the party yesterday!",a:["had gone","went","would go","have gone"]},
+    {q:"If I had eaten breakfast, I ___ hungry now.",a:["wouldn't be","wouldn't have been","won't be","hadn't been"]},
+    {q:"This bridge ___ in 1990.",a:["was built","built","has built","is building"]},
+    {q:"A new library ___ in our town next year.",a:["will be opened","will open by","opens by","is opening by"]},
+    {q:"The app ___ by millions of people so far.",a:["has been downloaded","has downloaded","was downloading","downloads"]},
+    {q:"She said that she ___ tired.",a:["was","is being","be","were being"]},
+    {q:"He told me he ___ the film before.",a:["had seen","has seen","sees","was see"]},
+    {q:"By the time I arrived, everyone ___.",a:["had left","has left","leaves","was leave"]},
+    {q:"___ he was ill, he came to school.",a:["Although","Despite","In spite","However"]},
+    {q:"“confidence” sözünün mənası:",a:["özünəinam","qorxu","sirr","yorğunluq"]}
+   ]}
+};
+const DAILY = {
+ title:"Hər gün 30 dəqiqə (bazar ertəsi – şənbə)",
+ steps:["10 dəq: 10 yeni söz kartlara yaz, dünənki sözləri təkrar et.",
+        "15 dəq: əlavə dinləmə. Bu həftənin videosuna ikinci dəfə altyazısız bax və ya TED-Ed kanalından istədiyin 5 dəqiqəlik videoya bax.",
+        "5 dəq: həftənin qrammatika mövzusu ilə 3 cümlə yaz."],
+ days:["B.e.","Ç.a.","Ç.","C.a.","C.","Ş."]
+};
+function testResult(key, picks){
+  const T = TESTS[key];
+  const score = picks.filter(p => p === 0).length, total = T.qs.length;
+  if (T.bands) {
+    const per = T.bands.map(b => { let s = 0; for (let i = b.from; i < b.to; i++) if (picks[i] === 0) s++; return {code:b.code, score:s, total:b.to-b.from, pass:s >= b.pass}; });
+    let lvl = "A1-dən aşağı"; for (const p of per) { if (p.pass) lvl = p.code; else break; }
+    return {score, total, lvl, per};
+  }
+  const pct = score/total;
+  return {score, total, lvl: pct >= 0.8 ? "B2-yə yaxın" : pct >= 0.6 ? "B1+" : "B1, təkrar lazımdır", per:null};
 }
-
-function renderLevel(){
-  const r = store.level;
-  let h = `<button class="back" onclick="location.hash=''">← Bütün plan</button>
-  <div class="card zone"><h3>🎯 ${esc(LEVEL.title)}</h3><p>${esc(LEVEL.intro)}</p>`;
-  let cur = "";
-  LEVEL.qs.forEach((q, qi) => {
-    const band = LEVEL.bands.find(b => qi >= b.from && qi < b.to);
-    if (band.code !== cur) { cur = band.code; h += `<h3 style="margin-top:18px">Hissə ${LEVEL.bands.indexOf(band)+1}</h3>`; }
-    const ord = order("level" + qi, q.a.length);
-    h += `<div class="q"><p>${qi+1}. ${esc(q.q)}</p>` + ord.map(oi =>
-      `<label class="opt" data-q="${qi}" data-o="${oi}"><input type="radio" name="q${qi}" value="${oi}">${esc(q.a[oi])}</label>`).join("") + `</div>`;
+function renderTest(key){
+  const T = TESTS[key], r = store[key];
+  let h = `<button class="back" onclick="location.hash=''">← Bütün plan</button><div class="card zone"><h3>🎯 ${esc(T.title)}</h3><p>${esc(T.intro)}</p>`;
+  let cur = null;
+  T.qs.forEach((q, qi) => {
+    if (T.bands) { const b = T.bands.find(b => qi >= b.from && qi < b.to); if (b !== cur) { cur = b; h += `<h3 style="margin-top:18px">Hissə ${T.bands.indexOf(b)+1}</h3>`; } }
+    const ord = order(key + qi, q.a.length);
+    h += `<div class="q"><p>${qi+1}. ${esc(q.q)}</p>` + ord.map(oi => `<label class="opt"><input type="radio" name="q${qi}" value="${oi}">${esc(q.a[oi])}</label>`).join("") + `</div>`;
   });
-  h += `<button class="btn green" id="lcheck">Testi bitir</button><div id="lres"></div></div>`;
+  h += `<button class="btn green" id="tcheck">Testi bitir</button><div id="tres"></div></div>`;
   $("#detail").innerHTML = h;
-  if (r) { r.picks.forEach((p, qi) => { const el = document.querySelector(`input[name=q${qi}][value="${p}"]`); if (el) el.checked = true; }); showLevel(r); }
-  $("#lcheck").onclick = () => {
-    const picks = LEVEL.qs.map((q, qi) => { const el = document.querySelector(`input[name=q${qi}]:checked`); return el ? +el.value : -1; });
+  if (r) { r.picks.forEach((p, qi) => { const el = document.querySelector(`input[name=q${qi}][value="${p}"]`); if (el) el.checked = true; }); showTest(key); }
+  $("#tcheck").onclick = () => {
+    const picks = T.qs.map((q, qi) => { const el = document.querySelector(`input[name=q${qi}]:checked`); return el ? +el.value : -1; });
     const empty = picks.map((p,i) => p < 0 ? i+1 : 0).filter(Boolean);
     if (empty.length) { alert("Bu suallara cavab seç: " + empty.join(", ")); return; }
-    store.level = {picks, attempts:(r ? r.attempts : 0) + 1, at:new Date().toISOString()};
-    save(); showLevel(store.level);
+    store[key] = {picks, attempts:(r ? r.attempts : 0) + 1, at:new Date().toISOString()};
+    save(); showTest(key);
   };
   window.scrollTo(0,0);
 }
+function showTest(key){
+  const res = testResult(key, store[key].picks);
+  $("#tres").innerHTML = `<div class="result">Nəticə: ${res.score} / ${res.total} · ${res.lvl}</div>
+  ${res.per ? `<p class="note">${res.per.map(p => `${p.code}: ${p.score}/${p.total}`).join(" · ")}</p>` : ""}
+  <p class="note">Düzgün cavablar burada göstərilmir ki, test təkrar ediləndə nəticə dəqiq olsun.</p>
+  <p><b>Nəticəni göndər:</b></p><div id="tsend"></div>`;
+  $("#tsend").innerHTML = sendButtons();
+  bindSend($("#tsend"), () => summaryTest(key));
+}
+function summaryTest(key){
+  const T = TESTS[key], r = store[key], res = testResult(key, r.picks);
+  let s = `${name()} – ${T.title}\nBal: ${res.score}/${res.total}\nNəticə: ${res.lvl}\n${res.per ? res.per.map(p => `${p.code}: ${p.score}/${p.total}`).join(", ") + "\n" : ""}Cəhd: ${r.attempts}\n\n`;
+  T.qs.forEach((q, qi) => { const ok = r.picks[qi] === 0; s += `${qi+1}. ${q.q}\n   ${ok ? "✅" : "❌"} ${q.a[r.picks[qi]]}${ok ? "" : `  (düzgün: ${q.a[0]})`}\n`; });
+  return s;
+}
+function testCard(key){
+  const T = TESTS[key], r = store[key], R = r ? testResult(key, r.picks) : null;
+  return `<a class="ms" href="#${key}"><div class="dot ${R ? "done" : "reading"}">${R ? "✓" : "🎯"}</div>
+  <div class="t"><b>${esc(T.title)}</b><small>${esc(T.note)}</small></div><div class="score">${R ? `${R.score}/${R.total} · ${R.lvl}` : ""}</div></a>`;
+}
+function dailyCard(w){
+  const d = (store.daily && store.daily[w]) || [];
+  return `<div class="card"><b>📅 ${esc(DAILY.title)}</b><ol class="steps">${DAILY.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+  <div class="days">${DAILY.days.map((n, i) => `<label><input type="checkbox" data-w="${w}" data-d="${i}" ${d[i] ? "checked" : ""}> ${n}</label>`).join("")}</div></div>`;
+}
+const KEY = "haybulla-plan-v1";
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { store = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {} };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const name = () => store.name || CONFIG.studentName;
+function seeded(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return((h>>>0)%10000)/10000;};}
+function order(id, n){const r=seeded(id);const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const label = it => it.type === "video" ? "Listening" : "Reading";
+const shortTitle = it => it.type === "video" ? `${it.speaker}: ${it.title}` : it.title;
+const MIN_SEC = 3600;
+const STEPS = {
+ video:["5 dəq: yeni sözləri öyrən.",
+  "15 dəq: 1-ci baxış, ingilis altyazısı ilə (CC). Əsas fikri 2–3 cümlə ilə yaz.",
+  "20 dəq: 2-ci baxış. Hər 2–3 dəqiqədən bir dayandır, 8 yeni söz və ya ifadə yaz. Video uzundursa, ən maraqlı 10 dəqiqəni seç.",
+  "10 dəq: 3-cü baxış altyazısız (3–5 dəqiqəlik hissə). Cümlələri dayandırıb səsli təkrarla.",
+  "10 dəq: testi həll et.",
+  "10 dəq: yazılı cavabları yaz."],
+ reading:["10 dəq: yeni sözləri öyrən, başlığa baxıb mətnin nə haqqında olduğunu təxmin et.",
+  "10 dəq: mətni səssiz oxu, əsas fikri tap.",
+  "15 dəq: ikinci dəfə diqqətlə oxu. Bilmədiyin sözləri qeyd et, həftənin qrammatikasını mətndə tap.",
+  "5 dəq: mətni ucadan oxu.",
+  "10 dəq: testi həll et.",
+  "15 dəq: yazı tapşırığını yerinə yetir."]
+};
+const mins = id => Math.floor(((store.time || {})[id] || 0) / 60);
+let tick = null;
 
-function showLevel(r){
-  const res = levelResult(r.picks);
+function header(){
+  const done = ITEMS.filter(i => store[i.id]).length;
+  $("#pbar").style.width = (done/ITEMS.length*100) + "%";
+  $("#pdone").textContent = `Bitirilib: ${done} / ${ITEMS.length}`;
+  const sc = ITEMS.filter(i => store[i.id]).map(i => store[i.id].score/store[i.id].total);
+  $("#pavg").textContent = sc.length ? `Orta bal: ${Math.round(sc.reduce((a,b)=>a+b,0)/sc.length*100)}%` : "";
+}
+
+function renderHome(){
+  header();
+  let h = `<div class="card"><b>Adın:</b> <input type="text" id="nm" value="${esc(name())}" style="max-width:260px;margin-left:6px">
+  <p style="margin:10px 0 4px"><b>Hədəf:</b> 8 həftədə B1-dən B2-yə doğru, əsasən listening və reading.</p>
+  <p class="note" style="margin:0">Həftədə 4 əsas məşğələ (hər biri ən azı 1 saat) + hər gün 30 dəqiqə. Cəmi həftədə təxminən 7 saat.</p>
+  <details style="margin-top:10px"><summary><b>Məşğələ necə keçir? (ən azı 60 dəqiqə)</b></summary>
+  <p><b>Listening:</b></p><ol class="steps">${STEPS.video.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+  <p><b>Reading:</b></p><ol class="steps">${STEPS.reading.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+  <p class="note">Hər məşğələdə saniyəölçən işləyir. Test 60 dəqiqədən sonra bitirilə bilər, sərf olunan vaxt nəticə mesajında göstərilir.</p></details></div>`;
+  h += `<h2>Başlanğıc</h2>` + testCard("level");
+  for (let w = 1; w <= 8; w++) {
+    h += `<h2>${esc(WEEKS[w].t)}</h2><p class="note" style="margin:0 0 6px">Qrammatika: ${esc(WEEKS[w].g)}</p><div class="week">`;
+    for (const it of ITEMS.filter(i => i.week === w)) {
+      const r = store[it.id];
+      h += `<a class="ms" href="#${it.id}"><div class="dot ${r ? "done" : it.type}">${r ? "✓" : (it.type==="video" ? "▶" : "📖")}</div>
+      <div class="t"><span class="tag ${it.type}">${label(it)}</span><b>${esc(shortTitle(it))}</b><small>${esc(it.day)} · ${mins(it.id)} dəq</small></div>
+      <div class="score">${r ? `${r.score}/${r.total}` : ""}</div></a>`;
+    }
+    h += dailyCard(w) + `</div>`;
+    if (w === 4) h += testCard("check4");
+    if (w === 8) h += testCard("check8");
+  }
+  h += `<div class="card"><b>Ümumi hesabat</b><p class="note">Bütün balları, sərf olunan vaxtı və gündəlik qeydləri bir mesajda göndər.</p><div id="sendall"></div></div>`;
+  $("#home").innerHTML = h;
+  $("#nm").addEventListener("change", e => { store.name = e.target.value.trim() || CONFIG.studentName; save(); });
+  document.querySelectorAll(".days input").forEach(c => c.onchange = () => {
+    store.daily = store.daily || {}; const w = c.dataset.w; store.daily[w] = store.daily[w] || [];
+    store.daily[w][+c.dataset.d] = c.checked; save();
+  });
+  $("#sendall").innerHTML = sendButtons();
+  bindSend($("#sendall"), summaryAll);
+}
+
+function startTimer(it){
+  store.time = store.time || {};
+  const paint = () => {
+    const s = store.time[it.id] || 0, left = Math.max(0, MIN_SEC - s);
+    const mm = n => String(Math.floor(n/60)).padStart(2,"0") + ":" + String(n%60).padStart(2,"0");
+    const el = $("#timer"); if (!el) return;
+    el.textContent = left ? `⏱ ${mm(s)} · testi bitirmək üçün daha ${Math.ceil(left/60)} dəq` : `⏱ ${mm(s)} · 1 saat tamamlandı ✓`;
+    const b = $("#check"); if (b) b.disabled = left > 0;
+  };
+  paint();
+  tick = setInterval(() => {
+    if (document.visibilityState !== "visible") return;
+    store.time[it.id] = (store.time[it.id] || 0) + 1;
+    if (store.time[it.id] % 15 === 0) save();
+    paint();
+  }, 1000);
+}
+
+function renderItem(it){
+  const r = store[it.id];
+  let h = `<button class="back" onclick="location.hash=''">← Bütün plan</button>
+  <div class="card"><span class="tag ${it.type}">${label(it)}</span> <span class="note">${esc(it.day)}</span>
+  <h2 style="margin-top:8px">${esc(shortTitle(it))}</h2>
+  <div class="timerbox" id="timer"></div>
+  <details open><summary><b>Bu saatın planı (ən azı 60 dəq)</b></summary><ol class="steps">${STEPS[it.type].map(s=>`<li>${esc(s)}</li>`).join("")}</ol></details>
+  <p class="note">Qrammatika mövzusu: ${esc(WEEKS[it.week].g)}</p>`;
+  if (it.type === "video") {
+    h += `<p>${esc(it.about)}</p><p class="note">Uzunluğu: ${esc(it.len)}</p>
+    <a class="btn" href="https://www.youtube.com/watch?v=${it.yt}" target="_blank" rel="noopener">▶ YouTube-da aç</a>
+    <button class="btn alt" id="embed">Burada izlə</button><div id="vbox"></div>`;
+  }
+  h += `<p><b>Yeni sözlər:</b></p><div class="words">${it.words.map(([e,a]) => `<span><b>${esc(e)}</b> – ${esc(a)}</span>`).join("")}</div>`;
+  if (it.type === "reading") h += `<p><b>Mətn:</b></p><div class="text">${it.text.split(/\n\n+/).map(p=>`<p>${esc(p)}</p>`).join("")}</div>`;
+  h += `</div><div class="card zone" id="quiz"><h3>${it.type==="video" ? "🎬 Listening testi" : "📖 Reading testi"}</h3>
+  <p class="note">Hər sualda bir cavab seç. 60 dəqiqə tamam olanda “Yoxla” düyməsi açılır.</p>`;
+  it.mc.forEach((q, qi) => {
+    const ord = order(it.id + qi, q.a.length);
+    h += `<div class="q"><p>${qi+1}. ${esc(q.q)}</p>` + ord.map(oi =>
+      `<label class="opt" data-q="${qi}" data-o="${oi}"><input type="radio" name="q${qi}" value="${oi}">${esc(q.a[oi])}</label>`).join("") + `</div>`;
+  });
+  const opens = it.type === "video" ? it.open : ["Tapşırıq: " + it.task];
+  h += `<h3 style="margin-top:18px">✍️ Öz cavabların</h3>` + opens.map((o, oi) =>
+    `<div class="q"><p>${esc(o)}</p><textarea id="op${oi}" placeholder="Burada ingiliscə yaz..."></textarea></div>`).join("");
+  h += `<button class="btn green" id="check" disabled>Yoxla</button><div id="res"></div></div>`;
+  $("#detail").innerHTML = h;
+  if (it.type === "video") $("#embed").onclick = () => {
+    $("#vbox").innerHTML = `<div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/${it.yt}?cc_load_policy=1&cc_lang_pref=en&rel=0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(it.title)}"></iframe></div>
+    <p class="note">Video burada açılmasa, “YouTube-da aç” düyməsini bas.</p>`;
+  };
+  if (r) {
+    r.picks.forEach((p, qi) => { const el = document.querySelector(`input[name=q${qi}][value="${p}"]`); if (el) el.checked = true; });
+    (r.open || []).forEach((t, oi) => { const el = $("#op" + oi); if (el) el.value = t; });
+    showResult(it, r);
+  }
+  $("#check").onclick = () => {
+    if ((store.time[it.id] || 0) < MIN_SEC) return;
+    const picks = it.mc.map((q, qi) => { const el = document.querySelector(`input[name=q${qi}]:checked`); return el ? +el.value : -1; });
+    if (picks.includes(-1)) { alert("Bütün suallara cavab seç."); return; }
+    const score = picks.filter(p => p === 0).length;
+    const open = opens.map((_, oi) => $("#op" + oi).value.trim());
+    store[it.id] = {score, total: it.mc.length, picks, open, attempts: (r ? r.attempts : 0) + 1, at: new Date().toISOString()};
+    save(); header(); showResult(it, store[it.id]);
+  };
+  startTimer(it);
+  window.scrollTo(0,0);
+}
+
+function showResult(it, r){
   document.querySelectorAll(".opt").forEach(l => {
     l.classList.remove("right","wrong");
     const qi = +l.dataset.q, oi = +l.dataset.o;
     if (oi === 0) l.classList.add("right"); else if (r.picks[qi] === oi) l.classList.add("wrong");
   });
-  $("#lres").innerHTML = `<div class="result">Nəticə: ${res.score} / 30 · Təxmini səviyyə: ${res.lvl}</div>
-  <p class="note">${res.per.map(p => `${p.code}: ${p.score}/${p.total}`).join(" · ")}</p>
-  <p><b>Nəticəni göndər:</b></p><div id="lsend"></div>`;
-  $("#lsend").innerHTML = sendButtons();
-  bindSend($("#lsend"), summaryLevel);
+  const pct = Math.round(r.score / r.total * 100);
+  const msg = pct === 100 ? "Əla! 🎉" : pct >= 70 ? "Yaxşı iş! 👍" : "Yenidən oxu/bax və bir də cəhd et. 💪";
+  $("#res").innerHTML = `<div class="result">Nəticə: ${r.score} / ${r.total} (${pct}%) · ${msg}</div>
+  <p class="note">Yaşıl: düzgün cavab. Qırmızı: sənin səhv seçimin. Cəhd: ${r.attempts}</p>
+  <p><b>Nəticəni göndər:</b></p><div id="sendone"></div>`;
+  $("#sendone").innerHTML = sendButtons();
+  bindSend($("#sendone"), () => summaryOne(it));
 }
 
-function summaryLevel(){
-  const r = store.level, res = levelResult(r.picks);
-  let s = `${name()} – Səviyyə testi (30 sual)\nBal: ${res.score}/30\nTəxmini səviyyə: ${res.lvl}\n${res.per.map(p => `${p.code}: ${p.score}/${p.total}`).join(", ")}\nCəhd: ${r.attempts}\n\n`;
-  LEVEL.qs.forEach((q, qi) => { const ok = r.picks[qi] === 0; s += `${qi+1}. ${q.q}\n   ${ok ? "✅" : "❌"} ${q.a[r.picks[qi]]}${ok ? "" : `  (düzgün: ${q.a[0]})`}\n`; });
+function summaryOne(it){
+  const r = store[it.id];
+  const opens = it.type === "video" ? it.open : ["Tapşırıq: " + it.task];
+  let s = `${name()} – ${label(it)}\n${it.day}\n${shortTitle(it)}\nBal: ${r.score}/${r.total} (${Math.round(r.score/r.total*100)}%), cəhd ${r.attempts}\nSərf olunan vaxt: ${mins(it.id)} dəq\n\n`;
+  it.mc.forEach((q, qi) => { const ok = r.picks[qi] === 0; s += `${qi+1}. ${q.q}\n   ${ok ? "✅" : "❌"} ${q.a[r.picks[qi]]}${ok ? "" : `  (düzgün: ${q.a[0]})`}\n`; });
+  s += `\nÖz cavabları:\n`;
+  opens.forEach((o, oi) => { s += `• ${o}\n  ${r.open[oi] || "(boş)"}\n`; });
+  return s;
+}
+function summaryAll(){
+  let s = `${name()} – B2 planı, ümumi hesabat\n`;
+  const done = ITEMS.filter(i => store[i.id]);
+  s += `Bitirilib: ${done.length}/${ITEMS.length}\n`;
+  for (const k of ["level","check4","check8"]) if (store[k]) { const R = testResult(k, store[k].picks); s += `${TESTS[k].title}: ${R.score}/${R.total} (${R.lvl})\n`; }
+  let sum = 0, tot = 0, minutes = 0;
+  for (let w = 1; w <= 8; w++) {
+    const d = ((store.daily || {})[w] || []).filter(Boolean).length;
+    s += `\n${WEEKS[w].t} · gündəlik 30 dəq: ${d}/6 gün\n`;
+    for (const it of ITEMS.filter(i => i.week === w)) {
+      const r = store[it.id]; minutes += mins(it.id);
+      s += r ? `✅ ${label(it)}: ${it.title} – ${r.score}/${r.total}, ${mins(it.id)} dəq\n` : `⬜ ${label(it)}: ${it.title} – hələ yox\n`;
+      if (r) { sum += r.score; tot += r.total; }
+    }
+  }
+  if (tot) s += `\nCəmi bal: ${sum}/${tot} (${Math.round(sum/tot*100)}%)`;
+  s += `\nƏsas məşğələlərə sərf olunan vaxt: ${Math.floor(minutes/60)} saat ${minutes%60} dəq\n`;
   return s;
 }
 
+function sendButtons(){
+  const v = CONFIG.sendVia;
+  let h = "";
+  if (v === "choose" || v === "whatsapp") h += `<button class="btn wa" data-s="wa">WhatsApp</button>`;
+  if (v === "choose") h += `<button class="btn tg" data-s="tg">Telegram</button>`;
+  if (v === "choose" || v === "email") h += `<button class="btn" data-s="mail">Email</button>`;
+  h += `<button class="btn alt" data-s="copy">Kopyala</button><span class="note copied"></span>`;
+  return h;
+}
+function bindSend(box, make){
+  box.querySelectorAll("button[data-s]").forEach(b => b.onclick = () => {
+    const text = make(), t = encodeURIComponent(text);
+    const s = b.dataset.s;
+    if (s === "wa") window.open((CONFIG.whatsappNumber ? `https://wa.me/${CONFIG.whatsappNumber}` : "https://wa.me/") + `?text=${t}`, "_blank");
+    else if (s === "tg") window.open(`https://t.me/share/url?url=${encodeURIComponent(location.href.split("#")[0])}&text=${t}`, "_blank");
+    else if (s === "mail") location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(text.split("\n")[0])}&body=${t}`;
+    else {
+      const done = () => { box.querySelector(".copied").textContent = " Kopyalandı. İndi mesaja yapışdır."; };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => prompt("Kopyala:", text));
+      else prompt("Kopyala:", text);
+    }
+  });
+}
+
 function route(){
+  if (tick) { clearInterval(tick); tick = null; save(); }
   const id = location.hash.slice(1);
   const it = ITEMS.find(i => i.id === id);
-  if (it || id === "final" || id === "level") { $("#home").classList.add("hidden"); $("#detail").classList.remove("hidden"); it ? renderItem(it) : (id === "level" ? renderLevel() : renderFinal()); }
+  if (it || TESTS[id]) { $("#home").classList.add("hidden"); $("#detail").classList.remove("hidden"); it ? renderItem(it) : renderTest(id); }
   else { $("#detail").classList.add("hidden"); $("#home").classList.remove("hidden"); renderHome(); }
 }
 window.addEventListener("hashchange", route);
+document.addEventListener("visibilitychange", save);
 route();
 </script>
 </body>
